@@ -1,5 +1,14 @@
 import { chooseEndlessWord } from './words.js';
-import { MAX_HEARTS, tileValue, roundScore } from './scoring.js';
+import {
+  MAX_HEARTS,
+  curveModifier,
+  errorFeedback,
+  expectedAnswer,
+  letterBoosts,
+  modifierBonus,
+  modifierLabel,
+  roundScore,
+} from './scoring.js';
 import { read, write } from './state.js';
 
 export function createEndlessMode(h, options = {}) {
@@ -9,6 +18,7 @@ export function createEndlessMode(h, options = {}) {
     bestElement = h.refs.endlessBest,
     onStart = null,
     onFinish = null,
+    random = Math.random,
   } = options;
 
   let game = null;
@@ -38,9 +48,16 @@ export function createEndlessMode(h, options = {}) {
 
   function nextWord() {
     game.word = pickWord(game.runIndex);
+    game.modifier = curveModifier(game.runIndex + 1);
+    game.multipliers = letterBoosts(game.word.word, game.modifier, random);
+    if (game.multipliers?.every((value) => value === 1)) game.modifier = null;
     game.runIndex += 1;
     game.hidden = !game.started;
-    h.showWord(game.word.word, { hidden: game.hidden });
+    h.showWord(game.word.word, {
+      hidden: game.hidden,
+      modifier: game.modifier,
+      multipliers: game.multipliers,
+    });
     updateHud();
   }
 
@@ -50,8 +67,13 @@ export function createEndlessMode(h, options = {}) {
       hearts: MAX_HEARTS,
       score: 0,
       combo: 0,
+      bestCombo: 0,
+      answered: 0,
+      correct: 0,
       runIndex: 0,
       word: null,
+      modifier: null,
+      multipliers: null,
       hidden: true,
       started: false,
       status: 'playing',
@@ -79,15 +101,19 @@ export function createEndlessMode(h, options = {}) {
   function answer(value) {
     if (!game || game.status !== 'playing' || game.hidden) return;
     const word = game.word.word;
-    const expected = tileValue(word);
+    const expected = expectedAnswer(word, game.multipliers, game.modifier);
     h.setGoVisible(false);
     h.setInputEnabled(false);
 
     if (value === expected) {
       game.combo += 1;
-      const points = roundScore({ word, elapsedMs: h.elapsedMs(), combo: game.combo });
+      game.answered += 1;
+      game.correct += 1;
+      game.bestCombo = Math.max(game.bestCombo, game.combo);
+      const points = roundScore({ word, elapsedMs: h.elapsedMs(), combo: game.combo }) + modifierBonus(game.modifier);
       game.score += points;
       h.playSuccess();
+      h.showTileValues(word, 'good', game.multipliers, game.modifier);
       h.celebrate();
       if (game.combo >= 5) h.unlock('combo-5');
       if (game.combo >= 10) h.unlock('combo-10');
@@ -95,7 +121,8 @@ export function createEndlessMode(h, options = {}) {
       if (game.score >= 500) h.unlock('endless-500');
       if (game.score >= 1000) h.unlock('endless-1000');
       const comboText = game.combo > 1 ? ` · ${game.combo} in a row` : '';
-      h.setFeedback(`+${points} — ${word} = ${expected}${comboText}`, 'good');
+      const modifierText = modifierLabel(game.modifier);
+      h.setFeedback(`+${points} — ${word} = ${expected}${modifierText ? ` · ${modifierText}` : ''}${comboText}`, 'good');
       updateHud();
       scheduleNext(900);
       return;
@@ -103,8 +130,10 @@ export function createEndlessMode(h, options = {}) {
 
     game.hearts -= 1;
     game.combo = 0;
+    game.answered += 1;
     h.playError();
-    h.setFeedback('Wrong — lose a heart.', 'bad');
+    h.showTileValues(word, 'bad', game.multipliers, game.modifier);
+    h.setFeedback(`${errorFeedback(value - expected)} — lose a heart.`, 'bad');
     updateHud();
 
     if (game.hearts === 0) {
@@ -116,8 +145,8 @@ export function createEndlessMode(h, options = {}) {
       if (onFinish) onFinish(game, best);
       h.showOverlay({
         title: 'Run over',
-        body: `Final score: ${game.score}. Best score: ${best}.`,
-        actionLabel: 'Play again',
+        body: `Final score: ${game.score}. Best score: ${best}. ${game.correct}/${game.answered} correct. Best combo: ${game.bestCombo}.`,
+        actionLabel: 'Go',
         onAction: () => start(),
       });
       return;

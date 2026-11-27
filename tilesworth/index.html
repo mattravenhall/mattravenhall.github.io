@@ -68,8 +68,8 @@
         <span>Daily Run</span>
       </button>
       <button class="mode-tab" type="button" data-mode="learn" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2V5Z"/><path d="M8 7h6M8 11h6"/></svg>
-        <span>Learn</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5v11M3.5 9v6M9.5 4v16M14.5 4v16M17.5 6.5v11M20.5 9v6M9.5 12h5"/></svg>
+        <span>Training</span>
       </button>
       <button class="mode-tab" type="button" data-mode="endless" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 12c-2-2.6-3.8-4-6.2-4a4 4 0 1 0 0 8c2.4 0 4.2-1.4 6.2-4 2-2.6 3.8-4 6.2-4a4 4 0 1 1 0 8c-2.4 0-4.2-1.4-6.2-4Z"/></svg>
@@ -100,6 +100,7 @@
           <div id="rack" class="rack" aria-label="Word tiles"></div>
           <button id="go-button" class="go-button" type="button" hidden>Go</button>
         </div>
+        <div id="modifier-banner" class="modifier-banner" aria-live="polite" hidden></div>
 
         <form id="answer-form" class="answer-form" autocomplete="off">
           <label class="sr-only" for="answer">How many points?</label>
@@ -107,6 +108,7 @@
           <button type="submit">Check</button>
         </form>
         <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+        <div id="guess-history" class="guess-history" aria-label="Previous guesses" hidden></div>
       </div>
 
       <section id="extras-learning" class="extras extras--stack" hidden>

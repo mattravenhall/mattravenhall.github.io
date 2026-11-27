@@ -1,4 +1,5 @@
 import { LETTER_VALUES, chooseEndlessWord } from './words.js';
+import { modifierAmount, modifierLabel } from './scoring.js';
 import * as audio from './audio.js';
 import {
   defaultDailyRecord,
@@ -15,7 +16,7 @@ import { createDailyRunMode } from './dailyRun.js';
 import { createLearningMode } from './learning.js';
 import { createEndlessMode } from './endless.js';
 import { availableThemeIds, defaultThemeId, resolveTheme, themeLabel } from './themes.js';
-import { BADGES, badgeLabel, readAchievements, unlockAchievement } from './achievements.js';
+import { BADGES, achievementDate, badgeDescription, badgeLabel, readAchievements, unlockAchievement } from './achievements.js';
 
 const byId = (id) => document.getElementById(id);
 
@@ -63,10 +64,12 @@ const refs = {
   rackArea: byId('rack-area'),
   rack: byId('rack'),
   goButton: byId('go-button'),
+  modifierBanner: byId('modifier-banner'),
   form: byId('answer-form'),
   answer: byId('answer'),
   submit: document.querySelector('#answer-form button'),
   feedback: byId('feedback'),
+  guessHistory: byId('guess-history'),
   progressLabel: byId('progress-label'),
   progressFill: byId('progress-fill'),
   celebration: byId('celebration'),
@@ -135,6 +138,17 @@ const h = {
 
   showWord(word, options = {}) {
     pendingWord = word;
+    this.setGuesses([]);
+    const modifier = options.modifier ?? null;
+    const multipliers = options.multipliers ?? null;
+    refs.modifierBanner.replaceChildren();
+    refs.modifierBanner.hidden = !modifier;
+    if (modifier) {
+      const chip = document.createElement('span');
+      chip.className = `modifier-chip modifier-chip--${String(modifier).split('-')[0]} modifier-chip--drop`;
+      chip.textContent = modifierLabel(modifier);
+      refs.modifierBanner.append(chip);
+    }
     refs.rack.replaceChildren();
     currentTiles = [...word].map((letter, index) => {
       const tile = document.createElement('span');
@@ -143,8 +157,17 @@ const h = {
       if (!options.hidden) {
         const letterNode = document.createElement('span');
         letterNode.className = 'letter';
+        letterNode.dataset.role = 'letter';
         letterNode.textContent = letter;
         tile.append(letterNode);
+      }
+      const multiplier = multipliers?.[index] ?? 1;
+      if (multiplier !== 1) {
+        const badge = document.createElement('span');
+        badge.className = 'tile-modifier';
+        badge.dataset.role = 'modifier';
+        badge.textContent = `×${multiplier}`;
+        tile.append(badge);
       }
       refs.rack.append(tile);
       return tile;
@@ -170,11 +193,12 @@ const h = {
     if (!pendingWord) return;
     let revealed = false;
     currentTiles.forEach((tile, index) => {
-      if (tile.children.length === 0) {
+      if (![...tile.children].some((child) => child.dataset.role === 'letter')) {
         const letterNode = document.createElement('span');
         letterNode.className = 'letter';
+        letterNode.dataset.role = 'letter';
         letterNode.textContent = pendingWord[index];
-        tile.append(letterNode);
+        tile.prepend(letterNode);
         revealed = true;
       }
       tile.className = 'tile';
@@ -195,22 +219,25 @@ const h = {
     refs.rackArea.classList.toggle('is-waiting', visible);
   },
 
-  showTileValues(word, kind) {
+  showTileValues(word, kind, multipliers = null, modifier = null) {
     this.clearTileValues();
+    const wordMultiplier = String(modifier ?? '').startsWith('word-') ? modifierAmount(modifier) : 1;
     [...word].forEach((letter, index) => {
       const tile = currentTiles[index];
       if (!tile) return;
       tile.className = `tile tile--${kind}`;
       const badge = document.createElement('span');
       badge.className = 'tile-value-badge';
-      badge.textContent = String(LETTER_VALUES[letter] ?? '');
+      badge.dataset.role = 'value';
+      badge.textContent = String((LETTER_VALUES[letter] ?? 0) * (multipliers?.[index] ?? wordMultiplier));
       tile.append(badge);
     });
   },
 
   clearTileValues() {
     for (const tile of currentTiles) {
-      if (tile.children.length > 1) tile.replaceChildren(tile.children[0]);
+      const keep = [...tile.children].filter((child) => ['letter', 'modifier'].includes(child.dataset.role));
+      tile.replaceChildren(...keep);
       tile.className = 'tile';
     }
   },
@@ -229,6 +256,35 @@ const h = {
   setFeedback(message, kind = '') {
     refs.feedback.textContent = message;
     refs.feedback.className = kind ? `feedback feedback--${kind}` : 'feedback';
+  },
+
+  setGuesses(values, correct = null) {
+    refs.guessHistory.replaceChildren();
+    refs.guessHistory.hidden = values.length === 0;
+    if (!values.length) return;
+    const label = document.createElement('span');
+    label.className = 'guess-history__label';
+    label.textContent = 'Guesses';
+    const chips = document.createElement('span');
+    chips.className = 'guess-history__chips';
+    for (const value of values) {
+      const right = value === correct;
+      const chip = document.createElement('span');
+      chip.className = `guess-chip guess-chip--${right ? 'good' : 'bad'}`;
+      chip.textContent = String(value);
+      chip.setAttribute('aria-label', `${value}, ${right ? 'correct' : 'wrong'}`);
+      chips.append(chip);
+    }
+    refs.guessHistory.append(label, chips);
+  },
+
+  markRepeatGuess(value) {
+    const chips = refs.guessHistory.children[1]?.children ?? [];
+    const chip = chips.find((node) => node.textContent === String(value));
+    if (!chip) return;
+    chip.classList.remove('guess-chip--repeat');
+    void chip.offsetWidth;
+    chip.classList.add('guess-chip--repeat');
   },
 
   setProgress({ value, max, label }) {
@@ -308,6 +364,10 @@ const h = {
     const dismiss = overlayDismiss;
     overlayDismiss = null;
     if (dismiss) dismiss();
+  },
+
+  showProgress(startView = 'progress') {
+    showProgress(startView);
   },
 
   playSuccess() {
@@ -445,7 +505,7 @@ const MODE_INTROS = {
     example: 'QUIZ',
   },
   learn: {
-    title: 'Learn',
+    title: 'Training',
     lines: [
       'Five bands move from single tiles to longer words.',
       'No timer, hearts or score. Wrong answers show the tile values so you can retry.',
@@ -530,13 +590,30 @@ function createBadgesPanel() {
   panel.className = 'badge-grid';
   for (const badge of BADGES) {
     const owned = unlocked.includes(badge.id);
-    const card = document.createElement('div');
+    const card = document.createElement('button');
+    card.type = 'button';
     card.className = `badge-card${owned ? '' : ' badge-card--locked'}`;
-    if (!owned) card.setAttribute('aria-label', 'Locked badge');
+    if (!owned) {
+      card.disabled = true;
+      card.setAttribute('aria-label', 'Locked badge');
+    } else {
+      const achieved = achievementDate(badge.id);
+      card.setAttribute(
+        'aria-label',
+        achieved ? `${badge.label}, achieved ${achieved}` : `${badge.label}, achievement date unavailable`,
+      );
+      card.addEventListener('click', () => h.showOverlay({
+        title: badge.label,
+        body: `${badgeDescription(badge.id)}${achieved ? ` Achieved ${achieved}.` : ' Achieved before badge dates were recorded.'}`,
+        actionLabel: 'Close',
+        onAction: () => showProgress('badges'),
+      }));
+    }
     const icon = document.createElement('span');
     icon.className = 'badge-card__icon';
     icon.innerHTML = badgeSvg(owned ? badge.id : 'locked');
     const label = document.createElement('span');
+    label.className = 'badge-card__label';
     label.textContent = owned ? badge.label : '???';
     card.append(icon, label);
     panel.append(card);
@@ -544,8 +621,8 @@ function createBadgesPanel() {
   return panel;
 }
 
-function showProgress() {
-  let view = 'progress';
+function showProgress(startView = 'progress') {
+  let view = startView;
   const panel = document.createElement('div');
   panel.className = 'progress-panel';
 
@@ -607,6 +684,7 @@ function resetAllProgress() {
   write('learning', defaultLearningProgress());
   write('endlessBest', 0);
   write('achievements', []);
+  write('achievementDates', {});
   refreshActiveMode();
   updateDevStatus();
 }
@@ -633,6 +711,11 @@ function setDummyProgress() {
   });
   write('endlessBest', 275);
   write('achievements', ['first-solve', 'streak-3', 'band-clear']);
+  write('achievementDates', {
+    'first-solve': today,
+    'streak-3': shiftDayKey(today, -1),
+    'band-clear': shiftDayKey(today, -2),
+  });
   refreshActiveMode();
   updateDevStatus();
 }
@@ -739,7 +822,7 @@ refs.soundToggle.addEventListener('click', () => {
 
 refs.brandTickle.addEventListener('click', tickleBrand);
 refs.infoToggle.addEventListener('click', () => showModeIntro(activeId, true));
-refs.progressToggle.addEventListener('click', showProgress);
+refs.progressToggle.addEventListener('click', () => showProgress());
 
 refs.endlessDifficultyButtons.forEach((button) => {
   button.addEventListener('click', () => {
@@ -770,7 +853,7 @@ refs.importCode.addEventListener('click', () => {
 });
 
 refs.resetProgress.addEventListener('click', () => {
-  if (window.confirm && !window.confirm('Reset all learning progress?')) return;
+  if (window.confirm && !window.confirm('Reset all training progress?')) return;
   modes.learn.resetProgress();
 });
 

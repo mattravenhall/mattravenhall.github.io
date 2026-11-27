@@ -686,6 +686,23 @@ button:disabled {
   to { opacity: 1; transform: translateY(0) rotate(0); }
 }
 
+.tile-modifier {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 3;
+  min-width: 20px;
+  padding: 2px 4px;
+  border-radius: 6px;
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-family: system-ui, sans-serif;
+  font-size: 0.62rem;
+  font-weight: 900;
+  line-height: 1;
+  animation: modifier-drop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.35) both;
+}
+
 .tile--waiting {
   animation: none;
 }
@@ -728,6 +745,11 @@ button:disabled {
   font-size: clamp(18px, 5vw, 26px);
   font-weight: 800;
   animation: value-pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.tile--good .tile-value-badge {
+  background: var(--good-fill);
+  color: var(--primary-ink);
 }
 
 .tile--bad .tile-value-badge {
@@ -796,6 +818,105 @@ button:disabled {
 
 .feedback--bad {
   color: var(--bad);
+}
+
+.guess-history {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.guess-history__label {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.guess-history__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.guess-chip {
+  min-width: 38px;
+  padding: 5px 10px;
+  border: 1px solid var(--chip-border);
+  border-radius: var(--radius-sm);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  animation: value-pop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.guess-chip--bad {
+  background: var(--bad-fill);
+  color: var(--primary-ink);
+}
+
+.guess-chip--good {
+  background: var(--good-fill);
+  color: var(--primary-ink);
+}
+
+.guess-chip--bad::before {
+  content: '×';
+  margin-right: 5px;
+  opacity: 0.75;
+}
+
+.guess-chip--good::before {
+  content: '✓';
+  margin-right: 5px;
+}
+
+.guess-chip--repeat {
+  animation: guess-shake 0.32s ease-in-out;
+}
+
+@keyframes guess-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.modifier-banner {
+  display: flex;
+  justify-content: center;
+  min-height: 34px;
+  margin-bottom: 8px;
+}
+
+.modifier-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+
+.modifier-chip--word {
+  background: var(--good-fill);
+}
+
+.modifier-chip--drop {
+  animation: modifier-drop 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.35) both;
+}
+
+@keyframes modifier-drop {
+  0% { opacity: 0; transform: translateY(-28px) scale(0.6) rotate(-8deg); }
+  65% { opacity: 1; transform: translateY(3px) scale(1.08) rotate(2deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
 }
 
 .extras {
@@ -1173,8 +1294,16 @@ button:disabled {
 }
 
 .overlay-progress__panel .streak-day {
+  min-height: 0;
+  padding: 0;
   border-radius: 5px;
   font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.overlay-progress__panel .streak-day:disabled {
+  cursor: default;
+  opacity: 1;
 }
 
 .info-line + .info-line {
@@ -1219,6 +1348,19 @@ button:disabled {
   display: block;
   width: 22px;
   height: 22px;
+}
+
+.badge-card__label {
+  font-size: 0.66rem;
+  line-height: 1.15;
+}
+
+.badge-card:disabled {
+  opacity: 1;
+}
+
+.badge-card:not(:disabled):hover {
+  border-color: var(--primary);
 }
 
 .badge-card--locked {

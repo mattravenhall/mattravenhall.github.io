@@ -1,5 +1,5 @@
 import { BANDS, pickLearningWord } from './words.js';
-import { tileValue } from './scoring.js';
+import { curveModifier, errorFeedback, expectedAnswer, letterBoosts, modifierLabel } from './scoring.js';
 import {
   decodeProgress,
   defaultLearningProgress,
@@ -20,6 +20,9 @@ export function createLearningMode(h) {
 
   let progress = defaultLearningProgress();
   let word = null;
+  let guesses = [];
+  let currentModifier = null;
+  let currentMultipliers = null;
   let valueTimer = null;
 
   function clearValueTimer() {
@@ -105,7 +108,15 @@ export function createLearningMode(h) {
 
   function nextWord() {
     word = pickLearningWord(progress.band, word?.word);
-    h.showWord(word.word, { showTimer: false });
+    guesses = [];
+    currentModifier = progress.band >= 3 ? curveModifier(progress.bandCorrect + 1, 3) : null;
+    currentMultipliers = letterBoosts(word.word, currentModifier);
+    if (currentMultipliers?.every((value) => value === 1)) currentModifier = null;
+    h.showWord(word.word, {
+      showTimer: false,
+      modifier: currentModifier,
+      multipliers: currentMultipliers,
+    });
     updateHud();
   }
 
@@ -143,20 +154,28 @@ export function createLearningMode(h) {
     updateHud();
     updateExtras();
     renderOverview();
-    h.setFeedback('Learning progress reset.', 'good');
+    h.setFeedback('Training progress reset.', 'good');
     nextWord();
   }
 
   function answer(value) {
     if (!word || valueTimer !== null) return;
-    const expected = tileValue(word.word);
+    const expected = expectedAnswer(word.word, currentMultipliers, currentModifier);
+    const modifierSuffix = modifierLabel(currentModifier) ? ` (${modifierLabel(currentModifier)})` : '';
+    if (guesses.includes(value)) {
+      h.markRepeatGuess(value);
+      h.setFeedback(`${value} already guessed — try another number.`, 'bad');
+      return;
+    }
+    guesses.push(value);
+    h.setGuesses(guesses, expected);
     clearValueTimer();
     h.setInputEnabled(false);
 
     if (value !== expected) {
       h.playError();
-      h.showTileValues(word.word, 'bad');
-      h.setFeedback(`Not quite — ${word.word} = ${expected}. Try again.`, 'bad');
+      h.showTileValues(word.word, 'bad', currentMultipliers, currentModifier);
+      h.setFeedback(`${errorFeedback(value - expected)} — ${word.word} = ${expected}${modifierSuffix}. Try again.`, 'bad');
       valueTimer = setTimeout(() => {
         valueTimer = null;
         h.clearTileValues();
@@ -188,13 +207,13 @@ export function createLearningMode(h) {
     }
     if (progress.completedBands.length === BANDS.length) h.unlock('band-master');
     if (Object.keys(progress.mastered).length >= 25) h.unlock('learn-25');
-    h.showTileValues(word.word, 'good');
+    h.showTileValues(word.word, 'good', currentMultipliers, currentModifier);
     h.setFeedback(
       !completed
-        ? `Correct — ${word.word} = ${expected}.`
+        ? `Correct — ${word.word} = ${expected}${modifierSuffix}.`
         : advanced
-          ? `Band ${completedBand} complete — band ${progress.band} unlocked! ${word.word} = ${expected}.`
-          : `Band ${completedBand} complete! ${word.word} = ${expected}.`,
+          ? `Band ${completedBand} complete — band ${progress.band} unlocked! ${word.word} = ${expected}${modifierSuffix}.`
+          : `Band ${completedBand} complete! ${word.word} = ${expected}${modifierSuffix}.`,
       'good',
     );
     updateExtras();

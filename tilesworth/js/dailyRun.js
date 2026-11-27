@@ -47,5 +47,6 @@ export function createDailyRunMode(h) {
     bestElement: h.refs.dailyRunOverall,
     onStart: prepare,
     onFinish: finish,
+    random: () => random(),
   });
 }

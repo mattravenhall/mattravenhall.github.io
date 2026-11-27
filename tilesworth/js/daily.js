@@ -1,5 +1,5 @@
 import { WORDS } from './words.js';
-import { MAX_HEARTS, tileValue } from './scoring.js';
+import { MAX_HEARTS, errorFeedback, tileValue } from './scoring.js';
 import { dateKey, dailyWord, shiftDayKey } from './schedule.js';
 import { defaultDailyRecord, read, readDailyRecord, write } from './state.js';
 import { streakCalendar } from './streak.js';
@@ -15,19 +15,31 @@ export function createDailyMode(h) {
   function dayDetails(cell) {
     const saved = record.days[cell.key];
     if (!saved) return '';
-    const time = Number.isFinite(saved.elapsedMs)
-      ? `${(saved.elapsedMs / 1000).toFixed(1)}s`
-      : `${saved.guesses} guesses`;
-    return `${saved.word}: ${time}`;
+    const result = saved.solved ? 'Solved' : 'Missed';
+    const guesses = `${saved.guesses ?? 0} ${saved.guesses === 1 ? 'guess' : 'guesses'}`;
+    const elapsed = Number.isFinite(saved.elapsedMs) ? ` in ${(saved.elapsedMs / 1000).toFixed(1)}s` : '';
+    return `${result} ${saved.word} with ${guesses}${elapsed}.`;
+  }
+
+  function showDayDetails(cell) {
+    h.showOverlay({
+      title: cell.key,
+      body: dayDetails(cell),
+      actionLabel: 'Close',
+      onAction: () => h.showProgress('progress'),
+    });
   }
 
   function appendCalendarCells(target) {
     for (const cell of streakCalendar(record, dateKey(new Date()))) {
-      const node = document.createElement('span');
+      const node = document.createElement(cell ? 'button' : 'span');
       if (!cell) {
         node.className = 'streak-day streak-day--blank';
       } else {
         const details = dayDetails(cell);
+        node.type = 'button';
+        node.disabled = !details;
+        if (details) node.addEventListener('click', () => showDayDetails(cell));
         node.className = `streak-day streak-day--${cell.status}${cell.today ? ' streak-day--today' : ''}`;
         if (details) node.title = details;
         node.setAttribute(
@@ -109,7 +121,7 @@ export function createDailyMode(h) {
     progressHiddenDate = read(PROGRESS_HIDDEN_KEY, null);
     const key = dateKey(new Date());
     const entry = dailyWord(key, DAILY_POOL);
-    game = { key, entry, hearts: MAX_HEARTS, guesses: 0, finished: false };
+    game = { key, entry, hearts: MAX_HEARTS, guesses: 0, guessed: [], finished: false };
 
     h.showWord(entry.word, { showTimer: false });
     updateHud();
@@ -135,10 +147,18 @@ export function createDailyMode(h) {
   function answer(value) {
     if (!game || game.finished) return;
     const expected = tileValue(game.entry.word);
+    if (game.guessed.includes(value)) {
+      h.markRepeatGuess(value);
+      h.setFeedback(`${value} already guessed — try another number.`, 'bad');
+      return;
+    }
+    game.guessed.push(value);
     game.guesses += 1;
+    h.setGuesses(game.guessed, expected);
 
     if (value === expected) {
       h.playSuccess();
+      h.showTileValues(game.entry.word, 'good');
       const previousStreak = record.currentStreak;
       if (record.lastCompletedDate !== game.key) {
         const continued = record.lastCompletedDate === null
@@ -176,6 +196,7 @@ export function createDailyMode(h) {
 
     if (game.hearts === 0) {
       game.finished = true;
+      h.showTileValues(game.entry.word, 'bad');
       const previousStreak = record.currentStreak;
       record.days[game.key] = {
         solved: false,
@@ -186,7 +207,7 @@ export function createDailyMode(h) {
       record.currentStreak = 0;
       write('daily', record);
       updateHud();
-      h.setFeedback('Out of hearts — try again tomorrow.', 'bad');
+      h.setFeedback(`${errorFeedback(value - expected)} Out of hearts — try again tomorrow.`, 'bad');
       showResult(
         'Out of hearts',
         'Your streak has been reset. Try again tomorrow.',
@@ -197,7 +218,7 @@ export function createDailyMode(h) {
 
     updateHud();
     const remaining = `${game.hearts} ${game.hearts === 1 ? 'heart' : 'hearts'} left.`;
-    h.setFeedback(`Not quite. ${remaining}`, 'bad');
+    h.setFeedback(`${errorFeedback(value - expected)} ${remaining}`, 'bad');
   }
 
   function stop() {}
