@@ -4,6 +4,7 @@ import * as audio from './audio.js';
 import {
   defaultDailyRecord,
   defaultDailyRunRecord,
+  defaultDrillsRecord,
   defaultLearningProgress,
   read,
   readPrefs,
@@ -15,6 +16,7 @@ import { createDailyMode } from './daily.js';
 import { createDailyRunMode } from './dailyRun.js';
 import { createLearningMode } from './learning.js';
 import { createEndlessMode } from './endless.js';
+import { createDrillsMode } from './drills.js';
 import { availableThemeIds, defaultThemeId, resolveTheme, themeLabel } from './themes.js';
 import { BADGES, achievementDate, badgeDescription, badgeLabel, readAchievements, unlockAchievement } from './achievements.js';
 
@@ -50,6 +52,7 @@ const refs = {
   brandTickle: byId('brand-tickle'),
   soundToggle: byId('sound-toggle'),
   infoToggle: byId('info-toggle'),
+  changelogToggle: byId('changelog-toggle'),
   progressToggle: byId('progress-toggle'),
   modeButtons: [...document.querySelectorAll('[data-mode]')],
   levelSelect: byId('level-select'),
@@ -85,6 +88,14 @@ const refs = {
   importCode: byId('import-code'),
   endlessBest: byId('endless-best'),
   endlessDifficultyButtons: [...document.querySelectorAll('[data-endless-difficulty]')],
+  drillSetup: byId('drill-setup'),
+  drillStart: byId('drill-start'),
+  drillStop: byId('drill-stop'),
+  drillTimeButtons: [...document.querySelectorAll('[data-drill-time]')],
+  drillTime: byId('drill-time'),
+  drillAttempts: byId('drill-attempts'),
+  drillAverage: byId('drill-average'),
+  drillBest: byId('drill-best'),
   overlay: byId('overlay'),
   overlayTitle: byId('overlay-title'),
   overlayBody: byId('overlay-body'),
@@ -102,6 +113,7 @@ const extras = {
   'daily-run': byId('extras-daily-run'),
   learn: byId('extras-learning'),
   endless: byId('extras-endless'),
+  drills: byId('extras-drills'),
 };
 
 let shownAt = null;
@@ -114,6 +126,7 @@ let toastTimer = null;
 let celebrationTimer = null;
 let overlayDismiss = null;
 let timerInterval = null;
+let drillLimitMs = 60000;
 const devParam = new URLSearchParams(window.location.search ?? '').get('dev');
 let devMode = devParam === '1';
 
@@ -395,6 +408,7 @@ const modes = {
   endless: createEndlessMode(h, {
     pickWord: (runIndex, random = Math.random) => chooseEndlessWord(runIndex, random, endlessDifficulty()),
   }),
+  drills: createDrillsMode(h, { onFinish: showDrillStats }),
 };
 
 function setWeather(theme) {
@@ -480,6 +494,9 @@ const BADGE_ICONS = {
   'daily-run-500': '<path d="M5 21V4M5 5h12l-3 4 3 4H5"/>',
   'endless-500': '<path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H5v2a3 3 0 0 0 3 3M16 6h3v2a3 3 0 0 1-3 3M12 13v4M9 21h6"/>',
   'endless-1000': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',
+  'drill-50': '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/>',
+  'drill-streak-10': '<path d="M13 2 5 13h6l-1 9 9-12h-6l1-8ZM4 4h3M17 4h3"/>',
+  'drill-accuracy-90': '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
   locked: '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
 };
 
@@ -520,7 +537,40 @@ const MODE_INTROS = {
     ],
     example: 'QUIZ',
   },
+  drills: {
+    title: 'Drills',
+    lines: [
+      'Choose a 30s, 1m, 5m or endless run, then Stop to see your stats.',
+      'Single tiles keep coming with a ×2 or ×3 modifier every third tile.',
+    ],
+    example: 'A',
+  },
 };
+
+const CHANGELOG = Object.freeze([
+  {
+    id: '2026-11-27-drills',
+    date: '2026-11-27',
+    title: 'Drills and badges',
+    items: [
+      'Drills: 30s, 1m, 5m or endless single-tile runs with letter modifiers.',
+      'Stop button and timed summary with accuracy, average speed and best streak.',
+      'Badges now cover every mode, including Drills.',
+      'Top-right What’s new button shows changes since your last visit.',
+    ],
+  },
+  {
+    id: '2026-11-27-polish',
+    date: '2026-11-27',
+    title: 'Progress and feedback',
+    items: [
+      'Tile modifiers in Endless and Training, with bonus points for boosted answers.',
+      'Wrong guesses show their tile values and a graded hint.',
+      'Daily Word guess history blocks repeat guesses.',
+      'Badge popups show descriptions and unlock dates.',
+    ],
+  },
+]);
 
 function exampleImage(word) {
   const total = [...word].reduce((sum, letter) => sum + LETTER_VALUES[letter], 0);
@@ -671,6 +721,91 @@ function tickleBrand() {
   vibrate([12, 20, 12]);
 }
 
+function drillLimitLabel(limitMs) {
+  if (!limitMs) return 'Endless';
+  return limitMs >= 60000 ? `${limitMs / 60000}m` : `${limitMs / 1000}s`;
+}
+
+function showDrillSetup() {
+  modes.drills.stop();
+  h.showWord('');
+  h.setGoVisible(false);
+  h.setInputEnabled(false);
+  h.setFeedback('');
+  refs.drillSetup.hidden = false;
+  refs.drillStart.hidden = false;
+  refs.drillStop.hidden = true;
+  refs.drillTime.textContent = drillLimitLabel(drillLimitMs);
+  for (const button of refs.drillTimeButtons) {
+    button.setAttribute('aria-pressed', String(Number(button.dataset.drillTime) === drillLimitMs));
+  }
+}
+
+function startDrills() {
+  refs.drillSetup.hidden = true;
+  refs.drillStart.hidden = true;
+  refs.drillStop.hidden = false;
+  modes.drills.start(drillLimitMs);
+}
+
+function showDrillStats(stats) {
+  refs.drillSetup.hidden = false;
+  refs.drillStart.hidden = false;
+  refs.drillStop.hidden = true;
+  h.showOverlay({
+    title: 'Drills complete',
+    body: `${stats.limitLabel}: ${stats.correct}/${stats.attempts} correct (${stats.accuracy}% accuracy). Average ${(stats.averageMs / 1000).toFixed(2)}s per tile. Best streak ${stats.bestStreak}.`,
+    actionLabel: 'Done',
+  });
+}
+
+function showChangelog() {
+  const seen = read('changelogSeen', '');
+  const seenIndex = CHANGELOG.findIndex((entry) => entry.id === seen);
+  const newCount = seenIndex < 0 ? CHANGELOG.length : seenIndex;
+  const panel = document.createElement('div');
+  panel.className = 'changelog';
+
+  CHANGELOG.forEach((entry, index) => {
+    const section = document.createElement('section');
+    section.className = 'changelog-entry';
+    const head = document.createElement('div');
+    head.className = 'changelog-entry__head';
+    const title = document.createElement('span');
+    title.className = 'changelog-entry__title';
+    title.textContent = entry.title;
+    const meta = document.createElement('span');
+    const date = document.createElement('span');
+    date.className = 'changelog-entry__date';
+    date.textContent = entry.date;
+    meta.append(date);
+    if (index < newCount) {
+      const pill = document.createElement('span');
+      pill.className = 'changelog-entry__new';
+      pill.textContent = 'New';
+      meta.append(' ', pill);
+    }
+    head.append(title, meta);
+
+    const list = document.createElement('ul');
+    for (const item of entry.items) {
+      const li = document.createElement('li');
+      li.textContent = item;
+      list.append(li);
+    }
+    section.append(head, list);
+    panel.append(section);
+  });
+
+  h.showOverlay({
+    title: "What's new",
+    body: newCount ? `${newCount} update${newCount === 1 ? '' : 's'} since your last visit.` : "You're up to date.",
+    panel,
+    actionLabel: 'Close',
+  });
+  write('changelogSeen', CHANGELOG[0].id);
+}
+
 function refreshActiveMode() {
   if (activeId) switchMode(activeId);
 }
@@ -681,6 +816,7 @@ function resetAllProgress() {
   write('dailyProgressHidden', null);
   write('dailyRun', defaultDailyRunRecord());
   write('dailyRunBest', 0);
+  write('drills', defaultDrillsRecord());
   write('learning', defaultLearningProgress());
   write('endlessBest', 0);
   write('achievements', []);
@@ -703,6 +839,7 @@ function setDummyProgress() {
   });
   write('dailyRun', { days: { [today]: { best: 240, score: 180 } } });
   write('dailyRunBest', 320);
+  write('drills', { attempts: 60, correct: 55, bestStreak: 12 });
   write('learning', {
     band: 3,
     bandCorrect: 4,
@@ -710,11 +847,12 @@ function setDummyProgress() {
     mastered: { A: 2, AT: 3, THE: 1, QUIZ: 2 },
   });
   write('endlessBest', 275);
-  write('achievements', ['first-solve', 'streak-3', 'band-clear']);
+  write('achievements', ['first-solve', 'streak-3', 'band-clear', 'drill-accuracy-90']);
   write('achievementDates', {
     'first-solve': today,
     'streak-3': shiftDayKey(today, -1),
     'band-clear': shiftDayKey(today, -2),
+    'drill-accuracy-90': shiftDayKey(today, -3),
   });
   refreshActiveMode();
   updateDevStatus();
@@ -746,9 +884,13 @@ function switchMode(id) {
   refs.playArea.hidden = false;
   refs.answer.value = '';
   h.setFeedback('');
-  activeMode.start();
+  if (id === 'drills') {
+    showDrillSetup();
+  } else {
+    activeMode.start();
+    showModeIntro(id);
+  }
   updateDevStatus();
-  showModeIntro(id);
 }
 
 refs.modeButtons.forEach((button) => {
@@ -822,7 +964,20 @@ refs.soundToggle.addEventListener('click', () => {
 
 refs.brandTickle.addEventListener('click', tickleBrand);
 refs.infoToggle.addEventListener('click', () => showModeIntro(activeId, true));
+refs.changelogToggle.addEventListener('click', showChangelog);
 refs.progressToggle.addEventListener('click', () => showProgress());
+
+refs.drillTimeButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    drillLimitMs = Number(button.dataset.drillTime);
+    for (const option of refs.drillTimeButtons) {
+      option.setAttribute('aria-pressed', String(option === button));
+    }
+    refs.drillTime.textContent = drillLimitLabel(drillLimitMs);
+  });
+});
+refs.drillStart.addEventListener('click', startDrills);
+refs.drillStop.addEventListener('click', () => modes.drills.finish());
 
 refs.endlessDifficultyButtons.forEach((button) => {
   button.addEventListener('click', () => {

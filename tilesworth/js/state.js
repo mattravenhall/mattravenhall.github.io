@@ -48,6 +48,10 @@ export function defaultDailyRunRecord() {
   return { days: {} };
 }
 
+export function defaultDrillsRecord() {
+  return { attempts: 0, correct: 0, bestStreak: 0 };
+}
+
 export function readPrefs() {
   const prefs = read('prefs', defaultPrefs());
   const theme = KNOWN_THEMES.has(prefs?.theme) ? prefs.theme : 'classic';
@@ -75,6 +79,15 @@ export function readDailyRunRecord() {
   const record = read('dailyRun', defaultDailyRunRecord());
   return {
     days: record?.days && typeof record.days === 'object' ? { ...record.days } : {},
+  };
+}
+
+export function readDrillsRecord() {
+  const record = read('drills', defaultDrillsRecord());
+  return {
+    attempts: nonNegativeInt(record?.attempts),
+    correct: nonNegativeInt(record?.correct),
+    bestStreak: nonNegativeInt(record?.bestStreak),
   };
 }
 

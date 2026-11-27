@@ -467,7 +467,7 @@ button:disabled {
 
 .modes {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 8px;
   padding: 8px;
   margin-bottom: 20px;
@@ -1306,6 +1306,56 @@ button:disabled {
   opacity: 1;
 }
 
+.changelog {
+  display: grid;
+  gap: 14px;
+  text-align: left;
+}
+
+.changelog-entry {
+  padding-left: 12px;
+  border-left: 3px solid var(--primary);
+}
+
+.changelog-entry__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+
+.changelog-entry__title {
+  font-weight: 800;
+}
+
+.changelog-entry__date,
+.changelog-entry__new {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.changelog-entry__date {
+  color: var(--muted);
+}
+
+.changelog-entry__new {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+.changelog-entry ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
 .info-line + .info-line {
   margin-top: 10px;
 }
@@ -1481,9 +1531,12 @@ button:disabled {
   }
 
   .mode-tab {
-    gap: 6px;
-    padding: 10px 4px;
-    font-size: 0.7rem;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 3px;
+    font-size: 0.62rem;
+    text-align: center;
+    white-space: normal;
   }
 
   .mode-tab svg {

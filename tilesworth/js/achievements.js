@@ -17,6 +17,9 @@ export const BADGES = Object.freeze([
   { id: 'daily-run-500', label: 'Daily run 500', description: 'Score 500 points in a Daily Run.' },
   { id: 'endless-500', label: 'Endless 500', description: 'Score 500 points in Endless.' },
   { id: 'endless-1000', label: 'Endless 1000', description: 'Score 1000 points in Endless.' },
+  { id: 'drill-50', label: '50 drills', description: 'Answer 50 Drills tiles.' },
+  { id: 'drill-streak-10', label: 'Drill streak x10', description: 'Answer ten Drills tiles in a row.' },
+  { id: 'drill-accuracy-90', label: '90% accurate', description: 'Reach 90% Drills accuracy after 20 answers.' },
 ]);
 
 const LABELS = new Map(BADGES.map((badge) => [badge.id, badge.label]));
