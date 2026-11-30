@@ -23,6 +23,7 @@ export function createLearningMode(h) {
   let guesses = [];
   let currentModifier = null;
   let currentMultipliers = null;
+  let sessionKey = null;
   let valueTimer = null;
 
   function clearValueTimer() {
@@ -106,28 +107,42 @@ export function createLearningMode(h) {
     });
   }
 
+  function progressKey(currentProgress) {
+    return `${currentProgress.band}:${currentProgress.bandCorrect}`;
+  }
+
+  function renderCurrentWord() {
+    h.showWord(word.word, {
+      showTimer: false,
+      modifier: currentModifier,
+      multipliers: currentMultipliers,
+    });
+    h.setGuesses(guesses, expectedAnswer(word.word, currentMultipliers, currentModifier));
+  }
+
   function nextWord() {
     word = pickLearningWord(progress.band, word?.word);
     guesses = [];
     currentModifier = progress.band >= 3 ? curveModifier(progress.bandCorrect + 1, 3) : null;
     currentMultipliers = letterBoosts(word.word, currentModifier);
     if (currentMultipliers?.every((value) => value === 1)) currentModifier = null;
-    h.showWord(word.word, {
-      showTimer: false,
-      modifier: currentModifier,
-      multipliers: currentMultipliers,
-    });
+    sessionKey = progressKey(progress);
+    renderCurrentWord();
     updateHud();
   }
 
   function start() {
     clearValueTimer();
     progress = readLearningProgress();
-    word = null;
     h.setFeedback('');
     updateExtras();
     renderOverview();
-    nextWord();
+    if (word && sessionKey === progressKey(progress)) {
+      renderCurrentWord();
+      updateHud();
+    } else {
+      nextWord();
+    }
   }
 
   function jumpToBand(band) {
