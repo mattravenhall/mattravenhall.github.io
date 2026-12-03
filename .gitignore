@@ -1,1 +1,6 @@
 _site/
+node_modules/
+npm-debug.log
+*.log
+.env
+.DS_Store
