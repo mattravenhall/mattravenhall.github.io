@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0a0d0b">
+    <title>Tactical Cogitator</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='8' fill='%230a0d0b'/><circle cx='50' cy='50' r='30' fill='none' stroke='%23d8b25a' stroke-width='10'/><circle cx='50' cy='50' r='12' fill='%23ff7a45'/></svg>">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div class="container" id="main" tabindex="-1">
+        <header class="site-header">
+            <h1>Tactical Cogitator</h1>
+            <p class="site-subtitle">Kill Team Probability Engine</p>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Calculators">
+            <button class="tab active" id="tab-shooting" role="tab" aria-selected="true" aria-controls="shooting" tabindex="0" data-tab="shooting" onclick="switchTab(this)">Shooting</button>
+            <button class="tab" id="tab-fighting" role="tab" aria-selected="false" aria-controls="fighting" tabindex="-1" data-tab="fighting" onclick="switchTab(this)">Fight</button>
+            <button class="tab" id="tab-comparison" role="tab" aria-selected="false" aria-controls="comparison" tabindex="-1" data-tab="comparison" onclick="switchTab(this)">Team Comparison</button>
+            <button class="tab" id="tab-teamref" role="tab" aria-selected="false" aria-controls="teamref" tabindex="-1" data-tab="teamref" onclick="switchTab(this)">Team Reference</button>
+        </div>
+
+        <div id="shooting" class="panel active" role="tabpanel" aria-labelledby="tab-shooting" tabindex="0">
+            <h2 class="section-title">Shooting Attack Calculator</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="shoot-mode">Mode</label>
+                    <select id="shoot-mode">
+                        <option value="single" selected>Single Weapon</option>
+                        <option value="compare">Compare Two Weapons</option>
+                    </select>
+                </div>
+            </div>
+            <div class="info-box" id="shoot-mode-info">Resolve one weapon profile against the target.</div>
+            <div class="form-group checkbox-group" id="shoot-custom-group" style="justify-content: left;">
+                <input type="checkbox" id="shoot-custom-stats">
+                <label for="shoot-custom-stats">Use Custom Stats</label>
+            </div>
+            <div class="form-grid" style="margin-top: 16px;">
+                <div class="form-group" id="shoot-team-group">
+                    <label for="shoot-team">Team</label>
+                    <select id="shoot-team"></select>
+                </div>
+                <div class="form-group hidden" id="shoot-operative-group">
+                    <label for="shoot-operative">Attacker Operative</label>
+                    <select id="shoot-operative"></select>
+                </div>
+                <div class="form-group hidden" id="shoot-weapon-group">
+                    <label for="shoot-weapon" id="shoot-weapon-label">Weapon</label>
+                    <select id="shoot-weapon"></select>
+                </div>
+                <div class="form-group hidden" id="shoot-weapon2-group">
+                    <label for="shoot-weapon2">Second Weapon</label>
+                    <select id="shoot-weapon2"></select>
+                </div>
+            </div>
+
+            <div class="form-grid hidden" id="shoot-stats-group" style="margin-top: 16px;">
+                <div class="form-group">
+                    <label for="shoot-atk">Atk</label>
+                    <input type="number" id="shoot-atk" value="4" min="1" max="20" disabled style="width: 60px; text-align: center;">
+                </div>
+                <div class="form-group">
+                    <label for="shoot-hit">Hit</label>
+                    <input type="number" id="shoot-hit" value="4" min="1" max="6" disabled style="width: 60px; text-align: center;">
+                </div>
+                <div class="form-group">
+                    <label for="shoot-normal-dmg">DMG</label>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <input type="number" id="shoot-normal-dmg" aria-label="Normal damage" value="4" min="0" max="20" disabled style="width: 60px; text-align: center;">
+                        <span aria-hidden="true">/</span>
+                        <input type="number" id="shoot-crit-dmg" aria-label="Critical damage" value="6" min="0" max="20" disabled style="width: 60px; text-align: center;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-grid" style="margin-top: 16px;">
+                <div class="form-group">
+                    <span class="field-label">Weapon Keywords</span>
+                    <div class="rule-badges" id="shoot-weapon-rules" aria-live="polite">
+                        <span class="rule-empty">Select a weapon to view keywords.</span>
+                    </div>
+                    <small class="form-help">Hover or tap a keyword for its rules.</small>
+                </div>
+            </div>
+
+            <div class="form-grid hidden" id="shoot-weapon2-rules-group" style="margin-top: 16px;">
+                <div class="form-group">
+                    <span class="field-label">Second Weapon Keywords</span>
+                    <div class="rule-badges" id="shoot-weapon-rules2" aria-live="polite">
+                        <span class="rule-empty">Select a second weapon to view keywords.</span>
+                    </div>
+                    <small class="form-help">Hover or tap a keyword for its rules.</small>
+                </div>
+            </div>
+
+            <details class="modifier-details">
+                <summary>Contextual Modifiers</summary>
+                <div class="modifier-grid">
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="shoot-cover">
+                        <label for="shoot-cover" title="Target in cover retains one normal save; the calculator rolls two defence dice plus one automatic normal save.">Cover</label>
+                    </div>
+                </div>
+                <div class="context-rules" id="shoot-context-rules"></div>
+                <small class="form-help modifier-help">Add rules granted by terrain, equipment, or other context. Only modelled keywords are listed.</small>
+            </details>
+
+            <h3 class="section-title" style="margin-top: 24px;">Target</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="shoot-def">Def</label>
+                    <input type="number" id="shoot-def" value="3" min="1" max="6" style="width: 60px; text-align: center;">
+                </div>
+                <div class="form-group">
+                    <label for="shoot-wounds">Wounds</label>
+                    <input type="number" id="shoot-wounds" value="12" min="1" max="50" style="width: 60px; text-align: center;">
+                </div>
+            </div>
+
+            <button class="btn" id="shoot-calculate-btn" type="button" disabled>Calculate</button>
+
+            <div id="shooting-results" class="results" style="display: none;" aria-live="polite">
+                <h3 style="color: var(--accent); margin: 16px 0 8px 0;">Hit Distribution</h3>
+                <p style="font-size: 0.85em; color: var(--text-secondary); margin-bottom: 12px;">Before defense - probability of normal and critical hits</p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Any Hit</div>
+                        <div class="stat-value" id="shoot-any-hit">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">At Least 1 Crit</div>
+                        <div class="stat-value" id="shoot-any-crit">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Avg Normal</div>
+                        <div class="stat-value" id="shoot-avg-normal">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Avg Crit</div>
+                        <div class="stat-value" id="shoot-avg-crit">-</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="shooting-hits-chart" role="img" aria-label="Bar chart of shooting hit distribution"></canvas>
+                </div>
+                <table id="shooting-hits-table">
+                    <caption class="visually-hidden">Shooting hit distribution</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Normal</th>
+                            <th scope="col">Crit</th>
+                            <th scope="col">DMG</th>
+                            <th scope="col">Prob</th>
+                            <th scope="col">Cumul</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+
+                <h3 style="color: var(--accent); margin: 16px 0 8px 0;">Damage Distribution</h3>
+                <p style="font-size: 0.85em; color: var(--text-secondary); margin-bottom: 12px;">After defense dice allocation (save roll)</p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Min</div>
+                        <div class="stat-value" id="shoot-min-dmg">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Max</div>
+                        <div class="stat-value" id="shoot-max-dmg">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Avg Dmg</div>
+                        <div class="stat-value" id="shoot-expected-dmg">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Kill %</div>
+                        <div class="stat-value" id="shoot-kill-prob">-</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="shooting-chart" role="img" aria-label="Bar chart of shooting damage distribution"></canvas>
+                </div>
+                <table id="shooting-table">
+                    <caption class="visually-hidden">Shooting damage distribution</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Damage</th>
+                            <th scope="col">Probability</th>
+                            <th scope="col">Cumulative</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+
+                <section class="results-subsection" id="shoot-devastating-section" hidden>
+                    <h3 style="color: var(--accent); margin: 0 0 8px 0;">Devastating Damage</h3>
+                    <p class="results-note">Expected bonus damage from retained critical successes before defence allocation.</p>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">Avg Bonus</div>
+                            <div class="stat-value" id="shoot-dev-avg">-</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Chance ≥1</div>
+                            <div class="stat-value" id="shoot-dev-chance">-</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Typical Bonus</div>
+                            <div class="stat-value" id="shoot-dev-typical">-</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Max Bonus</div>
+                            <div class="stat-value" id="shoot-dev-max">-</div>
+                        </div>
+                    </div>
+                    <table id="shooting-devastating-table">
+                        <caption class="visually-hidden">Devastating bonus damage distribution</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Bonus Damage</th>
+                                <th scope="col">Probability</th>
+                                <th scope="col">Cumulative</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </section>
+
+                <section class="results-subsection" id="shoot-keyword-impact-section" hidden>
+                    <h3 style="color: var(--accent); margin: 0 0 8px 0;">Keyword Impact</h3>
+                    <p class="results-note">Marginal change when each active keyword is removed while all other active keywords remain.</p>
+                    <table id="shoot-keyword-impact-table">
+                        <caption class="visually-hidden">Modelled keyword impact on shooting results</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Keyword</th>
+                                <th scope="col">Dmg Δ</th>
+                                <th scope="col">Normal Δ</th>
+                                <th scope="col">Crit Δ</th>
+                                <th scope="col">Def. Normal Δ</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </section>
+            </div>
+
+            <div id="shooting-compare-results" class="results" style="display: none;" aria-live="polite">
+                <h3 style="color: var(--accent); margin: 16px 0 8px 0;">Weapon Comparison</h3>
+                <p class="results-note">Both profiles use the same target, cover, and contextual modifiers. The chart stacks each weapon's baseline outcomes and devastating bonus outcomes.</p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Weapon A Avg Dmg</div>
+                        <div class="stat-value" id="shoot-compare-avg1">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Weapon A Kill %</div>
+                        <div class="stat-value" id="shoot-compare-kill1">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Weapon B Avg Dmg</div>
+                        <div class="stat-value" id="shoot-compare-avg2">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Weapon B Kill %</div>
+                        <div class="stat-value" id="shoot-compare-kill2">-</div>
+                    </div>
+                </div>
+                <table id="shoot-compare-summary-table">
+                    <caption class="visually-hidden">Shooting weapon profile comparison</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Slot</th>
+                            <th scope="col">Weapon</th>
+                            <th scope="col">Atk</th>
+                            <th scope="col">Hit</th>
+                            <th scope="col">Norm/Crit</th>
+                            <th scope="col">Avg Dmg</th>
+                            <th scope="col">Kill %</th>
+                            <th scope="col">Dev. Avg</th>
+                            <th scope="col">Keywords</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <div class="chart-container">
+                    <canvas id="shooting-compare-chart" role="img" aria-label="Stacked bar chart comparing two shooting weapon damage distributions"></canvas>
+                </div>
+                <table id="shoot-compare-distribution-table">
+                    <caption class="visually-hidden">Two-weapon damage distribution comparison</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Damage</th>
+                            <th scope="col">Weapon A Prob</th>
+                            <th scope="col">Weapon A Cumul</th>
+                            <th scope="col">Weapon B Prob</th>
+                            <th scope="col">Weapon B Cumul</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="fighting" class="panel" role="tabpanel" aria-labelledby="tab-fighting" tabindex="0">
+            <h2 class="section-title">Fight Calculator</h2>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="fight-mode">Mode</label>
+                    <select id="fight-mode">
+                        <option value="single" selected>Single Fight</option>
+                        <option value="duel">Duel to the Death</option>
+                    </select>
+                </div>
+            </div>
+            <div class="info-box" id="fight-mode-info">
+                Resolve one fight action and view the damage distribution.
+            </div>
+
+            <h3 class="section-title" style="margin-top: 24px;">Attacker</h3>
+            <div class="form-group checkbox-group" style="justify-content: left;">
+                <input type="checkbox" id="fight-custom1">
+                <label for="fight-custom1">Use Custom Stats</label>
+            </div>
+            <div class="form-grid" style="margin-top: 16px;">
+                <div class="form-group" id="fight-team1-group">
+                    <label for="fight-team1">Team</label>
+                    <select id="fight-team1"></select>
+                </div>
+                <div class="form-group hidden" id="fight-op1-group">
+                    <label for="fight-op1">Operative</label>
+                    <select id="fight-op1"></select>
+                </div>
+                <div class="form-group hidden" id="fight-weapon1-group">
+                    <label for="fight-weapon1">Weapon</label>
+                    <select id="fight-weapon1"></select>
+                </div>
+                <div class="form-group">
+                    <label for="fight-style1">Style</label>
+                    <select id="fight-style1">
+                        <option value="random" selected>Mixed</option>
+                        <option value="full_attack">Strike</option>
+                        <option value="full_defense">Parry</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <span class="field-label">Weapon Keywords</span>
+                    <div class="rule-badges" id="fight-weapon-rules1" aria-live="polite">
+                        <span class="rule-empty">Select a weapon to view keywords.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-grid hidden" id="fight-stats1-group" style="margin-top: 16px;">
+                <div class="form-group">
+                    <label for="fight-atk1">Atk</label>
+                    <input type="number" id="fight-atk1" value="4" min="1" max="20" disabled style="width: 60px; text-align: center;">
+                </div>
+                <div class="form-group">
+                    <label for="fight-hit1">Hit</label>
+                    <input type="number" id="fight-hit1" value="4" min="1" max="6" disabled style="width: 60px; text-align: center;">
+                </div>
+                <div class="form-group">
+                    <label for="fight-normal-dmg1">DMG</label>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <input type="number" id="fight-normal-dmg1" aria-label="Attacker normal damage" value="4" min="0" max="20" disabled style="width: 60px; text-align: center;">
+                        <span aria-hidden="true">/</span>
+                        <input type="number" id="fight-crit-dmg1" aria-label="Attacker critical damage" value="6" min="0" max="20" disabled style="width: 60px; text-align: center;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="fight-wounds1">Wounds</label>
+                    <input type="number" id="fight-wounds1" value="12" min="1" max="50" disabled style="width: 60px; text-align: center;">
+                </div>
+            </div>
+
+            <details class="modifier-details">
+                <summary>Contextual Modifiers</summary>
+                <div class="context-rules" id="fight-context-rules1"></div>
+                <small class="form-help modifier-help">Add rules granted by terrain, equipment, or other context.</small>
+            </details>
+
+            <div style="margin: 20px 0; text-align: center;">
+                <button class="btn" id="fight-swap-btn" type="button" style="padding: 8px 16px; font-size: 0.9em;"><span aria-hidden="true">⇄</span> Swap Sides</button>
+            </div>
+
+            <h3 class="section-title">Defender</h3>
+            <div class="form-group checkbox-group" style="justify-content: left;">
+                <input type="checkbox" id="fight-custom2">
+                <label for="fight-custom2">Use Custom Stats</label>
+            </div>
+            <div class="form-grid" style="margin-top: 16px;">
+                <div class="form-group" id="fight-team2-group">
+                    <label for="fight-team2">Team</label>
+                    <select id="fight-team2"></select>
+                </div>
+                <div class="form-group hidden" id="fight-op2-group">
+                    <label for="fight-op2">Operative</label>
+                    <select id="fight-op2"></select>
+                </div>
+                <div class="form-group hidden" id="fight-weapon2-group">
+                    <label for="fight-weapon2">Weapon</label>
+                    <select id="fight-weapon2"></select>
+                </div>
+                <div class="form-group">
+                    <label for="fight-style2">Style</label>
+                    <select id="fight-style2">
+                        <option value="random" selected>Mixed</option>
+                        <option value="full_attack">Strike</option>
+                        <option value="full_defense">Parry</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <span class="field-label">Weapon Keywords</span>
+                    <div class="rule-badges" id="fight-weapon-rules2" aria-live="polite">
+                        <span class="rule-empty">Select a weapon to view keywords.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-grid hidden" id="fight-stats2-group" style="margin-top: 16px;">
+                <div class="form-group">
+                    <label for="fight-atk2">Atk</label>
+                    <input type="number" id="fight-atk2" value="3" min="1" max="20" disabled style="width: 60px; text-align: center;">
+                </div>
+                <div class="form-group">
+                    <label for="fight-hit2">Hit</label>
+                    <input type="number" id="fight-hit2" value="4" min="1" max="6" disabled style="width: 60px; text-align: center;">
+                </div>
+                <div class="form-group">
+                    <label for="fight-normal-dmg2">DMG</label>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <input type="number" id="fight-normal-dmg2" aria-label="Defender normal damage" value="3" min="0" max="20" disabled style="width: 60px; text-align: center;">
+                        <span aria-hidden="true">/</span>
+                        <input type="number" id="fight-crit-dmg2" aria-label="Defender critical damage" value="5" min="0" max="20" disabled style="width: 60px; text-align: center;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="fight-wounds2">Wounds</label>
+                    <input type="number" id="fight-wounds2" value="12" min="1" max="50" disabled style="width: 60px; text-align: center;">
+                </div>
+            </div>
+
+            <details class="modifier-details">
+                <summary>Contextual Modifiers</summary>
+                <div class="context-rules" id="fight-context-rules2"></div>
+                <small class="form-help modifier-help">Add rules granted by terrain, equipment, or other context.</small>
+            </details>
+
+            <button class="btn" id="fight-calculate-btn" type="button" disabled>Calculate Fight</button>
+
+            <div id="fight-single-results" class="results" style="display: none;" aria-live="polite">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Min Damage</div>
+                        <div class="stat-value" id="fight-single-min">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Max Damage</div>
+                        <div class="stat-value" id="fight-single-max">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Expected Damage</div>
+                        <div class="stat-value" id="fight-single-expected">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Expected Taken</div>
+                        <div class="stat-value" id="fight-single-taken">-</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="fight-single-chart" role="img" aria-label="Bar chart of single fight damage distribution"></canvas>
+                </div>
+                <table id="fight-single-table">
+                    <caption class="visually-hidden">Single fight damage distribution</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Damage</th>
+                            <th scope="col">Probability</th>
+                            <th scope="col">Cumulative</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+
+                <section class="results-subsection" id="fight-devastating-section" hidden>
+                    <h3 style="color: var(--accent); margin: 0 0 8px 0;">Devastating Damage</h3>
+                    <p class="results-note">Bonus damage from retained critical successes for each side.</p>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">Attacker Avg Bonus</div>
+                            <div class="stat-value" id="fight-dev-avg1">-</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Attacker Chance ≥1</div>
+                            <div class="stat-value" id="fight-dev-chance1">-</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Defender Avg Bonus</div>
+                            <div class="stat-value" id="fight-dev-avg2">-</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Defender Chance ≥1</div>
+                            <div class="stat-value" id="fight-dev-chance2">-</div>
+                        </div>
+                    </div>
+                    <table id="fight-devastating-table">
+                        <caption class="visually-hidden">Devastating bonus damage distribution by side</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Side</th>
+                                <th scope="col">Bonus Damage</th>
+                                <th scope="col">Probability</th>
+                                <th scope="col">Cumulative</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </section>
+
+                <section class="results-subsection" id="fight-keyword-impact-section" hidden>
+                    <h3 style="color: var(--accent); margin: 0 0 8px 0;">Keyword Impact</h3>
+                    <p class="results-note" id="fight-keyword-impact-note">Marginal change when each active keyword is removed while all other active keywords remain.</p>
+                    <table id="fight-keyword-impact-table">
+                        <caption class="visually-hidden">Modelled keyword impact on single fight results</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Side</th>
+                                <th scope="col">Keyword</th>
+                                <th scope="col">Damage Dealt Δ</th>
+                                <th scope="col">Damage Taken Δ</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </section>
+            </div>
+
+            <div id="fight-duel-results" class="results" style="display: none;" aria-live="polite">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Attacker Win %</div>
+                        <div class="stat-value" id="fight-duel-win">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Avg Rounds</div>
+                        <div class="stat-value" id="fight-duel-rounds">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Attacker Wounds Lost</div>
+                        <div class="stat-value" id="fight-duel-wounds1">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Defender Wounds Lost</div>
+                        <div class="stat-value" id="fight-duel-wounds2">-</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="fight-duel-chart" role="img" aria-label="Bar chart of fight duration distribution"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div id="comparison" class="panel" role="tabpanel" aria-labelledby="tab-comparison" tabindex="0">
+            <h2 class="section-title">Team Comparison</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="ref-team-a">Team A</label>
+                    <select id="ref-team-a"></select>
+                </div>
+                <div class="form-group">
+                    <label for="ref-team-b">Team B</label>
+                    <select id="ref-team-b"></select>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="ref-op-a">Operative A</label>
+                    <select id="ref-op-a"></select>
+                </div>
+                <div class="form-group">
+                    <label for="ref-op-b">Operative B</label>
+                    <select id="ref-op-b"></select>
+                </div>
+            </div>
+            <div id="reference-content"></div>
+        </div>
+
+        <div id="teamref" class="panel" role="tabpanel" aria-labelledby="tab-teamref" tabindex="0">
+            <h2 class="section-title">Team Reference</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="teamref-team">Team</label>
+                    <select id="teamref-team"></select>
+                </div>
+            </div>
+            <div id="teamref-content"></div>
+        </div>
+    </div>
+
+    <script>
+function switchTab(tab) {
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.panel');
+    tabs.forEach(t => {
+        const selected = t === tab;
+        t.classList.toggle('active', selected);
+        t.setAttribute('aria-selected', String(selected));
+        t.tabIndex = selected ? 0 : -1;
+    });
+    panels.forEach(p => {
+        p.classList.toggle('active', p.id === tab.dataset.tab);
+    });
+}
+
+document.querySelectorAll('.tab').forEach((tab, index, tabs) => {
+    tab.addEventListener('keydown', (event) => {
+        if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        let next = index;
+        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = tabs.length - 1;
+        tabs[next].focus();
+        switchTab(tabs[next]);
+    });
+});
+</script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

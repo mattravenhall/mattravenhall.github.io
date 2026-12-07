@@ -1,0 +1,373 @@
+import { ProbabilityEngine, MockFightSimulator } from '../engine.js';
+import {
+    collectContextRules,
+    formatRuleBadges,
+    formatRuleLabel,
+    getContextState,
+    renderRuleBadges,
+    setContextState
+} from '../rules.js';
+
+const MODE_INFO = {
+    single: 'Resolve one fight action and view the damage distribution.',
+    duel: 'Simulate repeated fight actions until one operative is incapacitated.'
+};
+
+export function init() {
+    window.calculateFight = calculateFight;
+    window.swapFightSides = swapFightSides;
+    document.getElementById('fight-calculate-btn').addEventListener('click', calculateFight);
+    document.getElementById('fight-swap-btn').addEventListener('click', swapFightSides);
+
+    const mode = document.getElementById('fight-mode');
+    mode.addEventListener('change', updateModeInfo);
+    updateModeInfo();
+}
+
+function updateModeInfo() {
+    const mode = document.getElementById('fight-mode').value;
+    document.getElementById('fight-mode-info').textContent = MODE_INFO[mode];
+    document.getElementById('fight-single-results').style.display = 'none';
+    document.getElementById('fight-duel-results').style.display = 'none';
+}
+
+function getSide(side) {
+    const inherentRules = document.getElementById(`fight-weapon-rules${side}`).dataset.rules || '';
+    const contextRules = collectContextRules(`fight-context-rules${side}`);
+
+    return {
+        atk: parseInt(document.getElementById(`fight-atk${side}`).value),
+        hit: parseInt(document.getElementById(`fight-hit${side}`).value),
+        normalDmg: parseInt(document.getElementById(`fight-normal-dmg${side}`).value),
+        critDmg: parseInt(document.getElementById(`fight-crit-dmg${side}`).value),
+        rules: [inherentRules, contextRules].filter(Boolean).join(', ')
+    };
+}
+
+function getStyle(side) {
+    return document.getElementById(`fight-style${side}`).value;
+}
+
+function calculateFight() {
+    const mode = document.getElementById('fight-mode').value;
+    if (mode === 'duel') {
+        calculateDuel();
+    } else {
+        calculateSingleFight();
+    }
+}
+
+function calculateSingleFight() {
+    const weapon1 = getSide(1);
+    const weapon2 = getSide(2);
+    const analysis = ProbabilityEngine.getFightingAnalysis(weapon1, weapon2, getStyle(1), getStyle(2));
+    const distribution = analysis.attackerDistribution;
+
+    document.getElementById('fight-single-min').textContent = analysis.minDamage.toFixed(1);
+    document.getElementById('fight-single-max').textContent = analysis.maxDamage.toFixed(1);
+    document.getElementById('fight-single-expected').textContent = analysis.expectedDamage.toFixed(2);
+    document.getElementById('fight-single-taken').textContent = analysis.expectedTaken.toFixed(2);
+
+    document.getElementById('fight-single-results').style.display = 'block';
+    document.getElementById('fight-duel-results').style.display = 'none';
+
+    const sortedDmg = Object.keys(distribution).map(Number).sort((a, b) => a - b);
+    let cumulative = 0;
+    const tbody = document.querySelector('#fight-single-table tbody');
+    tbody.innerHTML = '';
+    sortedDmg.forEach(dmg => {
+        cumulative += distribution[dmg];
+        const row = tbody.insertRow();
+        row.insertCell().textContent = dmg;
+        row.insertCell().textContent = (distribution[dmg] * 100).toFixed(2) + '%';
+        row.insertCell().textContent = (cumulative * 100).toFixed(2) + '%';
+    });
+
+    renderFightDevastating(analysis);
+    renderFightKeywordImpact(weapon1, weapon2, getStyle(1), getStyle(2), analysis);
+
+    if (window.Chart) {
+        const hasDevastating = analysis.attackerDevastating.value > 0;
+        const devastatingOutcomes = analysis.attackerDevastatingOutcomeDistribution || {};
+        const damageKeys = [...new Set([
+            ...Object.keys(distribution),
+            ...Object.keys(devastatingOutcomes)
+        ].map(Number))].sort((a, b) => a - b);
+        const totalData = damageKeys.map(d => (distribution[d] || 0) * 100);
+        let datasets;
+
+        if (hasDevastating) {
+            const devastatingData = damageKeys.map(d => (devastatingOutcomes[d] || 0) * 100);
+            datasets = [{
+                label: 'No devastating bonus',
+                data: damageKeys.map((d, i) => Math.max(0, totalData[i] - devastatingData[i])),
+                backgroundColor: '#6f7f70',
+                borderColor: '#9aa69b',
+                borderWidth: 1,
+                stack: 'damage'
+            }, {
+                label: 'Devastating bonus',
+                data: devastatingData,
+                backgroundColor: '#ff7a45',
+                borderColor: '#ffd166',
+                borderWidth: 1,
+                stack: 'damage'
+            }];
+        } else {
+            datasets = [{
+                label: 'Probability (%)',
+                data: totalData,
+                backgroundColor: '#ff7a45',
+                borderColor: '#ffd166',
+                borderWidth: 1,
+                stack: 'damage'
+            }];
+        }
+
+        const ctx = document.getElementById('fight-single-chart').getContext('2d');
+        window.fightSingleChart = new window.Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: damageKeys,
+                datasets
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: hasDevastating, labels: { color: '#c2b8a2' } },
+                    title: {
+                        display: true,
+                        text: hasDevastating ? 'Single Fight Damage: Devastating Impact' : 'Single Fight Damage Distribution',
+                        color: '#eee7d4'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: context => `${context.dataset.label}: ${context.parsed.y.toFixed(1)}%`
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        stacked: hasDevastating,
+                        title: { display: true, text: 'Damage to Defender', color: '#c2b8a2' },
+                        ticks: { color: '#c2b8a2' },
+                        grid: { color: '#2a342a' }
+                    },
+                    y: {
+                        stacked: hasDevastating,
+                        title: { display: true, text: 'Probability (%)', color: '#c2b8a2' },
+                        ticks: { color: '#c2b8a2' },
+                        grid: { color: '#2a342a' }
+                    }
+                }
+            }
+        });
+    }
+
+}
+
+function formatSigned(value) {
+    const rounded = Math.abs(value) < 0.005 ? 0 : value;
+    const sign = rounded > 0 ? '+' : '';
+    return `${sign}${rounded.toFixed(2)}`;
+}
+
+function setDelta(cell, value) {
+    cell.textContent = formatSigned(value);
+    cell.className = value > 0.005 ? 'impact-positive' : value < -0.005 ? 'impact-negative' : 'impact-neutral';
+}
+
+function renderFightDevastating(analysis) {
+    const section = document.getElementById('fight-devastating-section');
+    const attacker = analysis.attackerDevastating;
+    const defender = analysis.defenderDevastating;
+    const active = attacker.value > 0 || defender.value > 0;
+    section.hidden = !active;
+    if (!active) return;
+
+    document.getElementById('fight-dev-avg1').textContent = attacker.expectedDamage.toFixed(2);
+    document.getElementById('fight-dev-chance1').textContent = (attacker.chance * 100).toFixed(1) + '%';
+    document.getElementById('fight-dev-avg2').textContent = defender.expectedDamage.toFixed(2);
+    document.getElementById('fight-dev-chance2').textContent = (defender.chance * 100).toFixed(1) + '%';
+
+    const tbody = document.querySelector('#fight-devastating-table tbody');
+    tbody.innerHTML = '';
+    [
+        ['Attacker', attacker],
+        ['Defender', defender]
+    ].forEach(([label, stats]) => {
+        if (stats.value <= 0) return;
+        const entries = Object.entries(stats.distribution)
+            .map(([damage, probability]) => [Number(damage), probability])
+            .sort((a, b) => a[0] - b[0]);
+        let cumulative = 0;
+        entries.forEach(([damage, probability]) => {
+            cumulative += probability;
+            const row = tbody.insertRow();
+            row.insertCell().textContent = label;
+            row.insertCell().textContent = damage;
+            row.insertCell().textContent = (probability * 100).toFixed(2) + '%';
+            row.insertCell().textContent = (cumulative * 100).toFixed(1) + '%';
+        });
+    });
+}
+
+function renderFightKeywordImpact(weapon1, weapon2, style1, style2, analysis) {
+    const section = document.getElementById('fight-keyword-impact-section');
+    const note = document.getElementById('fight-keyword-impact-note');
+    const result = ProbabilityEngine.getFightingKeywordImpacts(weapon1, weapon2, style1, style2, analysis);
+    const show = result.skipped || result.impacts.length > 0;
+    section.hidden = !show;
+    if (!show) return;
+
+    if (result.skipped) {
+        note.textContent = `Keyword impact is not calculated when the combined attack pools exceed ${result.limit} dice (currently ${result.totalDice}). Devastating damage is still shown above.`;
+        const tbody = document.querySelector('#fight-keyword-impact-table tbody');
+        tbody.innerHTML = '<tr><td colspan="4" class="impact-neutral">Impact breakdown skipped for this pool size.</td></tr>';
+        return;
+    }
+
+    note.textContent = 'Marginal change when each active keyword is removed while all other active keywords remain.';
+    const tbody = document.querySelector('#fight-keyword-impact-table tbody');
+    tbody.innerHTML = '';
+    result.impacts.forEach(impact => {
+        const row = tbody.insertRow();
+        row.insertCell().textContent = impact.side === 'attacker' ? 'Attacker' : 'Defender';
+        const keywordCell = row.insertCell();
+        keywordCell.innerHTML = `<div class="rule-badges">${formatRuleBadges(formatRuleLabel(impact.key, impact.value), '—')}</div>`;
+        setDelta(row.insertCell(), impact.expectedDamageDelta);
+        setDelta(row.insertCell(), impact.expectedTakenDelta);
+    });
+}
+
+function calculateDuel() {
+    const weapon1 = getSide(1);
+    const weapon2 = getSide(2);
+    const wounds1 = parseInt(document.getElementById('fight-wounds1').value);
+    const wounds2 = parseInt(document.getElementById('fight-wounds2').value);
+    const result = MockFightSimulator.simulate(
+        weapon1,
+        wounds1,
+        weapon2,
+        wounds2,
+        getStyle(1),
+        getStyle(2)
+    );
+
+    document.getElementById('fight-duel-win').textContent = (result.attackerWinRate * 100).toFixed(1) + '%';
+    document.getElementById('fight-duel-rounds').textContent = result.avgRounds.toFixed(1);
+    document.getElementById('fight-duel-wounds1').textContent = result.avgWounds1Lost.toFixed(1);
+    document.getElementById('fight-duel-wounds2').textContent = result.avgWounds2Lost.toFixed(1);
+
+    document.getElementById('fight-duel-results').style.display = 'block';
+    document.getElementById('fight-single-results').style.display = 'none';
+
+    const sortedRounds = Object.keys(result.roundsDistribution).map(Number).sort((a, b) => a - b);
+    if (window.Chart) {
+        if (window.fightDuelChart) window.fightDuelChart.destroy();
+        const ctx = document.getElementById('fight-duel-chart').getContext('2d');
+        window.fightDuelChart = new window.Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: sortedRounds,
+                datasets: [{
+                    label: 'Probability (%)',
+                    data: sortedRounds.map(r => (result.roundsDistribution[r] * 100).toFixed(1)),
+                    backgroundColor: '#d8b25a',
+                    borderColor: '#ffd166',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    title: { display: true, text: 'Duel Duration Distribution (Rounds)', color: '#eee7d4' }
+                },
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Rounds', color: '#c2b8a2' },
+                        ticks: { color: '#c2b8a2' },
+                        grid: { color: '#2a342a' }
+                    },
+                    y: {
+                        title: { display: true, text: 'Probability (%)', color: '#c2b8a2' },
+                        ticks: { color: '#c2b8a2' },
+                        grid: { color: '#2a342a' }
+                    }
+                }
+            }
+        });
+    }
+}
+
+function swapFightSides() {
+    const fields = ['team', 'op', 'weapon', 'wounds', 'style', 'atk', 'hit', 'normal-dmg', 'crit-dmg'];
+    const state = {};
+
+    [1, 2].forEach(side => {
+        state[side] = {
+            custom: document.getElementById(`fight-custom${side}`).checked,
+            rules: document.getElementById(`fight-weapon-rules${side}`).dataset.rules || '',
+            context: getContextState(`fight-context-rules${side}`),
+            values: {}
+        };
+        fields.forEach(field => {
+            state[side].values[field] = document.getElementById(`fight-${field}${side}`).value;
+        });
+    });
+
+    [1, 2].forEach(side => {
+        const other = side === 1 ? 2 : 1;
+        document.getElementById(`fight-custom${side}`).checked = state[other].custom;
+        fields.forEach(field => {
+            document.getElementById(`fight-${field}${side}`).value = state[other].values[field];
+        });
+        renderRuleBadges(document.getElementById(`fight-weapon-rules${side}`), state[other].rules, 'None');
+        setContextState(`fight-context-rules${side}`, state[other].context);
+    });
+
+    [1, 2].forEach(side => {
+        const custom = document.getElementById(`fight-custom${side}`).checked;
+        ['atk', 'hit', 'normal-dmg', 'crit-dmg', 'wounds'].forEach(field => {
+            document.getElementById(`fight-${field}${side}`).disabled = !custom;
+        });
+        document.getElementById(`fight-team${side}-group`).classList.toggle('hidden', custom);
+        document.getElementById(`fight-stats${side}-group`).classList.toggle('hidden', !custom);
+
+        if (custom) {
+            document.getElementById(`fight-op${side}-group`).classList.add('hidden');
+            document.getElementById(`fight-weapon${side}-group`).classList.add('hidden');
+        } else {
+            const other = side === 1 ? 2 : 1;
+            applySwappedCatalogSide(side, state[other].values.op, state[other].values.weapon);
+        }
+    });
+
+    window.updateCalculateButtonStates();
+}
+
+function applySwappedCatalogSide(side, opValue, weaponValue) {
+    document.getElementById(`fight-team${side}`).dispatchEvent(new Event('change'));
+
+    setTimeout(() => {
+        const op = document.getElementById(`fight-op${side}`);
+        if (opValue !== '') {
+            op.value = opValue;
+            op.dispatchEvent(new Event('change'));
+        }
+
+        setTimeout(() => {
+            const weapon = document.getElementById(`fight-weapon${side}`);
+            if (weaponValue !== '') {
+                weapon.value = weaponValue;
+                weapon.dispatchEvent(new Event('change'));
+            }
+            window.updateCalculateButtonStates();
+        }, 0);
+    }, 0);
+}
+
+export default { init };
