@@ -107,14 +107,6 @@ body {
     pointer-events: none;
     z-index: 0;
     background-color: currentColor;
-    -webkit-mask-image: url("../assets/logos/imperium.svg");
-    mask-image: url("../assets/logos/imperium.svg");
-    -webkit-mask-size: contain;
-    mask-size: contain;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-position: center;
-    mask-position: center;
 }
 
 .header-top {
@@ -147,14 +139,6 @@ body {
     color: var(--accent);
     background-color: currentColor;
     filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 30%, transparent));
-    -webkit-mask-image: url("../assets/logos/imperium.svg");
-    mask-image: url("../assets/logos/imperium.svg");
-    -webkit-mask-size: contain;
-    mask-size: contain;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-position: center;
-    mask-position: center;
 }
 
 .theme-corner {
@@ -1526,4 +1510,40 @@ body[data-theme="votann"] {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.collapsible-table {
+    margin: 12px 0;
+}
+
+.collapsible-table > summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 0.85rem;
+    padding: 8px 0;
+    user-select: none;
+}
+
+.collapsible-table > summary:hover {
+    color: var(--text-primary);
+}
+
+.collapsible-table[open] > summary {
+    margin-bottom: 8px;
+}
+
+.threshold-row td {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    font-weight: 700;
+}
+
+.muted-row td {
+    color: var(--muted);
+    font-style: italic;
+    text-align: center;
+}
+
+.winner-row td {
+    background: color-mix(in srgb, var(--ok) 10%, transparent);
 }

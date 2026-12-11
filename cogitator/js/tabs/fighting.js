@@ -57,16 +57,44 @@ function calculateFight() {
     }
 }
 
+function pct(v) { return (v * 100).toFixed(2) + '%'; }
+function pct1(v) { return (v * 100).toFixed(1) + '%'; }
+function medianFromObj(obj) {
+    const entries = Object.entries(obj).map(([k,v]) => [Number(k), v]).sort((a,b)=>a[0]-b[0]);
+    let cum = 0; for (const [k,p] of entries) { cum += p; if (cum >= 0.5) return k; }
+    return entries.length ? entries[entries.length-1][0] : 0;
+}
+function modeFromObj(obj) {
+    let bestK = 0, bestP = -1;
+    for (const [k,p] of Object.entries(obj)) { const n=Number(k); if (p > bestP || (p === bestP && n < bestK)) { bestP=p; bestK=n; } }
+    return bestK;
+}
+function atLeastFromObj(obj, threshold) {
+    let t=0; for (const [k,p] of Object.entries(obj)) if (Number(k) >= threshold) t+=p; return t;
+}
+
 function calculateSingleFight() {
     const weapon1 = getSide(1);
     const weapon2 = getSide(2);
+    const wounds2 = parseInt(document.getElementById('fight-wounds2').value);
     const analysis = ProbabilityEngine.getFightingAnalysis(weapon1, weapon2, getStyle(1), getStyle(2));
     const distribution = analysis.attackerDistribution;
 
     document.getElementById('fight-single-min').textContent = analysis.minDamage.toFixed(1);
     document.getElementById('fight-single-max').textContent = analysis.maxDamage.toFixed(1);
     document.getElementById('fight-single-expected').textContent = analysis.expectedDamage.toFixed(2);
-    document.getElementById('fight-single-taken').textContent = analysis.expectedTaken.toFixed(2);
+    document.getElementById('fight-single-taken').textContent = (analysis.expectedTaken ?? analysis.expectedDamageTaken ?? 0).toFixed(2);
+    document.getElementById('fight-single-median-mode').textContent = `${medianFromObj(distribution)} / ${modeFromObj(distribution)}`;
+    document.getElementById('fight-single-dmg1').textContent = pct1(atLeastFromObj(distribution, 1));
+
+    let killProb = 0, remaining = 0;
+    for (const [dmg, prob] of Object.entries(distribution)) {
+        const d = Number(dmg);
+        if (d >= wounds2) killProb += prob;
+        remaining += Math.max(0, wounds2 - d) * prob;
+    }
+    document.getElementById('fight-single-kill').textContent = pct1(killProb);
+    document.getElementById('fight-single-remaining').textContent = remaining.toFixed(2);
 
     document.getElementById('fight-single-results').style.display = 'block';
     document.getElementById('fight-duel-results').style.display = 'none';
@@ -75,18 +103,34 @@ function calculateSingleFight() {
     let cumulative = 0;
     const tbody = document.querySelector('#fight-single-table tbody');
     tbody.innerHTML = '';
+    let hidden = 0;
+    const flushHidden = () => {
+        if (!hidden) return;
+        const row = tbody.insertRow(); row.className='muted-row';
+        const cell=row.insertCell(); cell.colSpan=4; cell.textContent=`… ${hidden} low-probability rows hidden`; hidden=0;
+    };
     sortedDmg.forEach(dmg => {
-        cumulative += distribution[dmg];
+        const prob = distribution[dmg] || 0;
+        const atLeast = 1 - cumulative;
+        cumulative += prob;
+        const show = prob >= 0.001 || dmg === 0 || dmg === wounds2 || dmg === wounds2 - 1 || (atLeast >= 0.001 && atLeast <= 0.999);
+        if (!show) { hidden++; return; }
+        flushHidden();
         const row = tbody.insertRow();
+        if (dmg === wounds2) row.className = 'threshold-row';
         row.insertCell().textContent = dmg;
-        row.insertCell().textContent = (distribution[dmg] * 100).toFixed(2) + '%';
-        row.insertCell().textContent = (cumulative * 100).toFixed(2) + '%';
+        row.insertCell().textContent = pct(prob);
+        row.insertCell().textContent = pct1(atLeast);
+        row.insertCell().textContent = pct1(cumulative);
     });
+    flushHidden();
 
     renderFightDevastating(analysis);
     renderFightKeywordImpact(weapon1, weapon2, getStyle(1), getStyle(2), analysis);
 
     if (window.Chart) {
+        const palette = window.getChartPalette ? window.getChartPalette() : {};
+        if (window.fightSingleChart) window.fightSingleChart.destroy();
         const hasDevastating = analysis.attackerDevastating.value > 0;
         const devastatingOutcomes = analysis.attackerDevastatingOutcomeDistribution || {};
         const damageKeys = [...new Set([
@@ -125,25 +169,30 @@ function calculateSingleFight() {
         }
 
         const ctx = document.getElementById('fight-single-chart').getContext('2d');
+        let remAtLeast = 1;
+        const atLeastLine = damageKeys.map(d => { const v = remAtLeast * 100; remAtLeast -= (distribution[d] || 0); return v; });
         window.fightSingleChart = new window.Chart(ctx, {
             type: 'bar',
             data: {
                 labels: damageKeys,
-                datasets
+                datasets: [
+                    ...datasets,
+                    { type:'line', label:'P(≥ damage)', data: atLeastLine, borderColor: palette.chart3 || '#d8b25a', borderWidth:2, pointRadius:0, tension:0.1, yAxisID:'y' }
+                ]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: { display: hasDevastating, labels: { color: palette.chartText || '#c2b8a2' } },
+                    legend: { display: true, labels: { color: palette.chartText || '#c2b8a2' } },
                     title: {
                         display: true,
                         text: hasDevastating ? 'Single Fight Damage: Devastating Impact' : 'Single Fight Damage Distribution',
-                        color: '#eee7d4'
+                        color: palette.chartTitle || '#eee7d4'
                     },
                     tooltip: {
                         callbacks: {
-                            label: context => `${context.dataset.label}: ${context.parsed.y.toFixed(1)}%`
+                            label: context => `${context.dataset.label}: ${context.parsed.y.toFixed(2)}%`
                         }
                     }
                 },
@@ -156,6 +205,8 @@ function calculateSingleFight() {
                     },
                     y: {
                         stacked: hasDevastating,
+                        beginAtZero: true,
+                        max: 100,
                         title: { display: true, text: 'Probability (%)', color: palette.chartText || '#c2b8a2' },
                         ticks: { color: palette.chartText || '#c2b8a2' },
                         grid: { color: palette.chartGrid || '#2a342a' }
@@ -241,6 +292,10 @@ function renderFightKeywordImpact(weapon1, weapon2, style1, style2, analysis) {
     });
 }
 
+function atMostFromObj(obj, threshold) {
+    let t=0; for (const [k,p] of Object.entries(obj)) if (Number(k) <= threshold) t+=p; return t;
+}
+
 function calculateDuel() {
     const weapon1 = getSide(1);
     const weapon2 = getSide(2);
@@ -255,25 +310,41 @@ function calculateDuel() {
         getStyle(2)
     );
 
-    document.getElementById('fight-duel-win').textContent = (result.attackerWinRate * 100).toFixed(1) + '%';
-    document.getElementById('fight-duel-rounds').textContent = result.avgRounds.toFixed(1);
-    document.getElementById('fight-duel-wounds1').textContent = result.avgWounds1Lost.toFixed(1);
-    document.getElementById('fight-duel-wounds2').textContent = result.avgWounds2Lost.toFixed(1);
+    document.getElementById('fight-duel-win').textContent = pct1(result.attackerWinRate);
+    document.getElementById('fight-duel-rounds').textContent = result.avgRounds.toFixed(2);
+    document.getElementById('fight-duel-median-rounds').textContent = String(medianFromObj(result.roundsDistribution || {}));
+    document.getElementById('fight-duel-quick').textContent = pct1(atMostFromObj(result.roundsDistribution || {}, 2));
+    document.getElementById('fight-duel-wounds1').textContent = result.avgWounds1Lost.toFixed(2);
+    document.getElementById('fight-duel-wounds2').textContent = result.avgWounds2Lost.toFixed(2);
 
     document.getElementById('fight-duel-results').style.display = 'block';
     document.getElementById('fight-single-results').style.display = 'none';
 
     const sortedRounds = Object.keys(result.roundsDistribution).map(Number).sort((a, b) => a - b);
+    let cum = 0;
+    const roundsTbody = document.querySelector('#fight-duel-rounds-table tbody');
+    if (roundsTbody) {
+        roundsTbody.innerHTML = '';
+        sortedRounds.forEach(round => {
+            const p = result.roundsDistribution[round] || 0; cum += p;
+            const row = roundsTbody.insertRow();
+            row.insertCell().textContent = round;
+            row.insertCell().textContent = pct(p);
+            row.insertCell().textContent = pct1(cum);
+        });
+    }
+
     if (window.Chart) {
-        if (window.fightDuelChart) window.fightDuelChart.destroy();
+        const palette = window.getChartPalette ? window.getChartPalette() : {};
+        if (window.duelChart) window.duelChart.destroy();
         const ctx = document.getElementById('fight-duel-chart').getContext('2d');
-        window.fightDuelChart = new window.Chart(ctx, {
+        window.duelChart = new window.Chart(ctx, {
             type: 'bar',
             data: {
                 labels: sortedRounds,
                 datasets: [{
                     label: 'Probability (%)',
-                    data: sortedRounds.map(r => (result.roundsDistribution[r] * 100).toFixed(1)),
+                    data: sortedRounds.map(r => ((result.roundsDistribution[r] || 0) * 100)),
                     backgroundColor: palette.chart3 || '#d8b25a',
                     borderColor: palette.chart3 || '#ffd166',
                     borderWidth: 1
@@ -284,8 +355,7 @@ function calculateDuel() {
                 maintainAspectRatio: false,
                 plugins: {
                     legend: { display: false },
-                    title: { display: true, text: 'Duel Duration Distribution (Rounds)', color: palette.chartTitle || '#eee7d4' },
-                    legend: { labels: { color: palette.chartText || '#c2b8a2' } }
+                    title: { display: true, text: 'Duel Duration Distribution (Rounds)', color: palette.chartTitle || '#eee7d4' }
                 },
                 scales: {
                     x: {
@@ -294,6 +364,7 @@ function calculateDuel() {
                         grid: { color: palette.chartGrid || '#2a342a' }
                     },
                     y: {
+                        beginAtZero: true,
                         title: { display: true, text: 'Probability (%)', color: palette.chartText || '#c2b8a2' },
                         ticks: { color: palette.chartText || '#c2b8a2' },
                         grid: { color: palette.chartGrid || '#2a342a' }
@@ -301,6 +372,33 @@ function calculateDuel() {
                 }
             }
         });
+
+        const wctxEl = document.getElementById('fight-duel-wounds-chart');
+        if (wctxEl) {
+            if (window.duelWoundsChart) window.duelWoundsChart.destroy();
+            const w1 = result.wounds1LostDistribution || {};
+            const w2 = result.wounds2LostDistribution || {};
+            const woundKeys = [...new Set([...Object.keys(w1), ...Object.keys(w2)].map(Number))].sort((a,b)=>a-b);
+            window.duelWoundsChart = new window.Chart(wctxEl.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: woundKeys,
+                    datasets: [
+                        { label: 'Attacker wounds lost', data: woundKeys.map(k => ((w1[k]||0)*100)), backgroundColor: palette.chart1 || '#ff7a45' },
+                        { label: 'Defender wounds lost', data: woundKeys.map(k => ((w2[k]||0)*100)), backgroundColor: palette.chart2 || '#8be9a2' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { labels: { color: palette.chartText || '#c2b8a2' } } },
+                    scales: {
+                        y: { beginAtZero: true, title:{display:true,text:'Probability (%)',color: palette.chartText || '#c2b8a2'}, ticks: { color: palette.chartText || '#c2b8a2' }, grid: { color: palette.chartGrid || '#2a342a' } },
+                        x: { title:{display:true,text:'Wounds lost',color: palette.chartText || '#c2b8a2'}, ticks: { color: palette.chartText || '#c2b8a2' }, grid: { color: palette.chartGrid || '#2a342a' } }
+                    }
+                }
+            });
+        }
     }
 }
 

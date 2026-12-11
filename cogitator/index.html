@@ -178,7 +178,7 @@
                         <div class="stat-value" id="shoot-any-hit">-</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-label">At Least 1 Crit</div>
+                        <div class="stat-label">≥1 Crit</div>
                         <div class="stat-value" id="shoot-any-crit">-</div>
                     </div>
                     <div class="stat-card">
@@ -193,6 +193,8 @@
                 <div class="chart-container">
                     <canvas id="shooting-hits-chart" role="img" aria-label="Bar chart of shooting hit distribution"></canvas>
                 </div>
+                <details class="collapsible-table">
+                    <summary>Show hit table</summary>
                 <table id="shooting-hits-table">
                     <caption class="visually-hidden">Shooting hit distribution</caption>
                     <thead>
@@ -206,9 +208,10 @@
                     </thead>
                     <tbody></tbody>
                 </table>
+                </details>
 
                 <h3 style="color: var(--accent); margin: 16px 0 8px 0;">Damage Distribution</h3>
-                <p style="font-size: 0.85em; color: var(--text-secondary); margin-bottom: 12px;">After defense dice allocation (save roll)</p>
+                <p style="font-size: 0.85em; color: var(--text-secondary); margin-bottom: 12px;">After defense dice allocation (save roll). Chart shows P(≥ damage).</p>
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="stat-label">Min</div>
@@ -223,13 +226,27 @@
                         <div class="stat-value" id="shoot-expected-dmg">-</div>
                     </div>
                     <div class="stat-card">
+                        <div class="stat-label">Median/Mode</div>
+                        <div class="stat-value" id="shoot-median-mode">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">P(≥1 Dmg)</div>
+                        <div class="stat-value" id="shoot-dmg1-prob">-</div>
+                    </div>
+                    <div class="stat-card">
                         <div class="stat-label">Kill %</div>
                         <div class="stat-value" id="shoot-kill-prob">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Avg Remaining</div>
+                        <div class="stat-value" id="shoot-remaining-wounds">-</div>
                     </div>
                 </div>
                 <div class="chart-container">
                     <canvas id="shooting-chart" role="img" aria-label="Bar chart of shooting damage distribution"></canvas>
                 </div>
+                <details class="collapsible-table">
+                    <summary>Show damage table</summary>
                 <table id="shooting-table">
                     <caption class="visually-hidden">Shooting damage distribution</caption>
                     <thead>
@@ -241,6 +258,7 @@
                     </thead>
                     <tbody></tbody>
                 </table>
+                </details>
 
                 <section class="results-subsection" id="shoot-devastating-section" hidden>
                     <h3 style="color: var(--accent); margin: 0 0 8px 0;">Devastating Damage</h3>
@@ -263,7 +281,9 @@
                             <div class="stat-value" id="shoot-dev-max">-</div>
                         </div>
                     </div>
-                    <table id="shooting-devastating-table">
+                    <details class="collapsible-table">
+                    <summary>Show devastating table</summary>
+                <table id="shooting-devastating-table">
                         <caption class="visually-hidden">Devastating bonus damage distribution</caption>
                         <thead>
                             <tr>
@@ -274,12 +294,15 @@
                         </thead>
                         <tbody></tbody>
                     </table>
+                </details>
                 </section>
 
                 <section class="results-subsection" id="shoot-keyword-impact-section" hidden>
                     <h3 style="color: var(--accent); margin: 0 0 8px 0;">Keyword Impact</h3>
                     <p class="results-note">Marginal change when each active keyword is removed while all other active keywords remain.</p>
-                    <table id="shoot-keyword-impact-table">
+                    <details class="collapsible-table">
+                    <summary>Show keyword impact table</summary>
+                <table id="shoot-keyword-impact-table">
                         <caption class="visually-hidden">Modelled keyword impact on shooting results</caption>
                         <thead>
                             <tr>
@@ -292,6 +315,7 @@
                         </thead>
                         <tbody></tbody>
                     </table>
+                </details>
                 </section>
             </div>
 
@@ -316,6 +340,8 @@
                         <div class="stat-value" id="shoot-compare-kill2">-</div>
                     </div>
                 </div>
+                <details class="collapsible-table">
+                    <summary>Show comparison table</summary>
                 <table id="shoot-compare-summary-table">
                     <caption class="visually-hidden">Shooting weapon profile comparison</caption>
                     <thead>
@@ -333,9 +359,12 @@
                     </thead>
                     <tbody></tbody>
                 </table>
+                </details>
                 <div class="chart-container">
                     <canvas id="shooting-compare-chart" role="img" aria-label="Stacked bar chart comparing two shooting weapon damage distributions"></canvas>
                 </div>
+                <details class="collapsible-table">
+                    <summary>Show distribution table</summary>
                 <table id="shoot-compare-distribution-table">
                     <caption class="visually-hidden">Two-weapon damage distribution comparison</caption>
                     <thead>
@@ -349,6 +378,7 @@
                     </thead>
                     <tbody></tbody>
                 </table>
+                </details>
             </div>
         </div>
 
@@ -518,10 +548,28 @@
                         <div class="stat-label">Expected Taken</div>
                         <div class="stat-value" id="fight-single-taken">-</div>
                     </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Median/Mode</div>
+                        <div class="stat-value" id="fight-single-median-mode">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">P(≥1 Dmg)</div>
+                        <div class="stat-value" id="fight-single-dmg1">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Kill %</div>
+                        <div class="stat-value" id="fight-single-kill">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Defender Remaining</div>
+                        <div class="stat-value" id="fight-single-remaining">-</div>
+                    </div>
                 </div>
                 <div class="chart-container">
                     <canvas id="fight-single-chart" role="img" aria-label="Bar chart of single fight damage distribution"></canvas>
                 </div>
+                <details class="collapsible-table">
+                    <summary>Show damage table</summary>
                 <table id="fight-single-table">
                     <caption class="visually-hidden">Single fight damage distribution</caption>
                     <thead>
@@ -533,6 +581,7 @@
                     </thead>
                     <tbody></tbody>
                 </table>
+                </details>
 
                 <section class="results-subsection" id="fight-devastating-section" hidden>
                     <h3 style="color: var(--accent); margin: 0 0 8px 0;">Devastating Damage</h3>
@@ -555,7 +604,9 @@
                             <div class="stat-value" id="fight-dev-chance2">-</div>
                         </div>
                     </div>
-                    <table id="fight-devastating-table">
+                    <details class="collapsible-table">
+                    <summary>Show devastating table</summary>
+                <table id="fight-devastating-table">
                         <caption class="visually-hidden">Devastating bonus damage distribution by side</caption>
                         <thead>
                             <tr>
@@ -567,12 +618,15 @@
                         </thead>
                         <tbody></tbody>
                     </table>
+                </details>
                 </section>
 
                 <section class="results-subsection" id="fight-keyword-impact-section" hidden>
                     <h3 style="color: var(--accent); margin: 0 0 8px 0;">Keyword Impact</h3>
                     <p class="results-note" id="fight-keyword-impact-note">Marginal change when each active keyword is removed while all other active keywords remain.</p>
-                    <table id="fight-keyword-impact-table">
+                    <details class="collapsible-table">
+                    <summary>Show keyword impact table</summary>
+                <table id="fight-keyword-impact-table">
                         <caption class="visually-hidden">Modelled keyword impact on single fight results</caption>
                         <thead>
                             <tr>
@@ -584,6 +638,7 @@
                         </thead>
                         <tbody></tbody>
                     </table>
+                </details>
                 </section>
             </div>
 
@@ -598,6 +653,14 @@
                         <div class="stat-value" id="fight-duel-rounds">-</div>
                     </div>
                     <div class="stat-card">
+                        <div class="stat-label">Median Rounds</div>
+                        <div class="stat-value" id="fight-duel-median-rounds">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">P(Ends ≤2 Rds)</div>
+                        <div class="stat-value" id="fight-duel-quick">-</div>
+                    </div>
+                    <div class="stat-card">
                         <div class="stat-label">Attacker Wounds Lost</div>
                         <div class="stat-value" id="fight-duel-wounds1">-</div>
                     </div>
@@ -607,7 +670,19 @@
                     </div>
                 </div>
                 <div class="chart-container">
-                    <canvas id="fight-duel-chart" role="img" aria-label="Bar chart of fight duration distribution"></canvas>
+                    <canvas id="fight-duel-chart" role="img" aria-label="Bar chart of duel round distribution"></canvas>
+                </div>
+                <details class="collapsible-table">
+                    <summary>Show rounds table</summary>
+                <table id="fight-duel-rounds-table">
+                    <caption class="visually-hidden">Duel rounds distribution</caption>
+                    <thead><tr><th scope="col">Rounds</th><th scope="col">Prob</th><th scope="col">P(≤)</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+                </details>
+                <h3 style="color: var(--accent); margin: 16px 0 8px 0;">Wounds Lost Distribution</h3>
+                <div class="chart-container">
+                    <canvas id="fight-duel-wounds-chart" role="img" aria-label="Bar chart of wounds lost distribution"></canvas>
                 </div>
             </div>
         </div>

@@ -1036,6 +1036,8 @@ export const MockFightSimulator = {
         let totalWounds1Lost = 0;
         let totalWounds2Lost = 0;
         const roundsDistribution = {};
+        const wounds1LostDistribution = {};
+        const wounds2LostDistribution = {};
 
         for (let iteration = 0; iteration < iterations; iteration++) {
             let currentWounds1 = wounds1;
@@ -1081,22 +1083,29 @@ export const MockFightSimulator = {
 
             if (currentWounds1 > 0 && currentWounds2 <= 0) attackerWins++;
             totalRounds += rounds;
-            totalWounds1Lost += wounds1 - currentWounds1;
-            totalWounds2Lost += wounds2 - currentWounds2;
+            const lost1 = wounds1 - currentWounds1;
+            const lost2 = wounds2 - currentWounds2;
+            totalWounds1Lost += lost1;
+            totalWounds2Lost += lost2;
             roundsDistribution[rounds] = (roundsDistribution[rounds] || 0) + 1;
+            wounds1LostDistribution[lost1] = (wounds1LostDistribution[lost1] || 0) + 1;
+            wounds2LostDistribution[lost2] = (wounds2LostDistribution[lost2] || 0) + 1;
         }
 
-        const roundsProbability = {};
-        for (const rounds in roundsDistribution) {
-            roundsProbability[rounds] = roundsDistribution[rounds] / iterations;
-        }
+        const normalize = (dist) => {
+            const out = {};
+            for (const key in dist) out[key] = dist[key] / iterations;
+            return out;
+        };
 
         return {
             attackerWinRate: attackerWins / iterations,
             avgRounds: totalRounds / iterations,
             avgWounds1Lost: totalWounds1Lost / iterations,
             avgWounds2Lost: totalWounds2Lost / iterations,
-            roundsDistribution: roundsProbability
+            roundsDistribution: normalize(roundsDistribution),
+            wounds1LostDistribution: normalize(wounds1LostDistribution),
+            wounds2LostDistribution: normalize(wounds2LostDistribution)
         };
     }
 };

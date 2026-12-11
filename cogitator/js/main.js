@@ -84,7 +84,7 @@ function refreshCharts() {
 }
 
 const THEME_LOGOS = {
-    default: 'assets/logos/imperium.svg',
+    default: null,
     imperium: 'assets/logos/imperium.svg',
     'space-marines': 'assets/logos/space-marines.svg',
     mechanicus: 'assets/logos/mechanicus.svg',
@@ -103,6 +103,14 @@ const THEME_LOGOS = {
 
 function applyLogo(el, url) {
     if (!el) return;
+    if (!url) {
+        el.style.display = 'none';
+        el.style.maskImage = '';
+        el.style.webkitMaskImage = '';
+        el.style.backgroundColor = '';
+        return;
+    }
+    el.style.display = '';
     const value = `url("${url}")`;
     el.style.maskImage = value;
     el.style.webkitMaskImage = value;
@@ -181,28 +189,8 @@ function initTheme() {
         });
     }
 
-    // Auto-apply when a team is selected, unless user picked manually after this point? 
-    // Keep it simple: only auto-switch if theme is still default/saved default not manually locked.
-    // We'll auto-switch on team selection but user can override via selector (which persists).
-    const teamSelectIds = ['shoot-team', 'fight-team1', 'fight-team2', 'teamref-team', 'ref-team-a', 'ref-team-b'];
-    const maybeAutoTheme = () => {
-        const current = localStorage.getItem(THEME_KEY) || 'default';
-        if (current !== 'default') return;
-        for (const id of teamSelectIds) {
-            const el = document.getElementById(id);
-            const idx = el?.value;
-            const team = idx !== '' && idx != null ? window.appState.KT_DATA?.teams?.[idx] : null;
-            const mapped = themeForTeam(team);
-            if (mapped) { applyTheme(mapped, false); return; }
-        }
-    };
-    teamSelectIds.forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.addEventListener('change', maybeAutoTheme);
-    });
-    maybeAutoTheme();
 }
+
 
 async function initApp() {
     await loadTeamData();
