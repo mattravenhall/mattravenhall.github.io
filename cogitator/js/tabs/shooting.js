@@ -108,6 +108,7 @@ function calculateShootingSingle() {
     if (window.Chart) {
         if (window.shootingHitsChart) window.shootingHitsChart.destroy();
         const hitsCtx = document.getElementById('shooting-hits-chart').getContext('2d');
+        const palette = window.getChartPalette ? window.getChartPalette() : {};
         window.shootingHitsChart = new window.Chart(hitsCtx, {
             type: 'bar',
             data: {
@@ -115,13 +116,13 @@ function calculateShootingSingle() {
                 datasets: [{
                     label: 'Probability',
                     data: hitsDataBars,
-                    backgroundColor: '#8be9a2',
+                    backgroundColor: palette.chart2 || '#8be9a2',
                     yAxisID: 'y'
                 }, {
                     type: 'line',
                     label: 'At Least',
                     data: hitsCumulLine,
-                    borderColor: '#ff7a45',
+                    borderColor: palette.chart1 || '#ff7a45',
                     borderWidth: 2,
                     pointRadius: 0,
                     tension: 0.1,
@@ -131,8 +132,10 @@ function calculateShootingSingle() {
             options: {
                 responsive: true,
                 scales: {
-                    y: { beginAtZero: true, max: 100, title: { display: true, text: '%' } }
-                }
+                    y: { beginAtZero: true, max: 100, title: { display: true, text: '%', color: palette.chartText } , ticks: { color: palette.chartText }, grid: { color: palette.chartGrid } },
+                    x: { ticks: { color: palette.chartText }, grid: { color: palette.chartGrid } }
+                },
+                plugins: { legend: { labels: { color: palette.chartText } } }
             }
         });
     }
@@ -180,15 +183,15 @@ function calculateShootingSingle() {
             datasets = [{
                 label: 'No devastating bonus',
                 data: damageKeys.map((d, i) => Math.max(0, totalData[i] - devastatingData[i])),
-                backgroundColor: '#6f7f70',
-                borderColor: '#9aa69b',
+                backgroundColor: palette.chart4 || '#6f7f70',
+                borderColor: palette.chart6 || '#9aa69b',
                 borderWidth: 1,
                 stack: 'damage'
             }, {
                 label: 'Devastating bonus',
                 data: devastatingData,
-                backgroundColor: '#ff7a45',
-                borderColor: '#ffd166',
+                backgroundColor: palette.chart1 || '#ff7a45',
+                borderColor: palette.chart3 || '#ffd166',
                 borderWidth: 1,
                 stack: 'damage'
             }];
@@ -196,8 +199,8 @@ function calculateShootingSingle() {
             datasets = [{
                 label: 'Probability (%)',
                 data: totalData,
-                backgroundColor: '#ff7a45',
-                borderColor: '#ffd166',
+                backgroundColor: palette.chart1 || '#ff7a45',
+                borderColor: palette.chart3 || '#ffd166',
                 borderWidth: 1,
                 stack: 'damage'
             }];
@@ -214,11 +217,11 @@ function calculateShootingSingle() {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: { display: hasDevastating, labels: { color: '#c2b8a2' } },
+                    legend: { display: hasDevastating, labels: { color: palette.chartText || '#c2b8a2' } },
                     title: {
                         display: true,
                         text: hasDevastating ? 'Damage Distribution: Devastating Impact' : 'Damage Distribution',
-                        color: '#eee7d4'
+                        color: palette.chartTitle || '#eee7d4'
                     },
                     tooltip: {
                         callbacks: {
@@ -229,15 +232,15 @@ function calculateShootingSingle() {
                 scales: {
                     x: {
                         stacked: hasDevastating,
-                        title: { display: true, text: 'Damage', color: '#c2b8a2' },
-                        ticks: { color: '#c2b8a2' },
-                        grid: { color: '#2a342a' }
+                        title: { display: true, text: 'Damage', color: palette.chartText || '#c2b8a2' },
+                        ticks: { color: palette.chartText || '#c2b8a2' },
+                        grid: { color: palette.chartGrid || '#2a342a' }
                     },
                     y: {
                         stacked: hasDevastating,
-                        title: { display: true, text: 'Probability (%)', color: '#c2b8a2' },
-                        ticks: { color: '#c2b8a2' },
-                        grid: { color: '#2a342a' }
+                        title: { display: true, text: 'Probability (%)', color: palette.chartText || '#c2b8a2' },
+                        ticks: { color: palette.chartText || '#c2b8a2' },
+                        grid: { color: palette.chartGrid || '#2a342a' }
                     }
                 }
             }
@@ -394,32 +397,32 @@ function calculateShootingComparison() {
             {
                 label: 'A: no devastating bonus',
                 data: damageKeys.map((_, i) => Math.max(0, total1[i] - dev1Data[i])),
-                backgroundColor: '#8b6f55',
-                borderColor: '#c89b6d',
+                backgroundColor: palette.chart6 || '#8b6f55',
+                borderColor: palette.chart3 || '#c89b6d',
                 borderWidth: 1,
                 stack: 'A'
             },
             {
                 label: 'A: devastating bonus',
                 data: dev1Data,
-                backgroundColor: '#d35d2f',
-                borderColor: '#ffd166',
+                backgroundColor: palette.chart5 || '#d35d2f',
+                borderColor: palette.chart3 || '#ffd166',
                 borderWidth: 1,
                 stack: 'A'
             },
             {
                 label: 'B: no devastating bonus',
                 data: damageKeys.map((_, i) => Math.max(0, total2[i] - dev2Data[i])),
-                backgroundColor: '#5f7464',
-                borderColor: '#9aa69b',
+                backgroundColor: palette.chart4 || '#5f7464',
+                borderColor: palette.chartText || '#9aa69b',
                 borderWidth: 1,
                 stack: 'B'
             },
             {
                 label: 'B: devastating bonus',
                 data: dev2Data,
-                backgroundColor: '#ff7a45',
-                borderColor: '#ffd166',
+                backgroundColor: palette.chart1 || '#ff7a45',
+                borderColor: palette.chart3 || '#ffd166',
                 borderWidth: 1,
                 stack: 'B'
             }
@@ -427,16 +430,16 @@ function calculateShootingComparison() {
             {
                 label: 'Weapon A',
                 data: total1,
-                backgroundColor: '#d35d2f',
-                borderColor: '#ffd166',
+                backgroundColor: palette.chart5 || '#d35d2f',
+                borderColor: palette.chart3 || '#ffd166',
                 borderWidth: 1,
                 stack: 'A'
             },
             {
                 label: 'Weapon B',
                 data: total2,
-                backgroundColor: '#8be9a2',
-                borderColor: '#c8ffd4',
+                backgroundColor: palette.chart2 || '#8be9a2',
+                borderColor: palette.chartText || '#c8ffd4',
                 borderWidth: 1,
                 stack: 'B'
             }
@@ -450,11 +453,11 @@ function calculateShootingComparison() {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: { display: true, labels: { color: '#c2b8a2' } },
+                    legend: { display: true, labels: { color: palette.chartText || '#c2b8a2' } },
                     title: {
                         display: true,
                         text: hasDev ? 'Damage Distribution Comparison (stacked by devastating)' : 'Damage Distribution Comparison',
-                        color: '#eee7d4'
+                        color: palette.chartTitle || '#eee7d4'
                     },
                     tooltip: {
                         callbacks: {
@@ -465,15 +468,15 @@ function calculateShootingComparison() {
                 scales: {
                     x: {
                         stacked: true,
-                        title: { display: true, text: 'Damage', color: '#c2b8a2' },
-                        ticks: { color: '#c2b8a2' },
-                        grid: { color: '#2a342a' }
+                        title: { display: true, text: 'Damage', color: palette.chartText || '#c2b8a2' },
+                        ticks: { color: palette.chartText || '#c2b8a2' },
+                        grid: { color: palette.chartGrid || '#2a342a' }
                     },
                     y: {
                         stacked: true,
-                        title: { display: true, text: 'Probability (%)', color: '#c2b8a2' },
-                        ticks: { color: '#c2b8a2' },
-                        grid: { color: '#2a342a' }
+                        title: { display: true, text: 'Probability (%)', color: palette.chartText || '#c2b8a2' },
+                        ticks: { color: palette.chartText || '#c2b8a2' },
+                        grid: { color: palette.chartGrid || '#2a342a' }
                     }
                 }
             }

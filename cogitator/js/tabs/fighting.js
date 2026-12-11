@@ -101,15 +101,15 @@ function calculateSingleFight() {
             datasets = [{
                 label: 'No devastating bonus',
                 data: damageKeys.map((d, i) => Math.max(0, totalData[i] - devastatingData[i])),
-                backgroundColor: '#6f7f70',
-                borderColor: '#9aa69b',
+                backgroundColor: palette.chart4 || '#6f7f70',
+                borderColor: palette.chart6 || '#9aa69b',
                 borderWidth: 1,
                 stack: 'damage'
             }, {
                 label: 'Devastating bonus',
                 data: devastatingData,
-                backgroundColor: '#ff7a45',
-                borderColor: '#ffd166',
+                backgroundColor: palette.chart1 || '#ff7a45',
+                borderColor: palette.chart3 || '#ffd166',
                 borderWidth: 1,
                 stack: 'damage'
             }];
@@ -117,8 +117,8 @@ function calculateSingleFight() {
             datasets = [{
                 label: 'Probability (%)',
                 data: totalData,
-                backgroundColor: '#ff7a45',
-                borderColor: '#ffd166',
+                backgroundColor: palette.chart1 || '#ff7a45',
+                borderColor: palette.chart3 || '#ffd166',
                 borderWidth: 1,
                 stack: 'damage'
             }];
@@ -135,7 +135,7 @@ function calculateSingleFight() {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: { display: hasDevastating, labels: { color: '#c2b8a2' } },
+                    legend: { display: hasDevastating, labels: { color: palette.chartText || '#c2b8a2' } },
                     title: {
                         display: true,
                         text: hasDevastating ? 'Single Fight Damage: Devastating Impact' : 'Single Fight Damage Distribution',
@@ -150,15 +150,15 @@ function calculateSingleFight() {
                 scales: {
                     x: {
                         stacked: hasDevastating,
-                        title: { display: true, text: 'Damage to Defender', color: '#c2b8a2' },
-                        ticks: { color: '#c2b8a2' },
-                        grid: { color: '#2a342a' }
+                        title: { display: true, text: 'Damage to Defender', color: palette.chartText || '#c2b8a2' },
+                        ticks: { color: palette.chartText || '#c2b8a2' },
+                        grid: { color: palette.chartGrid || '#2a342a' }
                     },
                     y: {
                         stacked: hasDevastating,
-                        title: { display: true, text: 'Probability (%)', color: '#c2b8a2' },
-                        ticks: { color: '#c2b8a2' },
-                        grid: { color: '#2a342a' }
+                        title: { display: true, text: 'Probability (%)', color: palette.chartText || '#c2b8a2' },
+                        ticks: { color: palette.chartText || '#c2b8a2' },
+                        grid: { color: palette.chartGrid || '#2a342a' }
                     }
                 }
             }
@@ -274,8 +274,8 @@ function calculateDuel() {
                 datasets: [{
                     label: 'Probability (%)',
                     data: sortedRounds.map(r => (result.roundsDistribution[r] * 100).toFixed(1)),
-                    backgroundColor: '#d8b25a',
-                    borderColor: '#ffd166',
+                    backgroundColor: palette.chart3 || '#d8b25a',
+                    borderColor: palette.chart3 || '#ffd166',
                     borderWidth: 1
                 }]
             },
@@ -284,18 +284,19 @@ function calculateDuel() {
                 maintainAspectRatio: false,
                 plugins: {
                     legend: { display: false },
-                    title: { display: true, text: 'Duel Duration Distribution (Rounds)', color: '#eee7d4' }
+                    title: { display: true, text: 'Duel Duration Distribution (Rounds)', color: palette.chartTitle || '#eee7d4' },
+                    legend: { labels: { color: palette.chartText || '#c2b8a2' } }
                 },
                 scales: {
                     x: {
-                        title: { display: true, text: 'Rounds', color: '#c2b8a2' },
-                        ticks: { color: '#c2b8a2' },
-                        grid: { color: '#2a342a' }
+                        title: { display: true, text: 'Rounds', color: palette.chartText || '#c2b8a2' },
+                        ticks: { color: palette.chartText || '#c2b8a2' },
+                        grid: { color: palette.chartGrid || '#2a342a' }
                     },
                     y: {
-                        title: { display: true, text: 'Probability (%)', color: '#c2b8a2' },
-                        ticks: { color: '#c2b8a2' },
-                        grid: { color: '#2a342a' }
+                        title: { display: true, text: 'Probability (%)', color: palette.chartText || '#c2b8a2' },
+                        ticks: { color: palette.chartText || '#c2b8a2' },
+                        grid: { color: palette.chartGrid || '#2a342a' }
                     }
                 }
             }

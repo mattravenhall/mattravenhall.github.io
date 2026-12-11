@@ -7,6 +7,12 @@
     <meta name="theme-color" content="#0a0d0b">
     <title>Tactical Cogitator</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='8' fill='%230a0d0b'/><circle cx='50' cy='50' r='30' fill='none' stroke='%23d8b25a' stroke-width='10'/><circle cx='50' cy='50' r='12' fill='%23ff7a45'/></svg>">
+    <script>
+      try {
+        var t = localStorage.getItem('cogitator-theme');
+        if (t && t !== 'default') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <link rel="stylesheet" href="css/styles.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
@@ -14,9 +20,47 @@
     <a class="skip-link" href="#main">Skip to main content</a>
     <div class="container" id="main" tabindex="-1">
         <header class="site-header">
-            <h1>Tactical Cogitator</h1>
-            <p class="site-subtitle">Kill Team Probability Engine</p>
+            <div class="theme-emblem-watermark" id="theme-emblem-watermark" aria-hidden="true"></div>
+            <div class="theme-corner">
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Choose theme" aria-haspopup="dialog" aria-expanded="false" title="Theme"></button>
+            </div>
+            <div class="header-top">
+                <div class="brand-lockup">
+                    <div class="theme-emblem" id="theme-emblem" aria-hidden="true"></div>
+                    <div class="brand-title">
+                        <h1>Tactical Cogitator</h1>
+                        <p class="site-subtitle">Kill Team Probability Engine</p>
+                    </div>
+                </div>
+            </div>
         </header>
+
+        <div id="theme-popup" class="theme-popup" hidden>
+            <div class="theme-popup-backdrop" data-theme-close></div>
+            <div class="theme-popup-panel" role="dialog" aria-modal="true" aria-label="Choose theme">
+                <div class="theme-popup-head">
+                    <span class="theme-popup-title">Theme</span>
+                    <button type="button" class="theme-popup-close" data-theme-close aria-label="Close">×</button>
+                </div>
+                <div class="theme-menu" role="listbox" aria-label="Theme">
+                    <button type="button" class="theme-option" data-theme="default" role="option">Cogitator</button>
+                    <button type="button" class="theme-option" data-theme="imperium" role="option">Imperium</button>
+                    <button type="button" class="theme-option" data-theme="space-marines" role="option">Adeptus Astartes</button>
+                    <button type="button" class="theme-option" data-theme="mechanicus" role="option">Adeptus Mechanicus</button>
+                    <button type="button" class="theme-option" data-theme="sororitas" role="option">Adepta Sororitas</button>
+                    <button type="button" class="theme-option" data-theme="astra-militarum" role="option">Astra Militarum</button>
+                    <button type="button" class="theme-option" data-theme="chaos" role="option">Chaos</button>
+                    <button type="button" class="theme-option" data-theme="death-guard" role="option">Death Guard</button>
+                    <button type="button" class="theme-option" data-theme="aeldari" role="option">Aeldari</button>
+                    <button type="button" class="theme-option" data-theme="drukhari" role="option">Drukhari</button>
+                    <button type="button" class="theme-option" data-theme="orks" role="option">Orks</button>
+                    <button type="button" class="theme-option" data-theme="tyranids" role="option">Tyranids</button>
+                    <button type="button" class="theme-option" data-theme="necrons" role="option">Necrons</button>
+                    <button type="button" class="theme-option" data-theme="tau" role="option">T'au Empire</button>
+                    <button type="button" class="theme-option" data-theme="votann" role="option">Leagues of Votann</button>
+                </div>
+            </div>
+        </div>
 
         <div class="tabs" role="tablist" aria-label="Calculators">
             <button class="tab active" id="tab-shooting" role="tab" aria-selected="true" aria-controls="shooting" tabindex="0" data-tab="shooting" onclick="switchTab(this)">Shooting</button>

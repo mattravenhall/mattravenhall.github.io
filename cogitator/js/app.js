@@ -6,6 +6,173 @@ import {
     renderRuleBadges
 } from './rules.js';
 
+const TEAM_LOGOS_BY_FACTION = {
+    'Imperium - Space Marines': 'assets/logos/space-marines.svg',
+    'Imperium - Adeptus Mechanicus': 'assets/logos/mechanicus.svg',
+    'Imperium - Adepta Sororitas': 'assets/logos/sororitas.svg',
+    'Imperium - Astra Militarum': 'assets/logos/astra-militarum.svg',
+    'Imperium - Deathwatch': 'assets/logos/deathwatch.svg',
+    'Imperium - Inquisition': 'assets/logos/inquisition.svg',
+    'Imperium - Unaligned': 'assets/logos/imperium.svg',
+    'Imperium - Navy': 'assets/logos/imperial-navy.svg',
+    'Imperium - Tempestus Scions': 'assets/logos/militarum-tempestus.svg',
+    'Imperium - Tempestus': 'assets/logos/militarum-tempestus.svg',
+    'Imperium - Adeptus Ministorum': 'assets/logos/sororitas.svg',
+    'Imperium - Space Wolves': 'assets/logos/space-wolves.svg',
+    'Chaos - Heretics': 'assets/logos/chaos.svg',
+    'Chaos - Beastmen': 'assets/logos/chaos.svg',
+    'Chaos - Nurgle': 'assets/logos/death-guard.svg',
+    'Chaos - World Eaters': 'assets/logos/world-eaters.svg',
+    'Chaos - Heretic Astartes': 'assets/logos/heretic-astartes.svg',
+    'Chaos - Thousand Sons': 'assets/logos/thousand-sons.svg',
+    'Chaos - Death Guard': 'assets/logos/death-guard.svg',
+    'Aeldari - Ynnari': 'assets/logos/ynnari.svg',
+    'Aeldari - Corsairs': 'assets/logos/aeldari.svg',
+    'Aeldari - Exodites': 'assets/logos/exodites.svg',
+    'Harlequins': 'assets/logos/harlequins.svg',
+    'Orks': 'assets/logos/orks.svg',
+    'Ork': 'assets/logos/orks.svg',
+    'Tyranids': 'assets/logos/tyranids.svg',
+    'Tyranids - Genestealer Cults': 'assets/logos/genestealer-cults.svg',
+    'Necrons': 'assets/logos/necrons.svg',
+    "T'au Empire": 'assets/logos/tau.svg',
+    'Drukhari': 'assets/logos/drukhari.svg',
+    'Leagues of Votann': 'assets/logos/votann.svg'
+};
+
+function logoForTeam(team) {
+    if (!team) return 'assets/logos/imperium.svg';
+    return TEAM_LOGOS_BY_FACTION[team.faction] || 'assets/logos/imperium.svg';
+}
+
+function syncTeamSelectUI(select) {
+    const wrap = select.closest('.team-select-wrap');
+    if (!wrap) return;
+    const btn = wrap.querySelector('.team-select-btn');
+    const label = wrap.querySelector('.team-select-label');
+    const logo = wrap.querySelector('.team-select-logo');
+    const opt = select.options[select.selectedIndex];
+    const team = opt?.dataset?.logo ? { logo: opt.dataset.logo } : null;
+    const logoUrl = opt?.dataset?.logo || '';
+    const text = opt?.textContent || 'Select Team';
+    if (label) label.textContent = text;
+    if (logo) {
+        if (logoUrl) {
+            logo.style.display = '';
+            logo.style.webkitMaskImage = `url("${logoUrl}")`;
+            logo.style.maskImage = `url("${logoUrl}")`;
+        } else {
+            logo.style.display = 'none';
+        }
+    }
+    if (btn) btn.title = text;
+    wrap.querySelectorAll('.team-select-option').forEach(o => {
+        o.classList.toggle('selected', o.dataset.value === select.value);
+        o.setAttribute('aria-selected', o.dataset.value === select.value ? 'true' : 'false');
+    });
+}
+
+function closeTeamSelects(exceptWrap = null) {
+    document.querySelectorAll('.team-select-wrap.open').forEach(wrap => {
+        if (wrap === exceptWrap) return;
+        wrap.classList.remove('open');
+        const btn = wrap.querySelector('.team-select-btn');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+}
+
+function enhanceTeamSelect(selectId) {
+    const select = document.getElementById(selectId);
+    if (!select || select.dataset.enhanced === 'true') return;
+    const wrap = document.createElement('div');
+    wrap.className = 'team-select-wrap';
+    select.parentNode.insertBefore(wrap, select);
+    wrap.appendChild(select);
+    select.classList.add('team-select-native');
+    select.dataset.enhanced = 'true';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'team-select-btn';
+    btn.id = `${selectId}-btn`;
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<span class="team-select-logo" aria-hidden="true"></span><span class="team-select-label"></span><span class="team-select-caret" aria-hidden="true"></span>';
+    wrap.appendChild(btn);
+
+    const label = wrap.closest('.form-group')?.querySelector(`label[for="${selectId}"]`);
+    if (label) {
+        label.addEventListener('click', (e) => { e.preventDefault(); btn.click(); btn.focus(); });
+    }
+
+    const list = document.createElement('div');
+    list.className = 'team-select-list';
+    list.setAttribute('role', 'listbox');
+    wrap.appendChild(list);
+
+    btn.addEventListener('click', () => {
+        const isOpen = wrap.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (isOpen) closeTeamSelects(wrap);
+    });
+    btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            wrap.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+            closeTeamSelects(wrap);
+            const selected = list.querySelector('.team-select-option.selected') || list.querySelector('.team-select-option');
+            if (selected) selected.focus();
+        }
+    });
+    select.addEventListener('change', () => syncTeamSelectUI(select));
+}
+
+function renderTeamSelectOptions(selectId, options, defaultValue = '') {
+    const select = document.getElementById(selectId);
+    const wrap = select?.closest('.team-select-wrap');
+    const list = wrap?.querySelector('.team-select-list');
+    if (!select || !list) return;
+    list.innerHTML = '';
+    const all = defaultValue ? [{ value: '', text: defaultValue, logo: '' }, ...options] : options;
+    all.forEach(opt => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'team-select-option';
+        item.dataset.value = String(opt.value);
+        item.setAttribute('role', 'option');
+        item.tabIndex = -1;
+        const logo = document.createElement('span');
+        logo.className = 'team-select-logo';
+        if (opt.logo) {
+            logo.style.webkitMaskImage = `url("${opt.logo}")`;
+            logo.style.maskImage = `url("${opt.logo}")`;
+        } else {
+            logo.style.display = 'none';
+        }
+        const label = document.createElement('span');
+        label.className = 'team-select-option-label';
+        label.textContent = opt.text;
+        item.append(logo, label);
+        item.addEventListener('click', () => {
+            select.value = String(opt.value);
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+            wrap.classList.remove('open');
+            wrap.querySelector('.team-select-btn')?.setAttribute('aria-expanded', 'false');
+            wrap.querySelector('.team-select-btn')?.focus();
+        });
+        item.addEventListener('keydown', (e) => {
+            const items = Array.from(list.querySelectorAll('.team-select-option'));
+            const idx = items.indexOf(item);
+            if (e.key === 'Escape') { wrap.classList.remove('open'); wrap.querySelector('.team-select-btn')?.focus(); }
+            if (e.key === 'ArrowDown') { e.preventDefault(); (items[idx + 1] || items[0]).focus(); }
+            if (e.key === 'ArrowUp') { e.preventDefault(); (items[idx - 1] || items[items.length - 1]).focus(); }
+        });
+        list.appendChild(item);
+    });
+    syncTeamSelectUI(select);
+}
+
 export function populateSelect(selectId, options, defaultValue = '') {
     const select = document.getElementById(selectId);
     const previousValue = select.value;
@@ -25,6 +192,7 @@ export function populateSelect(selectId, options, defaultValue = '') {
             const el = document.createElement('option');
             el.value = opt.value;
             el.textContent = opt.text;
+            if (opt.logo) el.dataset.logo = opt.logo;
             select.appendChild(el);
         });
     }
@@ -33,13 +201,26 @@ export function populateSelect(selectId, options, defaultValue = '') {
         select.value = previousValue;
     }
 
+    const isTeamSelect = ['shoot-team','fight-team1','fight-team2','ref-team-a','ref-team-b','teamref-team'].includes(selectId);
+    if (isTeamSelect) {
+        enhanceTeamSelect(selectId);
+        if (!sameOptions || !select.closest('.team-select-wrap')?.querySelector('.team-select-option')) {
+            renderTeamSelectOptions(selectId, options, defaultValue);
+        } else {
+            syncTeamSelectUI(select);
+        }
+    }
+
     if (options.length === 1) {
         const onlyValue = String(options[0].value);
         const wasSelected = previousValue === onlyValue;
         select.value = onlyValue;
+        if (isTeamSelect) syncTeamSelectUI(select);
         if (!wasSelected && document.activeElement !== select) {
             queueMicrotask(() => select.dispatchEvent(new Event('change')));
         }
+    } else if (isTeamSelect) {
+        syncTeamSelectUI(select);
     }
 }
 
@@ -225,8 +406,22 @@ function setupFightSide(side) {
     });
 }
 
+let teamSelectGlobalHandlersBound = false;
 export function populateTeams(KT_DATA) {
-    const teamOptions = KT_DATA.teams.map((t, i) => ({ value: i, text: (t.icon || '') + ' ' + t.name }));
+    if (!teamSelectGlobalHandlersBound) {
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.team-select-wrap')) closeTeamSelects();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeTeamSelects();
+        });
+        teamSelectGlobalHandlersBound = true;
+    }
+    const teamOptions = KT_DATA.teams.map((t, i) => ({
+        value: i,
+        text: t.name,
+        logo: logoForTeam(t)
+    }));
 
     renderContextModifiers(document.getElementById('shoot-context-rules'), SHOOTING_MODIFIER_RULES);
     renderContextModifiers(document.getElementById('fight-context-rules1'), FIGHT_MODIFIER_RULES);
