@@ -6,6 +6,9 @@
       "operatives": [
         {
           "name": "Captain",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 15,
           "weapons": [
             {
@@ -39,6 +42,9 @@
         },
         {
           "name": "Assault Intercessor Sergeant",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 15,
           "weapons": [
             {
@@ -117,6 +123,9 @@
         },
         {
           "name": "Intercessor Sergeant",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 15,
           "weapons": [
             {
@@ -204,6 +213,9 @@
         },
         {
           "name": "Assault Intercessor Grenadier",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -228,6 +240,9 @@
         },
         {
           "name": "Assault Intercessor",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -252,6 +267,9 @@
         },
         {
           "name": "Eliminator Sniper",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 12,
           "weapons": [
             {
@@ -303,6 +321,9 @@
         },
         {
           "name": "Heavy Intercessor Gunner",
+          "apl": 3,
+          "move": "5”",
+          "save": 3,
           "wounds": 18,
           "weapons": [
             {
@@ -345,6 +366,9 @@
         },
         {
           "name": "Intercessor Gunner",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -414,6 +438,9 @@
         },
         {
           "name": "Intercessor Warrior",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -472,6 +499,9 @@
       "operatives": [
         {
           "name": "Technoarcheologist",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 9,
           "weapons": [
             {
@@ -496,6 +526,9 @@
         },
         {
           "name": "Servitor Underseer",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 9,
           "weapons": [
             {
@@ -520,6 +553,9 @@
         },
         {
           "name": "Auto-proxy Servitor",
+          "apl": 2,
+          "move": "5”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -535,6 +571,9 @@
         },
         {
           "name": "Breacher Servitor",
+          "apl": 2,
+          "move": "5”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -568,6 +607,9 @@
         },
         {
           "name": "Combat Servitor",
+          "apl": 2,
+          "move": "5”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -610,6 +652,9 @@
         },
         {
           "name": "Gun Servitor",
+          "apl": 2,
+          "move": "5”",
+          "save": 4,
           "wounds": 11,
           "weapons": [
             {
@@ -652,6 +697,9 @@
         },
         {
           "name": "Technomedic Servitor",
+          "apl": 2,
+          "move": "5”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -674,6 +722,9 @@
       "operatives": [
         {
           "name": "Striking Scorpion Exarch",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 9,
           "weapons": [
             {
@@ -725,6 +776,9 @@
         },
         {
           "name": "Striking Scorpion Warrior",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 8,
           "weapons": [
             {
@@ -749,6 +803,9 @@
         },
         {
           "name": "Dire Avenger Exarch",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 9,
           "weapons": [
             {
@@ -818,6 +875,9 @@
         },
         {
           "name": "Dire Avenger Warrior",
+          "apl": 3,
+          "move": "7”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -842,6 +902,9 @@
         },
         {
           "name": "Howling Banshee Exarch",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 9,
           "weapons": [
             {
@@ -902,6 +965,9 @@
         },
         {
           "name": "Howling Banshee Warrior",
+          "apl": 3,
+          "move": "7”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -933,6 +999,9 @@
       "operatives": [
         {
           "name": "Wicked Blades Chieftain",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -1029,6 +1098,9 @@
         },
         {
           "name": "Brimstone Grenadier",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -1062,6 +1134,9 @@
         },
         {
           "name": "Butcher",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -1077,6 +1152,9 @@
         },
         {
           "name": "Commsman",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -1101,6 +1179,9 @@
         },
         {
           "name": "Corpseman",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -1134,6 +1215,9 @@
         },
         {
           "name": "Enforcer",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 9,
           "weapons": [
             {
@@ -1158,6 +1242,9 @@
         },
         {
           "name": "Flenser",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -1173,6 +1260,9 @@
         },
         {
           "name": "Gunner",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -1242,6 +1332,9 @@
         },
         {
           "name": "Ogryn",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 16,
           "weapons": [
             {
@@ -1257,6 +1350,9 @@
         },
         {
           "name": "Sharpshooter",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -1290,6 +1386,9 @@
         },
         {
           "name": "Thug",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 7,
           "weapons": [
             {
@@ -1305,6 +1404,9 @@
         },
         {
           "name": "Trench Sweeper",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 9,
           "weapons": [
             {
@@ -1329,6 +1431,9 @@
         },
         {
           "name": "Trooper",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -1360,6 +1465,9 @@
       "operatives": [
         {
           "name": "Psychic Familiar",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 3,
           "weapons": [
             {
@@ -1375,6 +1483,9 @@
         },
         {
           "name": "Commander",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -1435,6 +1546,9 @@
         },
         {
           "name": "Agitator",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -1450,6 +1564,9 @@
         },
         {
           "name": "Gunner",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -1519,6 +1636,9 @@
         },
         {
           "name": "Iconward",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -1534,6 +1654,9 @@
         },
         {
           "name": "Knife Fighter",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -1549,6 +1672,9 @@
         },
         {
           "name": "Medic",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -1582,6 +1708,9 @@
         },
         {
           "name": "Sapper",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -1606,6 +1735,9 @@
         },
         {
           "name": "Sniper",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -1648,6 +1780,9 @@
         },
         {
           "name": "Veteran",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -1681,6 +1816,9 @@
         },
         {
           "name": "Vox-operator",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -1705,6 +1843,9 @@
         },
         {
           "name": "Trooper",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -1729,6 +1870,9 @@
         },
         {
           "name": "Primus",
+          "apl": 3,
+          "move": "6”",
+          "save": 4,
           "wounds": 9,
           "weapons": [
             {
@@ -1769,6 +1913,9 @@
       "operatives": [
         {
           "name": "Geomancer",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -1802,6 +1949,9 @@
         },
         {
           "name": "Tomb Crawler",
+          "apl": 2,
+          "move": "5”",
+          "save": 3,
           "wounds": 18,
           "weapons": [
             {
@@ -1844,6 +1994,9 @@
         },
         {
           "name": "Macrocyte Accelerator",
+          "apl": 2,
+          "move": "7”",
+          "save": 4,
           "wounds": 7,
           "weapons": [
             {
@@ -1868,6 +2021,9 @@
         },
         {
           "name": "Macrocyte Reanimator",
+          "apl": 2,
+          "move": "7”",
+          "save": 4,
           "wounds": 7,
           "weapons": [
             {
@@ -1892,6 +2048,9 @@
         },
         {
           "name": "Macrocyte Warrior",
+          "apl": 2,
+          "move": "7”",
+          "save": 4,
           "wounds": 7,
           "weapons": [
             {
@@ -1941,6 +2100,9 @@
       "operatives": [
         {
           "name": "Superior",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 10,
           "weapons": [
             {
@@ -1974,6 +2136,9 @@
         },
         {
           "name": "Abjuror",
+          "apl": 2,
+          "move": "6”",
+          "save": 2,
           "wounds": 11,
           "weapons": [
             {
@@ -1998,6 +2163,9 @@
         },
         {
           "name": "Censor",
+          "apl": 2,
+          "move": "6”",
+          "save": 3,
           "wounds": 9,
           "weapons": [
             {
@@ -2013,6 +2181,9 @@
         },
         {
           "name": "Cremator",
+          "apl": 2,
+          "move": "6”",
+          "save": 3,
           "wounds": 9,
           "weapons": [
             {
@@ -2046,6 +2217,9 @@
         },
         {
           "name": "Denuncia",
+          "apl": 2,
+          "move": "6”",
+          "save": 3,
           "wounds": 9,
           "weapons": [
             {
@@ -2070,6 +2244,9 @@
         },
         {
           "name": "Mortisanctus",
+          "apl": 2,
+          "move": "6”",
+          "save": 3,
           "wounds": 9,
           "weapons": [
             {
@@ -2085,6 +2262,9 @@
         },
         {
           "name": "Reliquarius",
+          "apl": 2,
+          "move": "6”",
+          "save": 3,
           "wounds": 9,
           "weapons": [
             {
@@ -2118,6 +2298,9 @@
         },
         {
           "name": "Warrior",
+          "apl": 2,
+          "move": "6”",
+          "save": 3,
           "wounds": 9,
           "weapons": [
             {
@@ -2158,6 +2341,9 @@
       "operatives": [
         {
           "name": "Cult Demagogue",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -2191,6 +2377,9 @@
         },
         {
           "name": "Blessed Blade",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -2206,6 +2395,9 @@
         },
         {
           "name": "Chaos Devotee",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -2230,6 +2422,9 @@
         },
         {
           "name": "Iconarch",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -2263,6 +2458,9 @@
         },
         {
           "name": "Mindwitch",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -2287,6 +2485,9 @@
         },
         {
           "name": "Mutant",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -2302,6 +2503,9 @@
         },
         {
           "name": "Torment",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 13,
           "weapons": [
             {
@@ -2324,6 +2528,9 @@
       "operatives": [
         {
           "name": "Warrior",
+          "apl": 2,
+          "move": "7”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -2366,6 +2573,9 @@
         },
         {
           "name": "Felarch",
+          "apl": 2,
+          "move": "7”",
+          "save": 4,
           "wounds": 9,
           "weapons": [
             {
@@ -2408,6 +2618,9 @@
         },
         {
           "name": "Fate Dealer",
+          "apl": 2,
+          "move": "7”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -2450,6 +2663,9 @@
         },
         {
           "name": "Gunner",
+          "apl": 2,
+          "move": "7”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -2492,6 +2708,9 @@
         },
         {
           "name": "Heavy Gunner",
+          "apl": 2,
+          "move": "7”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -2543,6 +2762,9 @@
         },
         {
           "name": "Kurnathi",
+          "apl": 2,
+          "move": "7”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -2567,6 +2789,9 @@
         },
         {
           "name": "Kurnite Hunter",
+          "apl": 2,
+          "move": "7”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -2600,6 +2825,9 @@
         },
         {
           "name": "Shade Runner",
+          "apl": 2,
+          "move": "7”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -2633,6 +2861,9 @@
         },
         {
           "name": "Soul Weaver",
+          "apl": 2,
+          "move": "7”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -2657,6 +2888,9 @@
         },
         {
           "name": "Starstorm Duelist",
+          "apl": 2,
+          "move": "7”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -2690,6 +2924,9 @@
         },
         {
           "name": "Wayseeker",
+          "apl": 2,
+          "move": "7”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -2739,6 +2976,9 @@
       "operatives": [
         {
           "name": "Watchmaster",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -2817,6 +3057,9 @@
         },
         {
           "name": "Bruiser",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -2841,6 +3084,9 @@
         },
         {
           "name": "Confidant",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -2901,6 +3147,9 @@
         },
         {
           "name": "Gunner",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -2970,6 +3219,9 @@
         },
         {
           "name": "Medic",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -2994,6 +3246,9 @@
         },
         {
           "name": "Sapper",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -3027,6 +3282,9 @@
         },
         {
           "name": "Sniper",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -3069,6 +3327,9 @@
         },
         {
           "name": "Spotter",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -3102,6 +3363,9 @@
         },
         {
           "name": "Veteran",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -3126,6 +3390,9 @@
         },
         {
           "name": "Vox-operator",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -3150,6 +3417,9 @@
         },
         {
           "name": "Zealot",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -3174,6 +3444,9 @@
         },
         {
           "name": "Trooper",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -3205,6 +3478,9 @@
       "operatives": [
         {
           "name": "Watch Sergeant",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 15,
           "weapons": [
             {
@@ -3238,6 +3514,9 @@
         },
         {
           "name": "Aegis",
+          "apl": 3,
+          "move": "6”",
+          "save": 2,
           "wounds": 15,
           "weapons": [
             {
@@ -3262,6 +3541,9 @@
         },
         {
           "name": "Blademaster",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 15,
           "weapons": [
             {
@@ -3295,6 +3577,9 @@
         },
         {
           "name": "Bombard",
+          "apl": 3,
+          "move": "5”",
+          "save": 3,
           "wounds": 18,
           "weapons": [
             {
@@ -3337,6 +3622,9 @@
         },
         {
           "name": "Breacher",
+          "apl": 3,
+          "move": "5”",
+          "save": 3,
           "wounds": 18,
           "weapons": [
             {
@@ -3388,6 +3676,9 @@
         },
         {
           "name": "Demolisher",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 15,
           "weapons": [
             {
@@ -3412,6 +3703,9 @@
         },
         {
           "name": "Disruptor",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 13,
           "weapons": [
             {
@@ -3436,6 +3730,9 @@
         },
         {
           "name": "Gunner",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 15,
           "weapons": [
             {
@@ -3478,6 +3775,9 @@
         },
         {
           "name": "Headtaker",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 13,
           "weapons": [
             {
@@ -3502,6 +3802,9 @@
         },
         {
           "name": "Horde-slayer",
+          "apl": 3,
+          "move": "5”",
+          "save": 3,
           "wounds": 18,
           "weapons": [
             {
@@ -3553,6 +3856,9 @@
         },
         {
           "name": "Marksman",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 15,
           "weapons": [
             {
@@ -3593,6 +3899,9 @@
       "operatives": [
         {
           "name": "Elucia Vhane",
+          "apl": 3,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -3617,6 +3926,9 @@
         },
         {
           "name": "Canid",
+          "apl": 2,
+          "move": "8”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -3632,6 +3944,9 @@
         },
         {
           "name": "Death Cult Executioner",
+          "apl": 3,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -3656,6 +3971,9 @@
         },
         {
           "name": "Lectro-maester",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -3680,6 +3998,9 @@
         },
         {
           "name": "Rejuvenat Adept",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -3695,6 +4016,9 @@
         },
         {
           "name": "Voidmaster",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -3737,6 +4061,9 @@
         },
         {
           "name": "Voidsman",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -3786,6 +4113,9 @@
       "operatives": [
         {
           "name": "Reinforced Mirror-visor Proctor-exactant",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 9,
           "weapons": [
             {
@@ -3837,6 +4167,9 @@
         },
         {
           "name": "Castigator",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -3870,6 +4203,9 @@
         },
         {
           "name": "Chirurgant",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -3903,6 +4239,9 @@
         },
         {
           "name": "Gunner",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -3954,6 +4293,9 @@
         },
         {
           "name": "Leashmaster",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -3996,6 +4338,9 @@
         },
         {
           "name": "R-vr Cyber-mastiff",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -4011,6 +4356,9 @@
         },
         {
           "name": "Malocator",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -4044,6 +4392,9 @@
         },
         {
           "name": "Marksman",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -4086,6 +4437,9 @@
         },
         {
           "name": "Revelatum",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -4119,6 +4473,9 @@
         },
         {
           "name": "Subductor",
+          "apl": 2,
+          "move": "6”",
+          "save": 3,
           "wounds": 8,
           "weapons": [
             {
@@ -4143,6 +4500,9 @@
         },
         {
           "name": "Vigilant",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -4176,6 +4536,9 @@
         },
         {
           "name": "Vox-signifier",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -4216,6 +4579,9 @@
       "operatives": [
         {
           "name": "Clanblade",
+          "apl": 4,
+          "move": "12”",
+          "save": 3,
           "wounds": 24,
           "weapons": [
             {
@@ -4249,6 +4615,9 @@
         },
         {
           "name": "Leystalker",
+          "apl": 4,
+          "move": "12”",
+          "save": 3,
           "wounds": 24,
           "weapons": [
             {
@@ -4291,6 +4660,9 @@
         },
         {
           "name": "Stonesinger",
+          "apl": 4,
+          "move": "12”",
+          "save": 3,
           "wounds": 24,
           "weapons": [
             {
@@ -4340,6 +4712,9 @@
       "operatives": [
         {
           "name": "Kill-broker",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 9,
           "weapons": [
             {
@@ -4373,6 +4748,9 @@
         },
         {
           "name": "Bow-hunter",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -4415,6 +4793,9 @@
         },
         {
           "name": "Cold-blood",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 9,
           "weapons": [
             {
@@ -4439,6 +4820,9 @@
         },
         {
           "name": "Cut-skin",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -4454,6 +4838,9 @@
         },
         {
           "name": "Heavy Gunner",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -4487,6 +4874,9 @@
         },
         {
           "name": "Hound",
+          "apl": 2,
+          "move": "8”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -4502,6 +4892,9 @@
         },
         {
           "name": "Long-sight",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -4544,6 +4937,9 @@
         },
         {
           "name": "Pistolier",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -4577,6 +4973,9 @@
         },
         {
           "name": "Stalker",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -4601,6 +5000,9 @@
         },
         {
           "name": "Tracker",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -4625,6 +5027,9 @@
         },
         {
           "name": "Warrior",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -4665,6 +5070,9 @@
       "operatives": [
         {
           "name": "War Paint Ironhorn",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 11,
           "weapons": [
             {
@@ -4716,6 +5124,9 @@
         },
         {
           "name": "Deathknell",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 10,
           "weapons": [
             {
@@ -4740,6 +5151,9 @@
         },
         {
           "name": "Fluxbray",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -4755,6 +5169,9 @@
         },
         {
           "name": "Gnarlscar",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -4779,6 +5196,9 @@
         },
         {
           "name": "Gorehorn",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -4803,6 +5223,9 @@
         },
         {
           "name": "Herd-goad",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -4836,6 +5259,9 @@
         },
         {
           "name": "Mangler",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -4851,6 +5277,9 @@
         },
         {
           "name": "Shaman",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -4884,6 +5313,9 @@
         },
         {
           "name": "Toxhorn",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -4908,6 +5340,9 @@
         },
         {
           "name": "Vandal",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -4923,6 +5358,9 @@
         },
         {
           "name": "Warrior",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -4963,6 +5401,9 @@
       "operatives": [
         {
           "name": "Vulgrar Thrice-cursed",
+          "apl": 2,
+          "move": "5”",
+          "save": 5,
           "wounds": 21,
           "weapons": [
             {
@@ -4996,6 +5437,9 @@
         },
         {
           "name": "Bloatspawn",
+          "apl": 2,
+          "move": "5”",
+          "save": 5,
           "wounds": 20,
           "weapons": [
             {
@@ -5029,6 +5473,9 @@
         },
         {
           "name": "Fleshscreamer",
+          "apl": 2,
+          "move": "5”",
+          "save": 5,
           "wounds": 20,
           "weapons": [
             {
@@ -5053,6 +5500,9 @@
         },
         {
           "name": "Lumberghast",
+          "apl": 2,
+          "move": "5”",
+          "save": 5,
           "wounds": 20,
           "weapons": [
             {
@@ -5068,6 +5518,9 @@
         },
         {
           "name": "Mutant",
+          "apl": 2,
+          "move": "5”",
+          "save": 6,
           "wounds": 7,
           "weapons": [
             {
@@ -5101,6 +5554,9 @@
         },
         {
           "name": "Glitchling",
+          "apl": 2,
+          "move": "6”",
+          "save": 6,
           "wounds": 3,
           "weapons": [
             {
@@ -5125,6 +5581,9 @@
         },
         {
           "name": "Cursemite",
+          "apl": 2,
+          "move": "6”",
+          "save": 6,
           "wounds": 2,
           "weapons": [
             {
@@ -5140,6 +5599,9 @@
         },
         {
           "name": "Eyestinger Swarm",
+          "apl": 2,
+          "move": "6”",
+          "save": 6,
           "wounds": 2,
           "weapons": [
             {
@@ -5164,6 +5626,9 @@
         },
         {
           "name": "Sludge-grub",
+          "apl": 2,
+          "move": "4”",
+          "save": 6,
           "wounds": 2,
           "weapons": [
             {
@@ -5195,6 +5660,9 @@
       "operatives": [
         {
           "name": "Blood Herald",
+          "apl": 2,
+          "move": "7”",
+          "save": 5,
           "wounds": 11,
           "weapons": [
             {
@@ -5219,6 +5687,9 @@
         },
         {
           "name": "Bloodtaker",
+          "apl": 2,
+          "move": "7”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -5243,6 +5714,9 @@
         },
         {
           "name": "Impaler",
+          "apl": 2,
+          "move": "7”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -5276,6 +5750,9 @@
         },
         {
           "name": "Inciter",
+          "apl": 2,
+          "move": "7”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -5300,6 +5777,9 @@
         },
         {
           "name": "Skullclaimer",
+          "apl": 2,
+          "move": "7”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -5324,6 +5804,9 @@
         },
         {
           "name": "Stalker",
+          "apl": 2,
+          "move": "7”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -5348,6 +5831,9 @@
         },
         {
           "name": "Aspirant",
+          "apl": 2,
+          "move": "7”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -5379,6 +5865,9 @@
       "operatives": [
         {
           "name": "Archsybarite",
+          "apl": 2,
+          "move": "7”",
+          "save": 4,
           "wounds": 9,
           "weapons": [
             {
@@ -5448,6 +5937,9 @@
         },
         {
           "name": "Crimson Duellist",
+          "apl": 2,
+          "move": "7”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -5472,6 +5964,9 @@
         },
         {
           "name": "Disciple Of Yaelindra",
+          "apl": 2,
+          "move": "7”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -5496,6 +5991,9 @@
         },
         {
           "name": "Elixicant",
+          "apl": 2,
+          "move": "7”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -5529,6 +6027,9 @@
         },
         {
           "name": "Flayer",
+          "apl": 2,
+          "move": "7”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -5544,6 +6045,9 @@
         },
         {
           "name": "Gunner",
+          "apl": 2,
+          "move": "7”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -5577,6 +6081,9 @@
         },
         {
           "name": "Heavy Gunner",
+          "apl": 2,
+          "move": "7”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -5619,6 +6126,9 @@
         },
         {
           "name": "Skysplinter Assassin",
+          "apl": 2,
+          "move": "7”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -5652,6 +6162,9 @@
         },
         {
           "name": "Agent",
+          "apl": 2,
+          "move": "7”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -5683,6 +6196,9 @@
       "operatives": [
         {
           "name": "Theyn",
+          "apl": 2,
+          "move": "5”",
+          "save": 3,
           "wounds": 9,
           "weapons": [
             {
@@ -5761,6 +6277,9 @@
         },
         {
           "name": "Warrior",
+          "apl": 2,
+          "move": "5”",
+          "save": 3,
           "wounds": 8,
           "weapons": [
             {
@@ -5794,6 +6313,9 @@
         },
         {
           "name": "Dôzr",
+          "apl": 2,
+          "move": "5”",
+          "save": 3,
           "wounds": 8,
           "weapons": [
             {
@@ -5818,6 +6340,9 @@
         },
         {
           "name": "Field Medic",
+          "apl": 2,
+          "move": "5”",
+          "save": 3,
           "wounds": 8,
           "weapons": [
             {
@@ -5842,6 +6367,9 @@
         },
         {
           "name": "Grenadier",
+          "apl": 2,
+          "move": "5”",
+          "save": 3,
           "wounds": 8,
           "weapons": [
             {
@@ -5875,6 +6403,9 @@
         },
         {
           "name": "Gunner",
+          "apl": 2,
+          "move": "5”",
+          "save": 3,
           "wounds": 8,
           "weapons": [
             {
@@ -5953,6 +6484,9 @@
         },
         {
           "name": "Jump Pack Warrior",
+          "apl": 2,
+          "move": "8”",
+          "save": 3,
           "wounds": 8,
           "weapons": [
             {
@@ -5977,6 +6511,9 @@
         },
         {
           "name": "Kinlynk",
+          "apl": 2,
+          "move": "5”",
+          "save": 3,
           "wounds": 8,
           "weapons": [
             {
@@ -6010,6 +6547,9 @@
         },
         {
           "name": "Kognitâar",
+          "apl": 2,
+          "move": "5”",
+          "save": 3,
           "wounds": 8,
           "weapons": [
             {
@@ -6043,6 +6583,9 @@
         },
         {
           "name": "Lokâtr",
+          "apl": 2,
+          "move": "5”",
+          "save": 3,
           "wounds": 8,
           "weapons": [
             {
@@ -6076,6 +6619,9 @@
         },
         {
           "name": "Lugger",
+          "apl": 2,
+          "move": "5”",
+          "save": 3,
           "wounds": 8,
           "weapons": [
             {
@@ -6116,6 +6662,9 @@
       "operatives": [
         {
           "name": "Theyn",
+          "apl": 2,
+          "move": "5”",
+          "save": 4,
           "wounds": 9,
           "weapons": [
             {
@@ -6158,6 +6707,9 @@
         },
         {
           "name": "Bladekyn",
+          "apl": 2,
+          "move": "5”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -6182,6 +6734,9 @@
         },
         {
           "name": "Bombast",
+          "apl": 2,
+          "move": "5”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -6206,6 +6761,9 @@
         },
         {
           "name": "Gunner",
+          "apl": 2,
+          "move": "5”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -6248,6 +6806,9 @@
         },
         {
           "name": "Ironbraek",
+          "apl": 2,
+          "move": "5”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -6272,6 +6833,9 @@
         },
         {
           "name": "Riflekyn",
+          "apl": 2,
+          "move": "5”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -6314,6 +6878,9 @@
         },
         {
           "name": "Tracker",
+          "apl": 2,
+          "move": "5”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -6347,6 +6914,9 @@
         },
         {
           "name": "Warrior",
+          "apl": 2,
+          "move": "5”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -6405,6 +6975,9 @@
       "operatives": [
         {
           "name": "Chronomancer",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -6447,6 +7020,9 @@
         },
         {
           "name": "Plasmacyte Accelerator",
+          "apl": 2,
+          "move": "7”",
+          "save": 5,
           "wounds": 5,
           "weapons": [
             {
@@ -6471,6 +7047,9 @@
         },
         {
           "name": "Plasmacyte Reanimator",
+          "apl": 2,
+          "move": "7”",
+          "save": 5,
           "wounds": 5,
           "weapons": [
             {
@@ -6495,6 +7074,9 @@
         },
         {
           "name": "Apprentek",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 11,
           "weapons": [
             {
@@ -6519,6 +7101,9 @@
         },
         {
           "name": "Deathmark",
+          "apl": 2,
+          "move": "5”",
+          "save": 3,
           "wounds": 10,
           "weapons": [
             {
@@ -6543,6 +7128,9 @@
         },
         {
           "name": "Immortal Despotek",
+          "apl": 2,
+          "move": "5”",
+          "save": 3,
           "wounds": 11,
           "weapons": [
             {
@@ -6576,6 +7164,9 @@
         },
         {
           "name": "Immortal Guardian",
+          "apl": 2,
+          "move": "5”",
+          "save": 3,
           "wounds": 10,
           "weapons": [
             {
@@ -6609,6 +7200,9 @@
         },
         {
           "name": "Psychomancer",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -6633,6 +7227,9 @@
         },
         {
           "name": "Technomancer",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -6664,6 +7261,9 @@
       "operatives": [
         {
           "name": "Sicarian Infiltrator Princeps",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 11,
           "weapons": [
             {
@@ -6706,6 +7306,9 @@
         },
         {
           "name": "Sicarian Ruststalker Princeps",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 11,
           "weapons": [
             {
@@ -6721,6 +7324,9 @@
         },
         {
           "name": "Skitarii Ranger Alpha",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -6799,6 +7405,9 @@
         },
         {
           "name": "Skitarii Vanguard Alpha",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -6877,6 +7486,9 @@
         },
         {
           "name": "Sicarian Infiltrator Warrior",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 10,
           "weapons": [
             {
@@ -6919,6 +7531,9 @@
         },
         {
           "name": "Sicarian Ruststalker Warrior",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 10,
           "weapons": [
             {
@@ -6943,6 +7558,9 @@
         },
         {
           "name": "Skitarii Ranger",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 7,
           "weapons": [
             {
@@ -7012,6 +7630,9 @@
         },
         {
           "name": "Skitarii Vanguard",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 7,
           "weapons": [
             {
@@ -7088,6 +7709,9 @@
       "operatives": [
         {
           "name": "Sergeant-at-arms",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 9,
           "weapons": [
             {
@@ -7157,6 +7781,9 @@
         },
         {
           "name": "Axejack",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -7181,6 +7808,9 @@
         },
         {
           "name": "Endurant",
+          "apl": 2,
+          "move": "4”",
+          "save": 2,
           "wounds": 11,
           "weapons": [
             {
@@ -7214,6 +7844,9 @@
         },
         {
           "name": "Grenadier",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -7256,6 +7889,9 @@
         },
         {
           "name": "Gunner",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 9,
           "weapons": [
             {
@@ -7316,6 +7952,9 @@
         },
         {
           "name": "Hatchcutter",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -7340,6 +7979,9 @@
         },
         {
           "name": "Surveyor",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -7373,6 +8015,9 @@
         },
         {
           "name": "Void-jammer",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -7415,6 +8060,9 @@
         },
         {
           "name": "Armsman",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -7455,11 +8103,17 @@
       "operatives": [
         {
           "name": "Tome-skull",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 5,
           "weapons": []
         },
         {
           "name": "Interrogator Agent",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -7484,6 +8138,9 @@
         },
         {
           "name": "Autosavant Agent",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 7,
           "weapons": [
             {
@@ -7499,6 +8156,9 @@
         },
         {
           "name": "Death World Veteran Agent",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -7532,6 +8192,9 @@
         },
         {
           "name": "Enlightener Agent",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -7556,6 +8219,9 @@
         },
         {
           "name": "Requisitioned Gun Servitor",
+          "apl": 1,
+          "move": "5”",
+          "save": 4,
           "wounds": 11,
           "weapons": [
             {
@@ -7616,6 +8282,9 @@
         },
         {
           "name": "Hexorcist Agent",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -7640,6 +8309,9 @@
         },
         {
           "name": "Mystic Agent",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -7664,6 +8336,9 @@
         },
         {
           "name": "Penal Legionnaire Agent",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -7688,6 +8363,9 @@
         },
         {
           "name": "Pistolier Agent",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -7730,6 +8408,9 @@
         },
         {
           "name": "Questkeeper Agent",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -7754,6 +8435,9 @@
         },
         {
           "name": "Tempestus Scion Gunner",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -7841,6 +8525,9 @@
         },
         {
           "name": "Tempestus Scion Medic",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -7865,6 +8552,9 @@
         },
         {
           "name": "Tempestus Scion Vox-operator",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -7889,6 +8579,9 @@
         },
         {
           "name": "Tempestus Scion Trooper",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -7913,6 +8606,9 @@
         },
         {
           "name": "Sister Of Silence Prosecutor",
+          "apl": 2,
+          "move": "6”",
+          "save": 3,
           "wounds": 8,
           "weapons": [
             {
@@ -7937,6 +8633,9 @@
         },
         {
           "name": "Sister Of Silence Vigilator",
+          "apl": 2,
+          "move": "6”",
+          "save": 3,
           "wounds": 8,
           "weapons": [
             {
@@ -7952,6 +8651,9 @@
         },
         {
           "name": "Sister Of Silence Witchseeker",
+          "apl": 2,
+          "move": "6”",
+          "save": 3,
           "wounds": 8,
           "weapons": [
             {
@@ -7976,6 +8678,9 @@
         },
         {
           "name": "Death Korps Bruiser",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -8000,6 +8705,9 @@
         },
         {
           "name": "Death Korps Confidant",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -8060,6 +8768,9 @@
         },
         {
           "name": "Death Korps Gunner",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -8120,6 +8831,9 @@
         },
         {
           "name": "Death Korps Medic",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -8144,6 +8858,9 @@
         },
         {
           "name": "Sapper",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -8177,6 +8894,9 @@
         },
         {
           "name": "Sniper",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -8219,6 +8939,9 @@
         },
         {
           "name": "Veteran",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -8243,6 +8966,9 @@
         },
         {
           "name": "Vox-operator",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -8267,6 +8993,9 @@
         },
         {
           "name": "Zealot",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -8291,6 +9020,9 @@
         },
         {
           "name": "Trooper",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -8333,6 +9065,9 @@
         },
         {
           "name": "Kasrkin Combat Medic",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -8357,6 +9092,9 @@
         },
         {
           "name": "Kasrkin Demo-trooper",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -8381,6 +9119,9 @@
         },
         {
           "name": "Gunner",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -8513,6 +9254,9 @@
         },
         {
           "name": "Recon-trooper",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -8537,6 +9281,9 @@
         },
         {
           "name": "Sharpshooter",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -8579,6 +9326,9 @@
         },
         {
           "name": "Vox-trooper",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -8603,6 +9353,9 @@
         },
         {
           "name": "Imperial Navy Breachers Axejack",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -8627,6 +9380,9 @@
         },
         {
           "name": "Imperial Navy Breachers Endurant",
+          "apl": 2,
+          "move": "6”",
+          "save": 2,
           "wounds": 11,
           "weapons": [
             {
@@ -8660,6 +9416,9 @@
         },
         {
           "name": "Imperial Navy Breachers Grenadier",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -8702,6 +9461,9 @@
         },
         {
           "name": "Imperial Navy Breachers Gunner",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 9,
           "weapons": [
             {
@@ -8762,6 +9524,9 @@
         },
         {
           "name": "Hatchcutter",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -8786,6 +9551,9 @@
         },
         {
           "name": "Surveyor",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -8819,6 +9587,9 @@
         },
         {
           "name": "Void-jammer",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -8861,6 +9632,9 @@
         },
         {
           "name": "Armsman",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -8894,6 +9668,9 @@
         },
         {
           "name": "Castigator",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -8927,6 +9704,9 @@
         },
         {
           "name": "Chirurgant",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -8960,6 +9740,9 @@
         },
         {
           "name": "Leashmaster",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -8993,6 +9776,9 @@
         },
         {
           "name": "R-vr Cyber-mastiff",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -9008,6 +9794,9 @@
         },
         {
           "name": "Malocator",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -9041,6 +9830,9 @@
         },
         {
           "name": "Marksman",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -9083,6 +9875,9 @@
         },
         {
           "name": "Revelatum",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -9116,6 +9911,9 @@
         },
         {
           "name": "Subductor",
+          "apl": 2,
+          "move": "6”",
+          "save": 3,
           "wounds": 8,
           "weapons": [
             {
@@ -9140,6 +9938,9 @@
         },
         {
           "name": "Vigilant",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -9173,6 +9974,9 @@
         },
         {
           "name": "Vox-signifier",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -9213,6 +10017,9 @@
       "operatives": [
         {
           "name": "Sergeant",
+          "apl": 3,
+          "move": "6”",
+          "save": 4,
           "wounds": 9,
           "weapons": [
             {
@@ -9291,6 +10098,9 @@
         },
         {
           "name": "Combat Medic",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -9315,6 +10125,9 @@
         },
         {
           "name": "Demo-trooper",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -9339,6 +10152,9 @@
         },
         {
           "name": "Gunner",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -9426,6 +10242,9 @@
         },
         {
           "name": "Recon-trooper",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -9450,6 +10269,9 @@
         },
         {
           "name": "Sharpshooter",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -9492,6 +10314,9 @@
         },
         {
           "name": "Vox-trooper",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -9516,6 +10341,9 @@
         },
         {
           "name": "Trooper",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -9547,6 +10375,9 @@
       "operatives": [
         {
           "name": "Boss Nob",
+          "apl": 3,
+          "move": "6”",
+          "save": 5,
           "wounds": 14,
           "weapons": [
             {
@@ -9580,6 +10411,9 @@
         },
         {
           "name": "Bomb Squig",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 5,
           "weapons": [
             {
@@ -9604,6 +10438,9 @@
         },
         {
           "name": "Breacha Boy",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -9628,6 +10465,9 @@
         },
         {
           "name": "Burna Boy",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -9661,6 +10501,9 @@
         },
         {
           "name": "Comms Boy",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -9685,6 +10528,9 @@
         },
         {
           "name": "Dakka Boy",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -9718,6 +10564,9 @@
         },
         {
           "name": "Grot",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 5,
           "weapons": [
             {
@@ -9733,6 +10582,9 @@
         },
         {
           "name": "Rokkit Boy",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -9766,6 +10618,9 @@
         },
         {
           "name": "Slasha Boy",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -9790,6 +10645,9 @@
         },
         {
           "name": "Snipa Boy",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -9832,6 +10690,9 @@
         },
         {
           "name": "Boy",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -9863,6 +10724,9 @@
       "operatives": [
         {
           "name": "Aspiring Champion",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 15,
           "weapons": [
             {
@@ -9932,6 +10796,9 @@
         },
         {
           "name": "Chosen",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 15,
           "weapons": [
             {
@@ -9974,6 +10841,9 @@
         },
         {
           "name": "Anointed",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -9998,6 +10868,9 @@
         },
         {
           "name": "Balefire Acolyte",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -10040,6 +10913,9 @@
         },
         {
           "name": "Butcher",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -10064,6 +10940,9 @@
         },
         {
           "name": "Gunner",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -10124,6 +11003,9 @@
         },
         {
           "name": "Heavy Gunner",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -10202,6 +11084,9 @@
         },
         {
           "name": "Icon Bearer",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -10244,6 +11129,9 @@
         },
         {
           "name": "Shrivetalon",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -10268,6 +11156,9 @@
         },
         {
           "name": "Warrior",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -10317,6 +11208,9 @@
       "operatives": [
         {
           "name": "Nightfiend",
+          "apl": 2,
+          "move": "7”",
+          "save": 5,
           "wounds": 9,
           "weapons": [
             {
@@ -10341,6 +11235,9 @@
         },
         {
           "name": "Abyssal",
+          "apl": 2,
+          "move": "7”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -10374,6 +11271,9 @@
         },
         {
           "name": "Chooser Of The Flesh",
+          "apl": 2,
+          "move": "7”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -10398,6 +11298,9 @@
         },
         {
           "name": "Dirgemaw",
+          "apl": 2,
+          "move": "7”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -10431,6 +11334,9 @@
         },
         {
           "name": "Shadoweaver",
+          "apl": 2,
+          "move": "7”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -10455,6 +11361,9 @@
         },
         {
           "name": "Warrior",
+          "apl": 2,
+          "move": "7”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -10486,6 +11395,9 @@
       "operatives": [
         {
           "name": "Chaos Lord",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 15,
           "weapons": [
             {
@@ -10555,6 +11467,9 @@
         },
         {
           "name": "Champion",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -10606,6 +11521,9 @@
         },
         {
           "name": "Curseclaw",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -10630,6 +11548,9 @@
         },
         {
           "name": "Depredator",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -10654,6 +11575,9 @@
         },
         {
           "name": "Shrieker",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -10678,6 +11602,9 @@
         },
         {
           "name": "Skysear",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -10738,6 +11665,9 @@
         },
         {
           "name": "Raptor",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -10780,6 +11710,9 @@
         },
         {
           "name": "Warp Talon",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -10802,6 +11735,9 @@
       "operatives": [
         {
           "name": "Visionary",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 15,
           "weapons": [
             {
@@ -10871,6 +11807,9 @@
         },
         {
           "name": "Fearmonger",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -10913,6 +11852,9 @@
         },
         {
           "name": "Gunner",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -10973,6 +11915,9 @@
         },
         {
           "name": "Heavy Gunner",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -11033,6 +11978,9 @@
         },
         {
           "name": "Screecher",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -11048,6 +11996,9 @@
         },
         {
           "name": "Skinthief",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -11072,6 +12023,9 @@
         },
         {
           "name": "Ventrilokar",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -11096,6 +12050,9 @@
         },
         {
           "name": "Warrior",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -11145,6 +12102,9 @@
       "operatives": [
         {
           "name": "Holy Embrocations Superior",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 9,
           "weapons": [
             {
@@ -11205,6 +12165,9 @@
         },
         {
           "name": "Condemnor",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 7,
           "weapons": [
             {
@@ -11229,6 +12192,9 @@
         },
         {
           "name": "Dialogus",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 7,
           "weapons": [
             {
@@ -11253,6 +12219,9 @@
         },
         {
           "name": "Duellist",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 7,
           "weapons": [
             {
@@ -11277,6 +12246,9 @@
         },
         {
           "name": "Exactor",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 7,
           "weapons": [
             {
@@ -11301,6 +12273,9 @@
         },
         {
           "name": "Hospitaller",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 7,
           "weapons": [
             {
@@ -11325,6 +12300,9 @@
         },
         {
           "name": "Penitent",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 7,
           "weapons": [
             {
@@ -11349,6 +12327,9 @@
         },
         {
           "name": "Preceptor",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 7,
           "weapons": [
             {
@@ -11364,6 +12345,9 @@
         },
         {
           "name": "Pronatus",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 7,
           "weapons": [
             {
@@ -11388,6 +12372,9 @@
         },
         {
           "name": "Purgatus",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 7,
           "weapons": [
             {
@@ -11412,6 +12399,9 @@
         },
         {
           "name": "Reliquarius",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 7,
           "weapons": [
             {
@@ -11436,6 +12426,9 @@
         },
         {
           "name": "Militant",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 7,
           "weapons": [
             {
@@ -11485,6 +12478,9 @@
       "operatives": [
         {
           "name": "Photon Grenade 1AP MV33",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 7,
           "weapons": [
             {
@@ -11500,6 +12496,9 @@
         },
         {
           "name": "Shas’ui",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -11524,6 +12523,9 @@
         },
         {
           "name": "Assault Grenadier",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -11557,6 +12559,9 @@
         },
         {
           "name": "Blooded",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -11581,6 +12586,9 @@
         },
         {
           "name": "Comms Specialist",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -11605,6 +12613,9 @@
         },
         {
           "name": "Drone Controller",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -11629,6 +12640,9 @@
         },
         {
           "name": "Marksman",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -11662,6 +12676,9 @@
         },
         {
           "name": "Medical Technician",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -11686,6 +12703,9 @@
         },
         {
           "name": "Transpectral Interference",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -11710,6 +12730,9 @@
         },
         {
           "name": "Weapons Expert",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -11752,6 +12775,9 @@
         },
         {
           "name": "Shas’la",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -11776,6 +12802,9 @@
         },
         {
           "name": "MB3 Recon Drone",
+          "apl": 3,
+          "move": "6”",
+          "save": 4,
           "wounds": 12,
           "weapons": [
             {
@@ -11809,6 +12838,9 @@
         },
         {
           "name": "MV1 Gun Drone",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 7,
           "weapons": [
             {
@@ -11840,6 +12872,9 @@
       "operatives": [
         {
           "name": "Infiltrator Sergeant",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 13,
           "weapons": [
             {
@@ -11864,6 +12899,9 @@
         },
         {
           "name": "Incursor Sergeant",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 13,
           "weapons": [
             {
@@ -11888,6 +12926,9 @@
         },
         {
           "name": "Reiver Sergeant",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 13,
           "weapons": [
             {
@@ -11930,6 +12971,9 @@
         },
         {
           "name": "Infiltrator Commsman",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 12,
           "weapons": [
             {
@@ -11954,6 +12998,9 @@
         },
         {
           "name": "Infiltrator Helix Adept",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 12,
           "weapons": [
             {
@@ -11978,6 +13025,9 @@
         },
         {
           "name": "Infiltrator Saboteur",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 12,
           "weapons": [
             {
@@ -12011,6 +13061,9 @@
         },
         {
           "name": "Infiltrator Veteran",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 12,
           "weapons": [
             {
@@ -12035,6 +13088,9 @@
         },
         {
           "name": "Infiltrator Voxbreaker",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 12,
           "weapons": [
             {
@@ -12059,6 +13115,9 @@
         },
         {
           "name": "Incursor Marksman",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 12,
           "weapons": [
             {
@@ -12083,6 +13142,9 @@
         },
         {
           "name": "Incursor Minelayer",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 12,
           "weapons": [
             {
@@ -12107,6 +13169,9 @@
         },
         {
           "name": "Incursor Warrior",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 12,
           "weapons": [
             {
@@ -12131,6 +13196,9 @@
         },
         {
           "name": "Infiltrator Warrior",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 12,
           "weapons": [
             {
@@ -12155,6 +13223,9 @@
         },
         {
           "name": "Reiver Warrior",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 12,
           "weapons": [
             {
@@ -12204,6 +13275,9 @@
       "operatives": [
         {
           "name": "Champion",
+          "apl": 3,
+          "move": "5”",
+          "save": 3,
           "wounds": 15,
           "weapons": [
             {
@@ -12237,6 +13311,9 @@
         },
         {
           "name": "Bombardier",
+          "apl": 3,
+          "move": "5”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -12279,6 +13356,9 @@
         },
         {
           "name": "Fighter",
+          "apl": 3,
+          "move": "5”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -12303,6 +13383,9 @@
         },
         {
           "name": "Heavy Gunner",
+          "apl": 3,
+          "move": "5”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -12336,6 +13419,9 @@
         },
         {
           "name": "Icon Bearer",
+          "apl": 3,
+          "move": "5”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -12360,6 +13446,9 @@
         },
         {
           "name": "Malignant Plaguecaster",
+          "apl": 3,
+          "move": "5”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -12393,6 +13482,9 @@
         },
         {
           "name": "Warrior",
+          "apl": 3,
+          "move": "5”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -12424,6 +13516,9 @@
       "operatives": [
         {
           "name": "Fixer",
+          "apl": 2,
+          "move": "5”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -12466,6 +13561,9 @@
         },
         {
           "name": "Sniper",
+          "apl": 2,
+          "move": "5”",
+          "save": 5,
           "wounds": 6,
           "weapons": [
             {
@@ -12499,6 +13597,9 @@
         },
         {
           "name": "Battlemutt",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 4,
           "weapons": [
             {
@@ -12514,6 +13615,9 @@
         },
         {
           "name": "Bullgryn",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 16,
           "weapons": [
             {
@@ -12556,6 +13660,9 @@
         },
         {
           "name": "Ogryn",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 16,
           "weapons": [
             {
@@ -12580,6 +13687,9 @@
         },
         {
           "name": "Big Shot",
+          "apl": 2,
+          "move": "5”",
+          "save": 5,
           "wounds": 6,
           "weapons": [
             {
@@ -12613,6 +13723,9 @@
         },
         {
           "name": "Bomber",
+          "apl": 2,
+          "move": "5”",
+          "save": 4,
           "wounds": 6,
           "weapons": [
             {
@@ -12655,6 +13768,9 @@
         },
         {
           "name": "Hardbit",
+          "apl": 2,
+          "move": "5”",
+          "save": 5,
           "wounds": 6,
           "weapons": [
             {
@@ -12679,6 +13795,9 @@
         },
         {
           "name": "Raider",
+          "apl": 2,
+          "move": "5”",
+          "save": 5,
           "wounds": 6,
           "weapons": [
             {
@@ -12712,6 +13831,9 @@
         },
         {
           "name": "Sneak",
+          "apl": 2,
+          "move": "5”",
+          "save": 5,
           "wounds": 6,
           "weapons": [
             {
@@ -12745,6 +13867,9 @@
         },
         {
           "name": "Spotter",
+          "apl": 2,
+          "move": "5”",
+          "save": 5,
           "wounds": 6,
           "weapons": [
             {
@@ -12778,6 +13903,9 @@
         },
         {
           "name": "Stashmaster",
+          "apl": 2,
+          "move": "5”",
+          "save": 5,
           "wounds": 6,
           "weapons": [
             {
@@ -12811,6 +13939,9 @@
         },
         {
           "name": "Vox-thief",
+          "apl": 2,
+          "move": "5”",
+          "save": 5,
           "wounds": 6,
           "weapons": [
             {
@@ -12851,6 +13982,9 @@
       "operatives": [
         {
           "name": "Prime",
+          "apl": 3,
+          "move": "7”",
+          "save": 5,
           "wounds": 19,
           "weapons": [
             {
@@ -12875,6 +14009,9 @@
         },
         {
           "name": "Felltalon",
+          "apl": 3,
+          "move": "7”",
+          "save": 5,
           "wounds": 18,
           "weapons": [
             {
@@ -12908,6 +14045,9 @@
         },
         {
           "name": "Tremorscythe",
+          "apl": 3,
+          "move": "7”",
+          "save": 5,
           "wounds": 18,
           "weapons": [
             {
@@ -12932,6 +14072,9 @@
         },
         {
           "name": "Venomspitter",
+          "apl": 3,
+          "move": "7”",
+          "save": 5,
           "wounds": 18,
           "weapons": [
             {
@@ -12974,6 +14117,9 @@
         },
         {
           "name": "Wrecker",
+          "apl": 3,
+          "move": "7”",
+          "save": 4,
           "wounds": 18,
           "weapons": [
             {
@@ -12998,6 +14144,9 @@
         },
         {
           "name": "Warrior",
+          "apl": 3,
+          "move": "7”",
+          "save": 5,
           "wounds": 18,
           "weapons": [
             {
@@ -13029,6 +14178,9 @@
       "operatives": [
         {
           "name": "Confessor",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -13044,6 +14196,9 @@
         },
         {
           "name": "Conflagrator",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -13077,6 +14232,9 @@
         },
         {
           "name": "Death Cult Assassin",
+          "apl": 3,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -13101,6 +14259,9 @@
         },
         {
           "name": "Drill Abbot",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -13116,6 +14277,9 @@
         },
         {
           "name": "Miraculist",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 7,
           "weapons": [
             {
@@ -13158,6 +14322,9 @@
         },
         {
           "name": "Missionary",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -13236,6 +14403,9 @@
         },
         {
           "name": "Persecutor",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -13260,6 +14430,9 @@
         },
         {
           "name": "Preacher",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -13284,6 +14457,9 @@
         },
         {
           "name": "Reliquant",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -13308,6 +14484,9 @@
         },
         {
           "name": "Salvationist",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -13323,6 +14502,9 @@
         },
         {
           "name": "Cherub",
+          "apl": 2,
+          "move": "7”",
+          "save": 5,
           "wounds": 5,
           "weapons": [
             {
@@ -13345,6 +14527,9 @@
       "operatives": [
         {
           "name": "Sergeant",
+          "apl": 3,
+          "move": "6”",
+          "save": 4,
           "wounds": 11,
           "weapons": [
             {
@@ -13396,6 +14581,9 @@
         },
         {
           "name": "Heavy Gunner",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 10,
           "weapons": [
             {
@@ -13456,6 +14644,9 @@
         },
         {
           "name": "Hunter",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 10,
           "weapons": [
             {
@@ -13480,6 +14671,9 @@
         },
         {
           "name": "Sniper",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 10,
           "weapons": [
             {
@@ -13522,6 +14716,9 @@
         },
         {
           "name": "Tracker",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 10,
           "weapons": [
             {
@@ -13546,6 +14743,9 @@
         },
         {
           "name": "Warrior",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 10,
           "weapons": [
             {
@@ -13604,6 +14804,9 @@
       "operatives": [
         {
           "name": "Veteran Sergeant",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 9,
           "weapons": [
             {
@@ -13628,6 +14831,9 @@
         },
         {
           "name": "Field Medicae",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -13661,6 +14867,9 @@
         },
         {
           "name": "Grenadier",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -13694,6 +14903,9 @@
         },
         {
           "name": "Guide",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -13727,6 +14939,9 @@
         },
         {
           "name": "Gunner",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -13769,6 +14984,9 @@
         },
         {
           "name": "Heavy Gunner",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -13811,6 +15029,9 @@
         },
         {
           "name": "Loader",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -13835,6 +15056,9 @@
         },
         {
           "name": "Sharpshooter",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -13877,6 +15101,9 @@
         },
         {
           "name": "Stub-gunner",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -13919,6 +15146,9 @@
         },
         {
           "name": "Vox-operator",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -13952,11 +15182,17 @@
         },
         {
           "name": "Vox-relay Beacon",
+          "apl": 1,
+          "move": "0”",
+          "save": 5,
           "wounds": 3,
           "weapons": []
         },
         {
           "name": "Trooper",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -13997,6 +15233,9 @@
       "operatives": [
         {
           "name": "Lieutenant Variel",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 13,
           "weapons": [
             {
@@ -14021,6 +15260,9 @@
         },
         {
           "name": "Veteran Sergeant Ramus",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 15,
           "weapons": [
             {
@@ -14054,6 +15296,9 @@
         },
         {
           "name": "Brother Belath",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 12,
           "weapons": [
             {
@@ -14078,6 +15323,9 @@
         },
         {
           "name": "Brother Haroth",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -14120,6 +15368,9 @@
         },
         {
           "name": "Brother Maphael",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -14144,6 +15395,9 @@
         },
         {
           "name": "Brother Nahrden",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 12,
           "weapons": [
             {
@@ -14168,6 +15422,9 @@
         },
         {
           "name": "Brother Zeradim",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 14,
           "weapons": [
             {
@@ -14199,6 +15456,9 @@
       "operatives": [
         {
           "name": "Tempestor",
+          "apl": 3,
+          "move": "6”",
+          "save": 4,
           "wounds": 9,
           "weapons": [
             {
@@ -14259,6 +15519,9 @@
         },
         {
           "name": "Grenadier",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -14292,6 +15555,9 @@
         },
         {
           "name": "Gunfighter",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -14325,6 +15591,9 @@
         },
         {
           "name": "Gunner",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -14367,6 +15636,9 @@
         },
         {
           "name": "Marksman",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -14409,6 +15681,9 @@
         },
         {
           "name": "Precursor",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -14433,6 +15708,9 @@
         },
         {
           "name": "Servo-sentry",
+          "apl": 2,
+          "move": "4”",
+          "save": 3,
           "wounds": 10,
           "weapons": [
             {
@@ -14484,6 +15762,9 @@
         },
         {
           "name": "Trooper",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -14515,6 +15796,9 @@
       "operatives": [
         {
           "name": "Strain Leader",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -14539,6 +15823,9 @@
         },
         {
           "name": "Oversight Drone",
+          "apl": 2,
+          "move": "8”",
+          "save": 2,
           "wounds": 5,
           "weapons": [
             {
@@ -14554,6 +15841,9 @@
         },
         {
           "name": "Longsting",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 9,
           "weapons": [
             {
@@ -14587,6 +15877,9 @@
         },
         {
           "name": "Shadestrain",
+          "apl": 2,
+          "move": "6”",
+          "save": 3,
           "wounds": 9,
           "weapons": [
             {
@@ -14620,6 +15913,9 @@
         },
         {
           "name": "Skyblast",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 9,
           "weapons": [
             {
@@ -14635,6 +15931,9 @@
         },
         {
           "name": "Swarmguard",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 9,
           "weapons": [
             {
@@ -14668,6 +15967,9 @@
         },
         {
           "name": "Warrior",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 9,
           "weapons": [
             {
@@ -14699,6 +16001,9 @@
       "operatives": [
         {
           "name": "Lead Player",
+          "apl": 3,
+          "move": "7”",
+          "save": 4,
           "wounds": 9,
           "weapons": [
             {
@@ -14777,6 +16082,9 @@
         },
         {
           "name": "Death Jester",
+          "apl": 3,
+          "move": "7”",
+          "save": 4,
           "wounds": 9,
           "weapons": [
             {
@@ -14810,6 +16118,9 @@
         },
         {
           "name": "Shadowseer",
+          "apl": 3,
+          "move": "7”",
+          "save": 4,
           "wounds": 9,
           "weapons": [
             {
@@ -14852,6 +16163,9 @@
         },
         {
           "name": "Player",
+          "apl": 3,
+          "move": "7”",
+          "save": 4,
           "wounds": 8,
           "weapons": [
             {
@@ -14928,6 +16242,9 @@
       "operatives": [
         {
           "name": "Sorcerer Of Destiny",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 15,
           "weapons": [
             {
@@ -14979,6 +16296,9 @@
         },
         {
           "name": "Sorcerer Of Tempyrion",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 15,
           "weapons": [
             {
@@ -15030,6 +16350,9 @@
         },
         {
           "name": "Sorcerer Of Warpfire",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 15,
           "weapons": [
             {
@@ -15090,6 +16413,9 @@
         },
         {
           "name": "Rubric Marine Gunner",
+          "apl": 3,
+          "move": "5”",
+          "save": 2,
           "wounds": 14,
           "weapons": [
             {
@@ -15132,6 +16458,9 @@
         },
         {
           "name": "Rubric Marine Icon Bearer",
+          "apl": 3,
+          "move": "5”",
+          "save": 2,
           "wounds": 14,
           "weapons": [
             {
@@ -15156,6 +16485,9 @@
         },
         {
           "name": "Rubric Marine Warrior",
+          "apl": 3,
+          "move": "5”",
+          "save": 2,
           "wounds": 14,
           "weapons": [
             {
@@ -15180,6 +16512,9 @@
         },
         {
           "name": "Tzaangor Champion",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 10,
           "weapons": [
             {
@@ -15204,6 +16539,9 @@
         },
         {
           "name": "Tzaangor Horn Bearer",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 9,
           "weapons": [
             {
@@ -15219,6 +16557,9 @@
         },
         {
           "name": "Tzaangor Icon Bearer",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 9,
           "weapons": [
             {
@@ -15234,6 +16575,9 @@
         },
         {
           "name": "Tzaangor Warrior",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 9,
           "weapons": [
             {
@@ -15283,6 +16627,9 @@
       "operatives": [
         {
           "name": "Pack Leader",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 13,
           "weapons": [
             {
@@ -15316,6 +16663,9 @@
         },
         {
           "name": "Fangbearer",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 13,
           "weapons": [
             {
@@ -15340,6 +16690,9 @@
         },
         {
           "name": "Fenrisian Wolf",
+          "apl": 2,
+          "move": "8”",
+          "save": 5,
           "wounds": 9,
           "weapons": [
             {
@@ -15355,6 +16708,9 @@
         },
         {
           "name": "Frosteye",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 13,
           "weapons": [
             {
@@ -15379,6 +16735,9 @@
         },
         {
           "name": "Gunner",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 13,
           "weapons": [
             {
@@ -15412,6 +16771,9 @@
         },
         {
           "name": "Rune Priest Skjald",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 13,
           "weapons": [
             {
@@ -15454,6 +16816,9 @@
         },
         {
           "name": "Trapmaster",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 13,
           "weapons": [
             {
@@ -15487,6 +16852,9 @@
         },
         {
           "name": "Hunter",
+          "apl": 3,
+          "move": "7”",
+          "save": 3,
           "wounds": 13,
           "weapons": [
             {
@@ -15527,6 +16895,9 @@
       "operatives": [
         {
           "name": "Boss Nob",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 14,
           "weapons": [
             {
@@ -15578,6 +16949,9 @@
         },
         {
           "name": "Bomb Squig",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 5,
           "weapons": [
             {
@@ -15602,6 +16976,9 @@
         },
         {
           "name": "Demolisha",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 12,
           "weapons": [
             {
@@ -15617,6 +16994,9 @@
         },
         {
           "name": "Fighter",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 12,
           "weapons": [
             {
@@ -15632,6 +17012,9 @@
         },
         {
           "name": "Krusha",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 12,
           "weapons": [
             {
@@ -15647,6 +17030,9 @@
         },
         {
           "name": "Gunner",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 12,
           "weapons": [
             {
@@ -15680,6 +17066,9 @@
         },
         {
           "name": "Rokkiteer",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 12,
           "weapons": [
             {
@@ -15720,6 +17109,9 @@
       "operatives": [
         {
           "name": "Leader",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 8,
           "weapons": [
             {
@@ -15807,6 +17199,9 @@
         },
         {
           "name": "Kelermorph",
+          "apl": 3,
+          "move": "6”",
+          "save": 4,
           "wounds": 9,
           "weapons": [
             {
@@ -15849,6 +17244,9 @@
         },
         {
           "name": "Locus",
+          "apl": 3,
+          "move": "6”",
+          "save": 4,
           "wounds": 9,
           "weapons": [
             {
@@ -15873,6 +17271,9 @@
         },
         {
           "name": "Neophyte Gunner",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -15924,6 +17325,9 @@
         },
         {
           "name": "Neophyte Heavy Gunner",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -15984,6 +17388,9 @@
         },
         {
           "name": "Neophyte Icon Bearer",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -16017,6 +17424,9 @@
         },
         {
           "name": "Sanctus Sniper",
+          "apl": 3,
+          "move": "6”",
+          "save": 4,
           "wounds": 9,
           "weapons": [
             {
@@ -16050,6 +17460,9 @@
         },
         {
           "name": "Sanctus Talon",
+          "apl": 3,
+          "move": "6”",
+          "save": 4,
           "wounds": 9,
           "weapons": [
             {
@@ -16065,6 +17478,9 @@
         },
         {
           "name": "Neophyte Warrior",
+          "apl": 2,
+          "move": "6”",
+          "save": 5,
           "wounds": 7,
           "weapons": [
             {
@@ -16105,6 +17521,9 @@
       "operatives": [
         {
           "name": "Shas’vre",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 13,
           "weapons": [
             {
@@ -16165,6 +17584,9 @@
         },
         {
           "name": "Designator",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 12,
           "weapons": [
             {
@@ -16216,6 +17638,9 @@
         },
         {
           "name": "Liberator",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 12,
           "weapons": [
             {
@@ -16276,6 +17701,9 @@
         },
         {
           "name": "Lodestar",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 12,
           "weapons": [
             {
@@ -16327,6 +17755,9 @@
         },
         {
           "name": "Neutraliser",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 12,
           "weapons": [
             {
@@ -16378,6 +17809,9 @@
         },
         {
           "name": "Infiltrator",
+          "apl": 3,
+          "move": "6”",
+          "save": 3,
           "wounds": 12,
           "weapons": [
             {
@@ -16429,6 +17863,9 @@
         },
         {
           "name": "MV15 Gun Drone",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 7,
           "weapons": [
             {
@@ -16453,6 +17890,9 @@
         },
         {
           "name": "MV75 Marker Drone",
+          "apl": 2,
+          "move": "6”",
+          "save": 4,
           "wounds": 7,
           "weapons": [
             {

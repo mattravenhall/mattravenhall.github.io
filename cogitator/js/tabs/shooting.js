@@ -21,13 +21,14 @@ function calculateShooting() {
 
 function getWeaponFromInputs() {
     const inherentRules = document.getElementById('shoot-weapon-rules').dataset.rules || '';
-    const contextRules = collectContextRules('shoot-context-rules');
+    const attackerRules = collectContextRules('shoot-context-rules');
+    const targetRules = collectContextRules('shoot-target-context-rules');
     return {
         atk: parseInt(document.getElementById('shoot-atk').value),
         hit: parseInt(document.getElementById('shoot-hit').value),
         normalDmg: parseInt(document.getElementById('shoot-normal-dmg').value),
         critDmg: parseInt(document.getElementById('shoot-crit-dmg').value),
-        rules: [inherentRules, contextRules].filter(Boolean).join(', ')
+        rules: [inherentRules, attackerRules, targetRules].filter(Boolean).join(', ')
     };
 }
 
@@ -460,7 +461,9 @@ function getSelectedWeapon(index) {
 function calculateShootingComparison() {
     document.getElementById('shooting-results').style.display = 'none';
     const { defValue, wounds, cover } = getTargetState();
-    const contextRules = collectContextRules('shoot-context-rules');
+    const attackerRules = collectContextRules('shoot-context-rules');
+    const targetRules = collectContextRules('shoot-target-context-rules');
+    const contextRules = [attackerRules, targetRules].filter(Boolean).join(', ');
     const base1 = getSelectedWeapon(1);
     const base2 = getSelectedWeapon(2);
     if (!base1 || !base2 || [defValue, wounds].some(Number.isNaN)) return;

@@ -144,7 +144,7 @@ const RULE_ALIASES = new Map([
     ['torrent', 'torrent']
 ]);
 
-export const SHOOTING_MODIFIER_RULES = [
+export const SHOOTING_ATTACKER_MODIFIER_RULES = [
     'accurate',
     'balanced',
     'ceaseless',
@@ -158,10 +158,18 @@ export const SHOOTING_MODIFIER_RULES = [
     'brutal',
     'devastating',
     'shock',
-    'obscured',
     'saturate',
     'seek',
     'seekLight'
+];
+
+export const SHOOTING_TARGET_MODIFIER_RULES = [
+    'obscured'
+];
+
+export const SHOOTING_MODIFIER_RULES = [
+    ...SHOOTING_ATTACKER_MODIFIER_RULES,
+    ...SHOOTING_TARGET_MODIFIER_RULES
 ];
 
 export const FIGHT_MODIFIER_RULES = [
@@ -257,7 +265,8 @@ export function renderRuleBadges(container, rules, emptyLabel = 'None') {
 
 export function renderContextModifiers(container, ruleKeys) {
     if (!container) return;
-    container.innerHTML = ruleKeys.map(key => {
+    const staticHtml = container.querySelector('[data-static-rule="true"]')?.outerHTML || '';
+    container.innerHTML = staticHtml + ruleKeys.map(key => {
         const definition = RULES.get(key);
         if (!definition) return '';
         const inputId = `${container.id}-${key}`;

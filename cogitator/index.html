@@ -144,28 +144,49 @@
             </div>
 
             <details class="modifier-details">
-                <summary>Contextual Modifiers</summary>
-                <div class="modifier-grid">
-                    <div class="form-group checkbox-group">
-                        <input type="checkbox" id="shoot-cover">
-                        <label for="shoot-cover" title="Target in cover retains one normal save; the calculator rolls two defence dice plus one automatic normal save.">Cover</label>
-                    </div>
-                </div>
+                <summary>Attacker Modifiers</summary>
                 <div class="context-rules" id="shoot-context-rules"></div>
-                <small class="form-help modifier-help">Add rules granted by terrain, equipment, or other context. Only modelled keywords are listed.</small>
+                <small class="form-help modifier-help">Attacker-side rules from terrain, equipment, or other context.</small>
             </details>
 
             <h3 class="section-title" style="margin-top: 24px;">Target</h3>
             <div class="form-grid">
                 <div class="form-group">
-                    <label for="shoot-def">Def</label>
+                    <label for="shoot-target-team">Target Team</label>
+                    <select id="shoot-target-team"></select>
+                </div>
+                <div class="form-group hidden" id="shoot-target-operative-group">
+                    <label for="shoot-target-operative">Target Operative</label>
+                    <select id="shoot-target-operative"></select>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="shoot-def">Save</label>
                     <input type="number" id="shoot-def" value="3" min="1" max="6" style="width: 60px; text-align: center;">
                 </div>
                 <div class="form-group">
                     <label for="shoot-wounds">Wounds</label>
-                    <input type="number" id="shoot-wounds" value="12" min="1" max="50" style="width: 60px; text-align: center;">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <input type="number" id="shoot-wounds" value="12" min="1" max="50" style="width: 60px; text-align: center;">
+                        <button type="button" class="btn" id="shoot-reset-wounds" style="padding:6px 10px; font-size:0.75rem; min-height:0;" disabled>Reset</button>
+                    </div>
+                    <small class="form-help" id="shoot-target-wounds-help">Manual target or select a target operative. (Save may need manual entry.)</small>
                 </div>
             </div>
+
+            <details class="modifier-details">
+                <summary>Target Modifiers</summary>
+                <div class="context-rules" id="shoot-target-context-rules">
+                    <div class="context-rule" data-static-rule="true">
+                        <label for="shoot-cover" title="Target in cover retains one normal save; the calculator rolls two defence dice plus one automatic normal save.">
+                            <input type="checkbox" id="shoot-cover">
+                            <span>Cover</span>
+                        </label>
+                    </div>
+                </div>
+                <small class="form-help modifier-help">Target-side rules/conditions (e.g. Cover, Obscured).</small>
+            </details>
 
             <button class="btn" id="shoot-calculate-btn" type="button" disabled>Calculate</button>
 

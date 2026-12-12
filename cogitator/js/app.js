@@ -1,6 +1,7 @@
 import {
     FIGHT_MODIFIER_RULES,
-    SHOOTING_MODIFIER_RULES,
+    SHOOTING_ATTACKER_MODIFIER_RULES,
+    SHOOTING_TARGET_MODIFIER_RULES,
     formatRuleBadges,
     renderContextModifiers,
     renderRuleBadges
@@ -201,7 +202,7 @@ export function populateSelect(selectId, options, defaultValue = '') {
         select.value = previousValue;
     }
 
-    const isTeamSelect = ['shoot-team','fight-team1','fight-team2','ref-team-a','ref-team-b','teamref-team'].includes(selectId);
+    const isTeamSelect = ['shoot-team','shoot-target-team','fight-team1','fight-team2','ref-team-a','ref-team-b','teamref-team'].includes(selectId);
     if (isTeamSelect) {
         enhanceTeamSelect(selectId);
         if (!sameOptions || !select.closest('.team-select-wrap')?.querySelector('.team-select-option')) {
@@ -423,11 +424,13 @@ export function populateTeams(KT_DATA) {
         logo: logoForTeam(t)
     }));
 
-    renderContextModifiers(document.getElementById('shoot-context-rules'), SHOOTING_MODIFIER_RULES);
+    renderContextModifiers(document.getElementById('shoot-context-rules'), SHOOTING_ATTACKER_MODIFIER_RULES);
+    renderContextModifiers(document.getElementById('shoot-target-context-rules'), SHOOTING_TARGET_MODIFIER_RULES);
     renderContextModifiers(document.getElementById('fight-context-rules1'), FIGHT_MODIFIER_RULES);
     renderContextModifiers(document.getElementById('fight-context-rules2'), FIGHT_MODIFIER_RULES);
 
     populateSelect('shoot-team', teamOptions, 'Select Team');
+    populateSelect('shoot-target-team', teamOptions, 'Select Target Team');
     populateSelect('fight-team1', teamOptions, 'Select Team');
     populateSelect('fight-team2', teamOptions, 'Select Team');
 
@@ -446,6 +449,69 @@ export function populateTeams(KT_DATA) {
             'shoot-weapon-rules'
         );
         updateCalculateButtonStates();
+    });
+
+    function resetShootTarget(clearOperative = true) {
+        const wounds = document.getElementById('shoot-wounds');
+        const def = document.getElementById('shoot-def');
+        const help = document.getElementById('shoot-target-wounds-help');
+        const resetBtn = document.getElementById('shoot-reset-wounds');
+        if (clearOperative) {
+            populateSelect('shoot-target-operative', [], 'Select Target Operative');
+            document.getElementById('shoot-target-operative-group').classList.add('hidden');
+        }
+        delete wounds.dataset.maxWounds;
+        wounds.max = '50';
+        resetBtn.disabled = true;
+        help.textContent = 'Manual target or select a target operative. (Save may need manual entry.)';
+        return { wounds, def, help, resetBtn };
+    }
+
+    document.getElementById('shoot-target-team').addEventListener('change', (e) => {
+        const teamIndex = e.target.value;
+        resetShootTarget(true);
+        if (teamIndex === '') return;
+        const team = KT_DATA.teams[teamIndex];
+        const opOptions = team.operatives.map((o, i) => ({ value: i, text: o.name }));
+        populateSelect('shoot-target-operative', opOptions, 'Select Target Operative');
+        document.getElementById('shoot-target-operative-group').classList.remove('hidden');
+    });
+
+    document.getElementById('shoot-target-operative').addEventListener('change', (e) => {
+        const teamIndex = document.getElementById('shoot-target-team').value;
+        const opIndex = e.target.value;
+        const wounds = document.getElementById('shoot-wounds');
+        const def = document.getElementById('shoot-def');
+        const help = document.getElementById('shoot-target-wounds-help');
+        const resetBtn = document.getElementById('shoot-reset-wounds');
+        if (teamIndex === '' || opIndex === '') {
+            delete wounds.dataset.maxWounds;
+            resetBtn.disabled = true;
+            help.textContent = 'Manual target or select a target operative. (Save may need manual entry.)';
+            return;
+        }
+        const op = KT_DATA.teams[teamIndex].operatives[opIndex];
+        const save = op.save ?? op.def ?? op.sv;
+        if (save != null && save !== '') def.value = save;
+        wounds.value = op.wounds;
+        wounds.dataset.maxWounds = String(op.wounds);
+        wounds.max = String(op.wounds);
+        resetBtn.disabled = true;
+        const saveNote = (save == null || save === '') ? ' Save not in data—set manually.' : ` Save ${save}+.`;
+        help.textContent = `${op.name}: ${op.wounds}W max (adjust for damage).${saveNote}`;
+    });
+
+    document.getElementById('shoot-reset-wounds').addEventListener('click', () => {
+        const wounds = document.getElementById('shoot-wounds');
+        const max = wounds.dataset.maxWounds;
+        if (max) wounds.value = max;
+    });
+
+    document.getElementById('shoot-wounds').addEventListener('input', () => {
+        const wounds = document.getElementById('shoot-wounds');
+        const max = Number(wounds.dataset.maxWounds || 0);
+        const resetBtn = document.getElementById('shoot-reset-wounds');
+        if (max) resetBtn.disabled = Number(wounds.value) >= max;
     });
 
     document.getElementById('ref-team-a').addEventListener('change', (e) => {
