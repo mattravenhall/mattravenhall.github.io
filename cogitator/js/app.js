@@ -548,6 +548,7 @@ export function populateTeams(KT_DATA) {
             document.getElementById('shoot-operative-group').classList.toggle('hidden', document.getElementById('shoot-team').value === '');
             document.getElementById('shoot-weapon-group').classList.toggle('hidden', !opSelected);
             if (opSelected) {
+                const { KT_DATA } = window.appState;
                 const teamIdx = document.getElementById('shoot-team').value;
                 const opIdx = document.getElementById('shoot-operative').value;
                 const op = KT_DATA.teams[teamIdx]?.operatives[opIdx];

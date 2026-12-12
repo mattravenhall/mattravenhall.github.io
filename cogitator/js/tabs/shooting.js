@@ -5,9 +5,14 @@ import {
     formatRuleLabel
 } from '../rules.js';
 
+let lastSingle = null;
+let lastCompare = null;
+
 export function init() {
     window.calculateShooting = calculateShooting;
     document.getElementById('shoot-calculate-btn').addEventListener('click', calculateShooting);
+    document.getElementById('shoot-chart-view').addEventListener('change', () => { if (lastSingle) renderSingleDamageChart(lastSingle); });
+    document.getElementById('shoot-compare-chart-view').addEventListener('change', () => { if (lastCompare) renderCompareChart(lastCompare); });
 }
 
 function calculateShooting() {
@@ -292,104 +297,123 @@ function calculateShootingSingle() {
     renderDevastating(analysis);
     renderKeywordImpact(weapon, defValue, cover, analysis);
 
-    if (window.Chart) {
-        if (window.shootingChart) window.shootingChart.destroy();
-        const palette = window.getChartPalette ? window.getChartPalette() : {};
-        const hasDevastating = analysis.devastating.value > 0;
-        const devastatingOutcomes = analysis.devastatingOutcomeDistribution || {};
-        const damageKeys = [...new Set([
-            ...Object.keys(distribution),
-            ...Object.keys(devastatingOutcomes)
-        ].map(Number))].sort((a, b) => a - b);
-        const totalData = damageKeys.map(d => (distribution[d] || 0) * 100);
-        let datasets;
+    lastSingle = { analysis, distribution, wounds };
+    renderSingleDamageChart(lastSingle);
+}
 
+function renderSingleDamageChart(state) {
+    if (!window.Chart) return;
+    const { analysis, distribution, wounds } = state;
+    const view = document.getElementById('shoot-chart-view')?.value || 'both';
+    if (window.shootingChart) window.shootingChart.destroy();
+    const palette = window.getChartPalette ? window.getChartPalette() : {};
+    const hasDevastating = analysis.devastating.value > 0;
+    const devastatingOutcomes = analysis.devastatingOutcomeDistribution || {};
+    const damageKeys = [...new Set([
+        ...Object.keys(distribution),
+        ...Object.keys(devastatingOutcomes)
+    ].map(Number))].sort((a, b) => a - b);
+    const totalData = damageKeys.map(d => (distribution[d] || 0) * 100);
+    const atLeastLine = survivalFromSorted(damageKeys, distribution);
+    const showBars = view !== 'cumulative';
+    const showLine = view !== 'probability';
+    const barAxis = showLine ? 'y1' : 'y';
+    let datasets = [];
+
+    if (showBars) {
         if (hasDevastating) {
             const devastatingData = damageKeys.map(d => (devastatingOutcomes[d] || 0) * 100);
-            datasets = [{
+            datasets.push({
                 label: 'No devastating bonus',
                 data: damageKeys.map((d, i) => Math.max(0, totalData[i] - devastatingData[i])),
                 backgroundColor: palette.chart4 || '#6f7f70',
                 borderColor: palette.chart6 || '#9aa69b',
                 borderWidth: 1,
-                stack: 'damage'
+                stack: 'damage',
+                yAxisID: barAxis
             }, {
                 label: 'Devastating bonus',
                 data: devastatingData,
                 backgroundColor: palette.chart1 || '#ff7a45',
                 borderColor: palette.chart3 || '#ffd166',
                 borderWidth: 1,
-                stack: 'damage'
-            }];
+                stack: 'damage',
+                yAxisID: barAxis
+            });
         } else {
-            datasets = [{
+            datasets.push({
                 label: 'Probability (%)',
                 data: totalData,
                 backgroundColor: palette.chart1 || '#ff7a45',
                 borderColor: palette.chart3 || '#ffd166',
                 borderWidth: 1,
-                stack: 'damage'
-            }];
+                stack: 'damage',
+                yAxisID: barAxis
+            });
         }
-
-        const ctx = document.getElementById('shooting-chart').getContext('2d');
-        const atLeastLine = survivalFromSorted(damageKeys, distribution);
-        window.shootingChart = new window.Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels: damageKeys,
-                datasets: [
-                    ...datasets,
-                    {
-                        type: 'line',
-                        label: 'P(≥ damage)',
-                        data: atLeastLine,
-                        borderColor: palette.chart3 || '#d8b25a',
-                        backgroundColor: 'transparent',
-                        borderWidth: 2,
-                        pointRadius: 0,
-                        tension: 0.1,
-                        yAxisID: 'y'
-                    }
-                ]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: true, labels: { color: palette.chartText || '#c2b8a2' } },
-                    title: {
-                        display: true,
-                        text: hasDevastating ? 'Damage Distribution: Devastating Impact' : 'Damage Distribution',
-                        color: palette.chartTitle || '#eee7d4'
-                    },
-                    tooltip: {
-                        callbacks: {
-                            label: context => `${context.dataset.label}: ${context.parsed.y.toFixed(2)}%`
-                        }
-                    }
-                },
-                scales: {
-                    x: {
-                        stacked: hasDevastating,
-                        title: { display: true, text: 'Damage', color: palette.chartText || '#c2b8a2' },
-                        ticks: { color: palette.chartText || '#c2b8a2' },
-                        grid: { color: palette.chartGrid || '#2a342a' }
-                    },
-                    y: {
-                        stacked: hasDevastating,
-                        beginAtZero: true,
-                        max: 100,
-                        title: { display: true, text: 'Probability (%)', color: palette.chartText || '#c2b8a2' },
-                        ticks: { color: palette.chartText || '#c2b8a2' },
-                        grid: { color: palette.chartGrid || '#2a342a' }
-                    }
-                }
-            },
-            plugins: [makeThresholdPlugin(wounds, `Wounds ${wounds}`, palette.chart1 || '#ff7a45')]
+    }
+    if (showLine) {
+        datasets.push({
+            type: 'line',
+            label: 'P(≥ damage)',
+            data: atLeastLine,
+            borderColor: palette.chart3 || '#d8b25a',
+            backgroundColor: 'transparent',
+            borderWidth: 2,
+            pointRadius: 0,
+            tension: 0.1,
+            yAxisID: 'y'
         });
     }
 
+    const scales = {
+        x: {
+            stacked: showBars && hasDevastating,
+            title: { display: true, text: 'Damage', color: palette.chartText || '#c2b8a2' },
+            ticks: { color: palette.chartText || '#c2b8a2' },
+            grid: { color: palette.chartGrid || '#2a342a' }
+        },
+        y: {
+            beginAtZero: true,
+            max: 100,
+            position: 'left',
+            stacked: showBars && !showLine && hasDevastating,
+            title: { display: true, text: showLine ? 'Cumulative P(≥ damage) (%)' : 'Probability (%)', color: palette.chartText || '#c2b8a2' },
+            ticks: { color: palette.chartText || '#c2b8a2' },
+            grid: { color: palette.chartGrid || '#2a342a' }
+        }
+    };
+    if (showBars && showLine) {
+        scales.y1 = {
+            beginAtZero: true,
+            position: 'right',
+            stacked: hasDevastating,
+            title: { display: true, text: 'Probability (%)', color: palette.chartText || '#c2b8a2' },
+            ticks: { color: palette.chartText || '#c2b8a2' },
+            grid: { drawOnChartArea: false }
+        };
+    }
+
+    const ctx = document.getElementById('shooting-chart').getContext('2d');
+    window.shootingChart = new window.Chart(ctx, {
+        type: 'bar',
+        data: { labels: damageKeys, datasets },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: true, labels: { color: palette.chartText || '#c2b8a2' } },
+                title: {
+                    display: true,
+                    text: hasDevastating ? 'Damage Distribution: Devastating Impact' : 'Damage Distribution',
+                    color: palette.chartTitle || '#eee7d4'
+                },
+                tooltip: { callbacks: { label: context => `${context.dataset.label}: ${context.parsed.y.toFixed(2)}%` } }
+            },
+            scales
+        },
+        plugins: [makeThresholdPlugin(wounds, `Wounds ${wounds}`, palette.chart1 || '#ff7a45')]
+    });
 }
 
 function formatSigned(value) {
@@ -509,6 +533,7 @@ function calculateShootingComparison() {
         row.insertCell().textContent = `${weapon.hit}+`;
         row.insertCell().textContent = `${weapon.normalDmg}/${weapon.critDmg}`;
         row.insertCell().textContent = analysis.expectedDamage.toFixed(2);
+        row.insertCell().textContent = `${medianOfDistribution(analysis.damageDistribution)} / ${modeOfDistribution(analysis.damageDistribution)}`;
         row.insertCell().textContent = pct1(killProb(analysis));
         row.insertCell().textContent = analysis.devastating.expectedDamage.toFixed(2);
         const keywordCell = row.insertCell();
@@ -522,6 +547,7 @@ function calculateShootingComparison() {
     deltaRow.insertCell().textContent = (base1.hit - base2.hit) ? `${base1.hit-base2.hit}` : '';
     deltaRow.insertCell().textContent = '';
     deltaRow.insertCell().textContent = (analysis1.expectedDamage - analysis2.expectedDamage).toFixed(2);
+    deltaRow.insertCell().textContent = `${medianOfDistribution(analysis1.damageDistribution)-medianOfDistribution(analysis2.damageDistribution)} / ${modeOfDistribution(analysis1.damageDistribution)-modeOfDistribution(analysis2.damageDistribution)}`;
     deltaRow.insertCell().textContent = ((k1-k2)*100).toFixed(1) + 'pp';
     deltaRow.insertCell().textContent = (analysis1.devastating.expectedDamage - analysis2.devastating.expectedDamage).toFixed(2);
     deltaRow.insertCell().textContent = '';
@@ -561,114 +587,84 @@ function calculateShootingComparison() {
     });
     flushHidden();
 
+    lastCompare = { damageKeys, dist1, dist2, analysis1, analysis2 };
+    renderCompareChart(lastCompare);
     document.getElementById('shooting-compare-results').style.display = 'block';
+}
 
-    if (window.Chart) {
-        const palette = window.getChartPalette ? window.getChartPalette() : {};
-        if (window.shootingCompareChart) window.shootingCompareChart.destroy();
-        const dev1 = analysis1.devastatingOutcomeDistribution || {};
-        const dev2 = analysis2.devastatingOutcomeDistribution || {};
-        const total1 = damageKeys.map(d => (dist1[d] || 0) * 100);
-        const total2 = damageKeys.map(d => (dist2[d] || 0) * 100);
-        const dev1Data = damageKeys.map(d => (dev1[d] || 0) * 100);
-        const dev2Data = damageKeys.map(d => (dev2[d] || 0) * 100);
-        const hasDev = analysis1.devastating.value > 0 || analysis2.devastating.value > 0;
-        const atLeast1 = survivalFromSorted(damageKeys, dist1);
-        const atLeast2 = survivalFromSorted(damageKeys, dist2);
+function renderCompareChart(state) {
+    if (!window.Chart) return;
+    const { damageKeys, dist1, dist2, analysis1, analysis2 } = state;
+    const view = document.getElementById('shoot-compare-chart-view')?.value || 'both';
+    const palette = window.getChartPalette ? window.getChartPalette() : {};
+    if (window.shootingCompareChart) window.shootingCompareChart.destroy();
+    const dev1 = analysis1.devastatingOutcomeDistribution || {};
+    const dev2 = analysis2.devastatingOutcomeDistribution || {};
+    const total1 = damageKeys.map(d => (dist1[d] || 0) * 100);
+    const total2 = damageKeys.map(d => (dist2[d] || 0) * 100);
+    const dev1Data = damageKeys.map(d => (dev1[d] || 0) * 100);
+    const dev2Data = damageKeys.map(d => (dev2[d] || 0) * 100);
+    const hasDev = analysis1.devastating.value > 0 || analysis2.devastating.value > 0;
+    const atLeast1 = survivalFromSorted(damageKeys, dist1);
+    const atLeast2 = survivalFromSorted(damageKeys, dist2);
+    const showBars = view !== 'cumulative';
+    const showLine = view !== 'probability';
+    const barAxis = showLine ? 'y1' : 'y';
+    const datasets = [];
 
-        const datasets = hasDev ? [
-            {
-                label: 'A: no devastating bonus',
-                data: damageKeys.map((_, i) => Math.max(0, total1[i] - dev1Data[i])),
-                backgroundColor: palette.chart6 || '#8b6f55',
-                borderColor: palette.chart3 || '#c89b6d',
-                borderWidth: 1,
-                stack: 'A'
-            },
-            {
-                label: 'A: devastating bonus',
-                data: dev1Data,
-                backgroundColor: palette.chart5 || '#d35d2f',
-                borderColor: palette.chart3 || '#ffd166',
-                borderWidth: 1,
-                stack: 'A'
-            },
-            {
-                label: 'B: no devastating bonus',
-                data: damageKeys.map((_, i) => Math.max(0, total2[i] - dev2Data[i])),
-                backgroundColor: palette.chart4 || '#5f7464',
-                borderColor: palette.chartText || '#9aa69b',
-                borderWidth: 1,
-                stack: 'B'
-            },
-            {
-                label: 'B: devastating bonus',
-                data: dev2Data,
-                backgroundColor: palette.chart1 || '#ff7a45',
-                borderColor: palette.chart3 || '#ffd166',
-                borderWidth: 1,
-                stack: 'B'
-            }
-        ] : [
-            {
-                label: 'Weapon A',
-                data: total1,
-                backgroundColor: palette.chart5 || '#d35d2f',
-                borderColor: palette.chart3 || '#ffd166',
-                borderWidth: 1,
-                stack: 'A'
-            },
-            {
-                label: 'Weapon B',
-                data: total2,
-                backgroundColor: palette.chart2 || '#8be9a2',
-                borderColor: palette.chartText || '#c8ffd4',
-                borderWidth: 1,
-                stack: 'B'
-            }
-        ];
+    if (showBars) {
+        if (hasDev) {
+            datasets.push(
+                { label: 'A: no devastating bonus', data: damageKeys.map((_, i) => Math.max(0, total1[i] - dev1Data[i])), backgroundColor: palette.chart6 || '#8b6f55', borderColor: palette.chart3 || '#c89b6d', borderWidth: 1, stack: 'A', yAxisID: barAxis },
+                { label: 'A: devastating bonus', data: dev1Data, backgroundColor: palette.chart5 || '#d35d2f', borderColor: palette.chart3 || '#ffd166', borderWidth: 1, stack: 'A', yAxisID: barAxis },
+                { label: 'B: no devastating bonus', data: damageKeys.map((_, i) => Math.max(0, total2[i] - dev2Data[i])), backgroundColor: palette.chart4 || '#5f7464', borderColor: palette.chartText || '#9aa69b', borderWidth: 1, stack: 'B', yAxisID: barAxis },
+                { label: 'B: devastating bonus', data: dev2Data, backgroundColor: palette.chart1 || '#ff7a45', borderColor: palette.chart3 || '#ffd166', borderWidth: 1, stack: 'B', yAxisID: barAxis }
+            );
+        } else {
+            datasets.push(
+                { label: 'Weapon A', data: total1, backgroundColor: palette.chart5 || '#d35d2f', borderColor: palette.chart3 || '#ffd166', borderWidth: 1, stack: 'A', yAxisID: barAxis },
+                { label: 'Weapon B', data: total2, backgroundColor: palette.chart2 || '#8be9a2', borderColor: palette.chartText || '#c8ffd4', borderWidth: 1, stack: 'B', yAxisID: barAxis }
+            );
+        }
+    }
+    if (showLine) {
         datasets.push(
             { type:'line', label:'A P(≥ damage)', data: atLeast1, borderColor: palette.chart5 || '#d35d2f', borderWidth:2, pointRadius:0, tension:0.1, yAxisID:'y' },
             { type:'line', label:'B P(≥ damage)', data: atLeast2, borderColor: palette.chart2 || '#8be9a2', borderWidth:2, pointRadius:0, tension:0.1, yAxisID:'y' }
         );
-
-        const ctx = document.getElementById('shooting-compare-chart').getContext('2d');
-        window.shootingCompareChart = new window.Chart(ctx, {
-            type: 'bar',
-            data: { labels: damageKeys, datasets },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: true, labels: { color: palette.chartText || '#c2b8a2' } },
-                    title: {
-                        display: true,
-                        text: hasDev ? 'Damage Distribution Comparison (stacked by devastating)' : 'Damage Distribution Comparison',
-                        color: palette.chartTitle || '#eee7d4'
-                    },
-                    tooltip: {
-                        callbacks: {
-                            label: context => `${context.dataset.label}: ${context.parsed.y.toFixed(1)}%`
-                        }
-                    }
-                },
-                scales: {
-                    x: {
-                        stacked: true,
-                        title: { display: true, text: 'Damage', color: palette.chartText || '#c2b8a2' },
-                        ticks: { color: palette.chartText || '#c2b8a2' },
-                        grid: { color: palette.chartGrid || '#2a342a' }
-                    },
-                    y: {
-                        stacked: true,
-                        title: { display: true, text: 'Probability (%)', color: palette.chartText || '#c2b8a2' },
-                        ticks: { color: palette.chartText || '#c2b8a2' },
-                        grid: { color: palette.chartGrid || '#2a342a' }
-                    }
-                }
-            }
-        });
     }
+
+    const scales = {
+        x: { stacked: showBars, title: { display: true, text: 'Damage', color: palette.chartText || '#c2b8a2' }, ticks: { color: palette.chartText || '#c2b8a2' }, grid: { color: palette.chartGrid || '#2a342a' } },
+        y: {
+            position: 'left',
+            beginAtZero: true,
+            max: 100,
+            stacked: showBars && !showLine,
+            title: { display: true, text: showLine ? 'Cumulative P(≥ damage) (%)' : 'Probability (%)', color: palette.chartText || '#c2b8a2' },
+            ticks: { color: palette.chartText || '#c2b8a2' },
+            grid: { color: palette.chartGrid || '#2a342a' }
+        }
+    };
+    if (showBars && showLine) {
+        scales.y1 = { position: 'right', stacked: true, beginAtZero: true, title: { display: true, text: 'Probability (%)', color: palette.chartText || '#c2b8a2' }, ticks: { color: palette.chartText || '#c2b8a2' }, grid: { drawOnChartArea: false } };
+    }
+
+    const ctx = document.getElementById('shooting-compare-chart').getContext('2d');
+    window.shootingCompareChart = new window.Chart(ctx, {
+        type: 'bar',
+        data: { labels: damageKeys, datasets },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: true, labels: { color: palette.chartText || '#c2b8a2' } },
+                title: { display: true, text: hasDev ? 'Damage Distribution Comparison (stacked by devastating)' : 'Damage Distribution Comparison', color: palette.chartTitle || '#eee7d4' },
+                tooltip: { callbacks: { label: context => `${context.dataset.label}: ${context.parsed.y.toFixed(1)}%` } }
+            },
+            scales
+        }
+    });
 }
 
 export default { init };

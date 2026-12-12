@@ -73,6 +73,35 @@ function atLeastFromObj(obj, threshold) {
     let t=0; for (const [k,p] of Object.entries(obj)) if (Number(k) >= threshold) t+=p; return t;
 }
 
+function actionsToKillEstimate(damageDist, wounds, maxActions=30) {
+    // Damage per fight action assumed iid from single-fight distribution; no defender retaliation considered.
+    let states = new Map([[0, 1]]);
+    let expected = 0;
+    let median = null;
+    let doneProb = 0;
+    for (let n=1; n<=maxActions; n++) {
+        const next = new Map();
+        let killedThis = 0;
+        for (const [dmgDone, pState] of states) {
+            for (const [dmgStr, pDmg] of Object.entries(damageDist)) {
+                const p = pState * pDmg;
+                const total = dmgDone + Number(dmgStr);
+                if (total >= wounds) killedThis += p;
+                else next.set(total, (next.get(total) || 0) + p);
+            }
+        }
+        expected += n * killedThis;
+        doneProb += killedThis;
+        if (median == null && doneProb >= 0.5) median = n;
+        states = next;
+        if (states.size === 0) break;
+    }
+    // tail probability beyond cap
+    const tail = Math.max(0, 1 - doneProb);
+    expected += (maxActions + 1) * tail;
+    return { expected, median: median ?? (tail>0 ? `>${maxActions}` : maxActions), killWithinCap: doneProb };
+}
+
 function calculateSingleFight() {
     const weapon1 = getSide(1);
     const weapon2 = getSide(2);
@@ -95,6 +124,9 @@ function calculateSingleFight() {
     }
     document.getElementById('fight-single-kill').textContent = pct1(killProb);
     document.getElementById('fight-single-remaining').textContent = remaining.toFixed(2);
+    const est = actionsToKillEstimate(distribution, wounds2);
+    document.getElementById('fight-single-avg-rounds').textContent = est.killWithinCap > 0 ? est.expected.toFixed(2) : '—';
+    document.getElementById('fight-single-median-rounds').textContent = est.killWithinCap > 0 ? String(est.median) : '—';
 
     document.getElementById('fight-single-results').style.display = 'block';
     document.getElementById('fight-duel-results').style.display = 'none';
@@ -311,11 +343,16 @@ function calculateDuel() {
     );
 
     document.getElementById('fight-duel-win').textContent = pct1(result.attackerWinRate);
-    document.getElementById('fight-duel-rounds').textContent = result.avgRounds.toFixed(2);
-    document.getElementById('fight-duel-median-rounds').textContent = String(medianFromObj(result.roundsDistribution || {}));
-    document.getElementById('fight-duel-quick').textContent = pct1(atMostFromObj(result.roundsDistribution || {}, 2));
-    document.getElementById('fight-duel-wounds1').textContent = result.avgWounds1Lost.toFixed(2);
-    document.getElementById('fight-duel-wounds2').textContent = result.avgWounds2Lost.toFixed(2);
+    const roundsEl = document.getElementById('fight-duel-rounds');
+    if (roundsEl) roundsEl.textContent = result.avgRounds.toFixed(2);
+    const w1Med = medianFromObj(result.wounds1LostDistribution || {});
+    const w2Med = medianFromObj(result.wounds2LostDistribution || {});
+    const medRoundsEl = document.getElementById('fight-duel-median-rounds');
+    if (medRoundsEl) medRoundsEl.textContent = String(medianFromObj(result.roundsDistribution || {}));
+    const quickEl = document.getElementById('fight-duel-quick');
+    if (quickEl) quickEl.textContent = pct1(atMostFromObj(result.roundsDistribution || {}, 2));
+    document.getElementById('fight-duel-wounds1').textContent = `${result.avgWounds1Lost.toFixed(2)} (med ${w1Med})`;
+    document.getElementById('fight-duel-wounds2').textContent = `${result.avgWounds2Lost.toFixed(2)} (med ${w2Med})`;
 
     document.getElementById('fight-duel-results').style.display = 'block';
     document.getElementById('fight-single-results').style.display = 'none';
@@ -355,11 +392,11 @@ function calculateDuel() {
                 maintainAspectRatio: false,
                 plugins: {
                     legend: { display: false },
-                    title: { display: true, text: 'Duel Duration Distribution (Rounds)', color: palette.chartTitle || '#eee7d4' }
+                    title: { display: true, text: 'Duel Duration Distribution (Fight Actions)', color: palette.chartTitle || '#eee7d4' }
                 },
                 scales: {
                     x: {
-                        title: { display: true, text: 'Rounds', color: palette.chartText || '#c2b8a2' },
+                        title: { display: true, text: 'Fight actions', color: palette.chartText || '#c2b8a2' },
                         ticks: { color: palette.chartText || '#c2b8a2' },
                         grid: { color: palette.chartGrid || '#2a342a' }
                     },

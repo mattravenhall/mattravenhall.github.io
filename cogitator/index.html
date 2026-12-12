@@ -225,7 +225,7 @@
                             <th scope="col">Crit</th>
                             <th scope="col">DMG</th>
                             <th scope="col">Prob</th>
-                            <th scope="col">Cumul</th>
+                            <th scope="col">P(≥ row)</th>
                         </tr>
                     </thead>
                     <tbody></tbody>
@@ -264,6 +264,14 @@
                         <div class="stat-value" id="shoot-remaining-wounds">-</div>
                     </div>
                 </div>
+                <div class="form-group" style="margin: 0 0 10px 0; max-width: 220px;">
+                    <label for="shoot-chart-view">Chart view</label>
+                    <select id="shoot-chart-view">
+                        <option value="both" selected>Both</option>
+                        <option value="probability">Probability bars</option>
+                        <option value="cumulative">Cumulative P(≥)</option>
+                    </select>
+                </div>
                 <div class="chart-container">
                     <canvas id="shooting-chart" role="img" aria-label="Bar chart of shooting damage distribution"></canvas>
                 </div>
@@ -275,7 +283,8 @@
                         <tr>
                             <th scope="col">Damage</th>
                             <th scope="col">Probability</th>
-                            <th scope="col">Cumulative</th>
+                            <th scope="col">P(≥)</th>
+                            <th scope="col">P(≤)</th>
                         </tr>
                     </thead>
                     <tbody></tbody>
@@ -374,6 +383,7 @@
                             <th scope="col">Hit</th>
                             <th scope="col">Norm/Crit</th>
                             <th scope="col">Avg Dmg</th>
+                            <th scope="col">Median/Mode</th>
                             <th scope="col">Kill %</th>
                             <th scope="col">Dev. Avg</th>
                             <th scope="col">Keywords</th>
@@ -382,6 +392,14 @@
                     <tbody></tbody>
                 </table>
                 </details>
+                <div class="form-group" style="margin: 0 0 10px 0; max-width: 220px;">
+                    <label for="shoot-compare-chart-view">Chart view</label>
+                    <select id="shoot-compare-chart-view">
+                        <option value="both" selected>Both</option>
+                        <option value="probability">Probability bars</option>
+                        <option value="cumulative">Cumulative P(≥)</option>
+                    </select>
+                </div>
                 <div class="chart-container">
                     <canvas id="shooting-compare-chart" role="img" aria-label="Stacked bar chart comparing two shooting weapon damage distributions"></canvas>
                 </div>
@@ -393,9 +411,9 @@
                         <tr>
                             <th scope="col">Damage</th>
                             <th scope="col">Weapon A Prob</th>
-                            <th scope="col">Weapon A Cumul</th>
+                            <th scope="col">Weapon A P(≥)</th>
                             <th scope="col">Weapon B Prob</th>
-                            <th scope="col">Weapon B Cumul</th>
+                            <th scope="col">Weapon B P(≥)</th>
                         </tr>
                     </thead>
                     <tbody></tbody>
@@ -586,6 +604,14 @@
                         <div class="stat-label">Defender Remaining</div>
                         <div class="stat-value" id="fight-single-remaining">-</div>
                     </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Avg Actions to Kill</div>
+                        <div class="stat-value" id="fight-single-avg-rounds">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Median Actions to Kill</div>
+                        <div class="stat-value" id="fight-single-median-rounds">-</div>
+                    </div>
                 </div>
                 <div class="chart-container">
                     <canvas id="fight-single-chart" role="img" aria-label="Bar chart of single fight damage distribution"></canvas>
@@ -598,7 +624,8 @@
                         <tr>
                             <th scope="col">Damage</th>
                             <th scope="col">Probability</th>
-                            <th scope="col">Cumulative</th>
+                            <th scope="col">P(≥)</th>
+                            <th scope="col">P(≤)</th>
                         </tr>
                     </thead>
                     <tbody></tbody>
@@ -671,15 +698,15 @@
                         <div class="stat-value" id="fight-duel-win">-</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-label">Avg Rounds</div>
+                        <div class="stat-label">Avg Fight Actions</div>
                         <div class="stat-value" id="fight-duel-rounds">-</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-label">Median Rounds</div>
+                        <div class="stat-label">Median Actions</div>
                         <div class="stat-value" id="fight-duel-median-rounds">-</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-label">P(Ends ≤2 Rds)</div>
+                        <div class="stat-label">P(Ends ≤2 Actions)</div>
                         <div class="stat-value" id="fight-duel-quick">-</div>
                     </div>
                     <div class="stat-card">
@@ -695,10 +722,10 @@
                     <canvas id="fight-duel-chart" role="img" aria-label="Bar chart of duel round distribution"></canvas>
                 </div>
                 <details class="collapsible-table">
-                    <summary>Show rounds table</summary>
+                    <summary>Show fight-action table</summary>
                 <table id="fight-duel-rounds-table">
-                    <caption class="visually-hidden">Duel rounds distribution</caption>
-                    <thead><tr><th scope="col">Rounds</th><th scope="col">Prob</th><th scope="col">P(≤)</th></tr></thead>
+                    <caption class="visually-hidden">Duel fight-action distribution</caption>
+                    <thead><tr><th scope="col">Fight Actions</th><th scope="col">Prob</th><th scope="col">P(≤)</th></tr></thead>
                     <tbody></tbody>
                 </table>
                 </details>
