@@ -67,6 +67,7 @@
             <button class="tab" id="tab-fighting" role="tab" aria-selected="false" aria-controls="fighting" tabindex="-1" data-tab="fighting" onclick="switchTab(this)">Fight</button>
             <button class="tab" id="tab-comparison" role="tab" aria-selected="false" aria-controls="comparison" tabindex="-1" data-tab="comparison" onclick="switchTab(this)">Team Comparison</button>
             <button class="tab" id="tab-teamref" role="tab" aria-selected="false" aria-controls="teamref" tabindex="-1" data-tab="teamref" onclick="switchTab(this)">Team Reference</button>
+            <button class="tab" id="tab-details" role="tab" aria-selected="false" aria-controls="details" tabindex="-1" data-tab="details" onclick="switchTab(this)">Details</button>
         </div>
 
         <div id="shooting" class="panel active" role="tabpanel" aria-labelledby="tab-shooting" tabindex="0">
@@ -745,6 +746,102 @@
         </div>
     </div>
 
+        <div id="details" class="panel" role="tabpanel" aria-labelledby="tab-details" tabindex="0">
+            <h2 class="section-title">How the Calculations Work</h2>
+            <p class="section-intro">This page explains the model used by Tactical Cogitator. It is aimed at readers comfortable with basic probability; it is not a substitute for the full Kill Team rules.</p>
+
+            <div class="info-box" style="margin-bottom:18px;">
+                <strong>Notation:</strong> A = attacker dice, D = defender dice, H = hit stat (e.g. 3+), SV = save stat, N/C = normal/critical successes, p(k) = probability of outcome k.
+            </div>
+
+            <details class="collapsible-table" open id="details-shooting">
+                <summary><span class="collapsible-table-title">Shooting (exact enumeration)</span><span class="collapsible-table-hint" aria-hidden="true"></span></summary>
+                <div class="collapsible-content" style="padding-top:10px;">
+                    <p>We enumerate every possible dice outcome and weight it by its probability (no Monte Carlo for shooting/fight exchange).</p>
+                    <div class="chart-container" style="height:auto;min-height:0;padding:12px 14px;margin-bottom:12px;">
+<pre style="margin:0;white-space:pre-wrap;font:12px/1.5 ui-monospace,monospace;color:var(--text-primary);">Attack roll (per die)
+  miss  : face &lt; H
+  normal: H ≤ face &lt; crit threshold (crit threshold = Lethal x+, else 6)
+  crit  : face ≥ crit threshold
+
+State: (N, C) with P(N,C)
+  -> apply rules (Accurate, rerolls, Lethal, Severe/Rending/Punishing, Obscured)
+  -> produce attack outcome distribution  { (N,C) : p }
+
+Defense roll (D dice, usually 3; 2 if in cover)
+  normal save: face ≥ SV and face ≠ 6
+  crit save  : face = 6
+  fail       : otherwise
+Cover: +1 automatic normal save (and 1 fewer rolled die in this model)
+Piercing x / Piercing Crits x: remove x defense dice (Piercing Crits only if attacker kept a crit)
+Saturate: removes cover save (as modeled)
+
+Damage allocation (defender chooses to minimise damage)
+  crit save  blocks 1 crit OR 1 normal
+  normal save blocks 1 normal (and cannot block crits)
+  Brutal: only crit saves may block
+
+Final:
+  base damage = N_unblocked * DmgN + C_unblocked * DmgC
+  total       = base damage + (C_retained * Devastating x)
+  Expected damage E[D] = Σ_d d * P(total = d)</pre>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="stats-table">
+                            <thead><tr><th>Step</th><th>Model</th><th>Rule notes / assumptions</th></tr></thead>
+                            <tbody>
+                                <tr><td>Hit test</td><td>Independent d6; success ≥ Hit; crit on 6 or Lethal threshold</td><td>Matches core roll semantics.</td></tr>
+                                <tr><td>Accurate x</td><td>Add x normal successes before rolling; roll A-x dice</td><td>Modeled as normal successes.</td></tr>
+                                <tr><td>Balanced / Ceaseless / Relentless</td><td>Per-die reroll branches folded into the same state distribution</td><td>Ceaseless rerolls one chosen face value; Relentless rerolls fails.</td></tr>
+                                <tr><td>Severe / Rending / Punishing</td><td>Applied to retained-success totals (post-roll)</td><td>Ordering follows common resolution; obscured takes precedence over crit-upgrade effects.</td></tr>
+                                <tr><td>Obscured</td><td>Discard 1 success of choice; all retained crits become normals</td><td>Modeled as worst-for-attacker after discarding one success (keeps best remaining, but no crits remain). Precedence over other crit-upgrades.</td></tr>
+                                <tr><td>Cover</td><td>+1 auto normal save, 2 rolled dice (instead of 3)</td><td>Simplified: does not model cover validity/order/terrain geometry.</td></tr>
+                                <tr><td>Saves</td><td>Exact distribution over (saveN, saveC)</td><td>Natural 6 is a crit save.</td></tr>
+                                <tr><td>Save allocation</td><td>Choose allocation minimizing damage</td><td>Assumes optimal defender; normal saves do not block crits (1:1). Brutal restricts to crit saves.</td></tr>
+                                <tr><td>Devastating x</td><td>+x per retained crit, added after save resolution</td><td>Applied per retained crit in the attack outcome.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </details>
+
+            <details class="collapsible-table" id="details-fighting" style="margin-top:14px;">
+                <summary><span class="collapsible-table-title">Fighting (exact state DP)</span><span class="collapsible-table-hint" aria-hidden="true"></span></summary>
+                <div class="collapsible-content" style="padding-top:10px;">
+                    <p>Fight is modeled as alternating strike/parry decisions over two success pools.</p>
+                    <div class="chart-container" style="height:auto;min-height:0;padding:12px 14px;margin-bottom:12px;">
+<pre style="margin:0;white-space:pre-wrap;font:12px/1.5 ui-monospace,monospace;color:var(--text-primary);">1. Roll attack pools for attacker & defender -> (N,C) each (same attack-roll rules)
+2. State = (aN,aC,bN,bC, turn, shockUsedA, shockUsedB)
+3. On a turn, active operative chooses (by strategy):
+     Strike: spend one success (crit first) -> deal DmgC/DmgN to opponent
+     Parry : spend one success to cancel one opponent success
+             crit parries crit/normal; normal parries normal only
+4. Brutal: only crits may parry (block)
+5. Shock: first crit strike in a sequence also discards 1 unresolved enemy success
+6. Devastating: +(retained crits * x) applied to damage outcome
+7. DP/memo over states yields exact P(damageToDefender, damageToAttacker)
+
+Strategies: Aggressive = strike if possible; Defensive = parry if possible; Balanced = 50/50 when both legal.</pre>
+                    </div>
+                    <p class="section-intro" style="margin-top:0;">The duel simulator Monte Carlo-samples roll pools and resolves rounds with alternating initiative until one operative reaches 0 wounds (or round cap).</p>
+                </div>
+            </details>
+
+            <details class="collapsible-table" id="details-limits" style="margin-top:14px;">
+                <summary><span class="collapsible-table-title">Known limits / not modeled</span><span class="collapsible-table-hint" aria-hidden="true"></span></summary>
+                <div class="collapsible-content" style="padding-top:10px;">
+                    <ul style="margin:0;padding-left:18px;color:var(--text-secondary);line-height:1.7;">
+                        <li>Target order/validity, line of sight, range, and terrain geometry (cover is a simplified toggle).</li>
+                        <li>Seek/Seek Light/Saturate modeled as cover/obscure interactions only; no LOS/terrain-type checks.</li>
+                        <li>Blast/Torrent multi-target sequencing, Hot self-damage, Stun APL effects, Guard/counteract timing.</li>
+                        <li>Support, CP rerolls, and faction/mission-specific rules unless represented in weapon keywords.</li>
+                        <li>Fight assumes optimal/legal parry choices per selected strategy and the modeled keyword subset only.</li>
+                    </ul>
+                    <p style="margin:10px 0 0;color:var(--text-muted);font-size:0.9rem;">Rules reference: <code>KTStats/KILL_TEAM_RULES.md</code>. Full official rules/app remain authoritative.</p>
+                </div>
+            </details>
+        </div>
+
     <script>
 function switchTab(tab) {
     const tabs = document.querySelectorAll('.tab');
@@ -773,6 +870,7 @@ document.querySelectorAll('.tab').forEach((tab, index, tabs) => {
         switchTab(tabs[next]);
     });
 });
+
 </script>
     <script type="module" src="js/main.js"></script>
 </body>

@@ -530,11 +530,12 @@ export function populateTeams(KT_DATA) {
         const compare = document.getElementById('shoot-mode').value === 'compare';
         const custom = document.getElementById('shoot-custom-stats').checked;
         const opSelected = document.getElementById('shoot-operative').value !== '';
+        const weaponSelected = document.getElementById('shoot-weapon').value !== '';
         document.getElementById('shoot-mode-info').textContent = compare
             ? 'Compare two weapons from the same operative against the same target. Uses the same cover and contextual modifiers for both profiles.'
             : 'Resolve one weapon profile against the target.';
         document.getElementById('shoot-custom-group').classList.toggle('hidden', compare);
-        document.getElementById('shoot-weapon2-group').classList.toggle('hidden', !(compare && !custom && opSelected));
+        document.getElementById('shoot-weapon2-group').classList.toggle('hidden', !(compare && opSelected));
         document.getElementById('shoot-weapon2-rules-group').classList.toggle('hidden', !compare);
         document.getElementById('shooting-results').style.display = 'none';
         document.getElementById('shooting-compare-results').style.display = 'none';
@@ -544,10 +545,31 @@ export function populateTeams(KT_DATA) {
                 .forEach(id => { document.getElementById(id).disabled = true; });
             document.getElementById('shoot-team-group').classList.remove('hidden');
             document.getElementById('shoot-stats-group').classList.add('hidden');
-            document.getElementById('shoot-team').dispatchEvent(new Event('change'));
+            document.getElementById('shoot-operative-group').classList.toggle('hidden', document.getElementById('shoot-team').value === '');
+            document.getElementById('shoot-weapon-group').classList.toggle('hidden', !opSelected);
+            if (opSelected) {
+                const teamIdx = document.getElementById('shoot-team').value;
+                const opIdx = document.getElementById('shoot-operative').value;
+                const op = KT_DATA.teams[teamIdx]?.operatives[opIdx];
+                if (op) {
+                    const weaponOptions = op.weapons
+                        .map((w, i) => ({ value: i, text: w.name }))
+                        .filter(w => op.weapons[w.value].type === 'ranged');
+                    const sel2 = document.getElementById('shoot-weapon2');
+                    const prev2 = sel2.value;
+                    populateSelect('shoot-weapon2', weaponOptions, 'Select Second Weapon');
+                    if (prev2 !== '' && weaponOptions.some(o => String(o.value) === String(prev2))) sel2.value = prev2;
+                    renderRuleBadges(document.getElementById('shoot-weapon-rules2'),
+                        sel2.value !== '' ? (op.weapons[sel2.value]?.rules || '') : '', 'None');
+                }
+            }
         } else {
+            document.getElementById('shoot-weapon2-rules-group').classList.add('hidden');
+            document.getElementById('shoot-weapon2-group').classList.add('hidden');
+            document.getElementById('shoot-operative-group').classList.toggle('hidden', document.getElementById('shoot-team').value === '' || custom);
+            document.getElementById('shoot-weapon-group').classList.toggle('hidden', !opSelected || custom);
+            document.getElementById('shoot-stats-group').classList.toggle('hidden', !custom && !weaponSelected);
             renderRuleBadges(document.getElementById('shoot-weapon-rules2'), '', 'None');
-            document.getElementById('shoot-weapon2').value = '';
         }
         updateCalculateButtonStates();
     }

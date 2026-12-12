@@ -72,7 +72,6 @@ const SHOOTING_IMPACT_RULES = [
     'piercingCrits',
     'brutal',
     'devastating',
-    'shock',
     'obscured',
     'saturate',
     'seek',
@@ -359,35 +358,25 @@ function getShootingDamage(attack, defense, normalDmg, critDmg, rulesInput) {
     const rules = normalizeRules(rulesInput);
     const attackNormals = attack.normal;
     const attackCrits = attack.crit;
-    let defenseNormals = defense.normal;
-    let defenseCrits = defense.crit;
+    const defenseNormals = defense.normal;
+    const defenseCrits = defense.crit;
     let best = Infinity;
 
-    if (rules.shock && attackCrits > 0) {
-        if (defenseNormals > 0) {
-            defenseNormals--;
-        } else if (defenseCrits > 0) {
-            defenseCrits--;
-        }
-    }
-
+    // Defender allocates saves optimally (minimize damage):
+    // - crit saves can block crit or normal hits (1:1)
+    // - normal saves can block normal hits only (1:1), and not crit hits
+    // Brutal: defender can only block with critical successes.
     for (let critsBlockedByCrits = 0; critsBlockedByCrits <= Math.min(defenseCrits, attackCrits); critsBlockedByCrits++) {
         const critsAfterCritSaves = attackCrits - critsBlockedByCrits;
         const critSavesAfterCrits = defenseCrits - critsBlockedByCrits;
 
         for (let normalsBlockedByCrits = 0; normalsBlockedByCrits <= Math.min(critSavesAfterCrits, attackNormals); normalsBlockedByCrits++) {
             const normalsAfterCritSaves = attackNormals - normalsBlockedByCrits;
-            const maxCritsBlockedByNormals = rules.brutal
-                ? 0
-                : Math.min(Math.floor(defenseNormals / 2), critsAfterCritSaves);
-
-            for (let critsBlockedByNormals = 0; critsBlockedByNormals <= maxCritsBlockedByNormals; critsBlockedByNormals++) {
-                const remainingCrits = critsAfterCritSaves - critsBlockedByNormals;
-                const normalsAvailableToBlock = rules.brutal ? 0 : defenseNormals - (critsBlockedByNormals * 2);
-                const remainingNormals = Math.max(0, normalsAfterCritSaves - normalsAvailableToBlock);
-                const damage = (remainingNormals * normalDmg) + (remainingCrits * critDmg);
-                if (damage < best) best = damage;
-            }
+            const normalsBlockedByNormals = rules.brutal ? 0 : Math.min(defenseNormals, normalsAfterCritSaves);
+            const remainingCrits = critsAfterCritSaves;
+            const remainingNormals = Math.max(0, normalsAfterCritSaves - normalsBlockedByNormals);
+            const damage = (remainingNormals * normalDmg) + (remainingCrits * critDmg);
+            if (damage < best) best = damage;
         }
     }
 
@@ -518,7 +507,7 @@ function normalizeStyle(style) {
 }
 
 function canBlock(own, opponent, brutal) {
-    if (brutal) return opponent.crit > 0;
+    if (brutal) return own.crit > 0 && (opponent.crit > 0 || opponent.normal > 0);
     if (own.crit > 0) return opponent.crit > 0 || opponent.normal > 0;
     if (own.normal > 0) return opponent.normal > 0;
     return false;
@@ -526,9 +515,9 @@ function canBlock(own, opponent, brutal) {
 
 function getBlockTypes(own, opponent, brutal) {
     if (brutal) {
-        if (opponent.crit === 0) return null;
-        if (own.crit > 0) return ['crit', 'crit'];
-        if (own.normal > 0) return ['normal', 'crit'];
+        if (own.crit === 0) return null;
+        if (opponent.crit > 0) return ['crit', 'crit'];
+        if (opponent.normal > 0) return ['crit', 'normal'];
         return null;
     }
     if (own.crit > 0 && opponent.crit > 0) return ['crit', 'crit'];
